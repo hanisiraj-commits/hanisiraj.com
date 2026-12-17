@@ -1,0 +1,6 @@
+.DS_Store
+DNS-BEFORE.md
+.staticrypt.json
+node_modules/
+__pycache__/
+*.webm

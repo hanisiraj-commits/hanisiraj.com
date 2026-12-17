@@ -1,0 +1,1243 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<title>Hani Siraj</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Lilita+One&family=Gochi+Hand&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#171513; --paper:#faf6ee; --paper2:#efe8da; --ground:#e6ddcc;
+  --red:#c0412e; --navy:#1c2434; --sand:#dccba6; --dust:#b7c0cf; --sage:#73906a;
+  --line:#e4dccb; --mute:#6b6252;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--ground);color:var(--ink);font-family:Roboto,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.d{font-family:"Luckiest Guy",Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;filter:url(#rough)}
+.l{font-family:"Lilita One",Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.h{font-family:"Gochi Hand",cursive}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;left:18px;right:18px;top:14px;z-index:40;display:flex;align-items:center;gap:10px;pointer-events:none}
+.nav > *{pointer-events:auto}
+.nav .r{margin-left:auto;display:flex;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 15px;border:2.5px solid var(--ink);border-radius:21px;background:var(--paper);font:400 15px "Lilita One";text-transform:uppercase;color:var(--ink);text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
+.pill.dot::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--sage);border:2px solid var(--ink);animation:blinkdot 1.8s ease-in-out infinite}
+@keyframes blinkdot{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(115,144,106,.55)}50%{opacity:.35;box-shadow:0 0 0 6px rgba(115,144,106,0)}}
+
+/* ---------- 1. the inbox ---------- */
+.s1{position:relative;height:100svh;min-height:720px;overflow:hidden}
+.inbox{position:absolute;left:50%;top:68px;transform:translateX(-50%);width:min(1240px,calc(100vw - 72px));height:calc(100% - 102px);max-height:800px;background:var(--paper);border:3px solid var(--ink);border-radius:16px;box-shadow:10px 10px 0 var(--ink);overflow:hidden;z-index:2}
+.ibar{display:flex;align-items:center;gap:14px;height:62px;padding:0 16px;border-bottom:2px solid var(--line)}
+.ibar .mk{display:flex;align-items:center;gap:9px;width:178px;font:400 20px "Lilita One";text-transform:uppercase}
+.ibar .mk svg{width:34px;height:25px}
+.srch{flex:1;max-width:640px;display:flex;align-items:center;gap:12px;height:44px;padding:0 18px;border-radius:22px;background:var(--paper2);font-size:15.5px;color:var(--mute)}
+.ibar .rt{margin-left:auto;display:flex;align-items:center;gap:16px;color:var(--mute)}
+.av{width:34px;height:34px;border-radius:50%;background:var(--navy);border:2.5px solid var(--ink);color:#fff;display:grid;place-items:center;font:400 15px "Lilita One"}
+.ibody{position:absolute;left:0;right:0;top:62px;bottom:0;display:flex}
+.irail{width:216px;flex:none;padding:14px 0 0}
+.cmpz{display:inline-flex;align-items:center;gap:10px;height:48px;margin:0 0 16px 14px;padding:0 20px 0 15px;background:var(--sand);border:2.5px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);font:400 17px "Lilita One";text-transform:uppercase}
+.irail ul{list-style:none;margin:0;padding:0 12px 0 0}
+.irail li{display:flex;align-items:center;gap:14px;height:32px;padding:0 12px 0 24px;border-radius:0 16px 16px 0;font-size:14.5px;color:var(--ink)}
+.irail li .ic{width:18px;height:18px;color:var(--mute)}
+.irail li i{margin-left:auto;font-style:normal;font-size:12.5px;font-weight:700}
+.irail li.b{font-weight:700}
+.irail li.on{background:var(--navy);color:#fff;font-weight:700}
+.irail li.on .ic{color:#fff}
+.irail .lb{margin:18px 0 6px 24px;font:400 14px "Lilita One";text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.irail li b{width:11px;height:11px;border-radius:3px;border:2px solid var(--ink);flex:none;margin-left:3px}
+.imain{flex:1;min-width:0;display:flex;flex-direction:column;border-left:2px solid var(--line)}
+.itools{display:flex;align-items:center;gap:18px;height:46px;padding:0 18px;color:var(--mute);font-size:12.5px;flex:none}
+.itools .pg{margin-left:auto}
+.itabs{display:flex;height:50px;border-bottom:2px solid var(--line);flex:none}
+.itabs span{display:flex;align-items:center;gap:10px;width:230px;padding:0 18px;font:500 14px Roboto;color:var(--mute);position:relative}
+.itabs span.on{color:var(--ink);font-weight:700}
+.itabs span.on::after{content:"";position:absolute;left:10px;right:10px;bottom:-2px;height:4px;background:var(--red);border-radius:3px 3px 0 0}
+.itabs em{font:500 11px Roboto;font-style:normal;background:var(--red);color:#fff;border-radius:9px;padding:2px 7px}
+.rows{list-style:none;margin:0;padding:0;overflow:hidden}
+.rows li{display:flex;align-items:center;height:41px;padding:0 18px 0 14px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mute);white-space:nowrap;background:var(--paper2)}
+.rows li.u{background:#fffdf8}
+.rows li .ic{width:18px;height:18px;color:#b9b0a0;margin-right:12px}
+.rows li .who{width:150px;flex:none;color:var(--ink);overflow:hidden;text-overflow:ellipsis}
+.rows li .sub{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.rows li .sub b{font-weight:400;color:var(--ink)}
+.rows li .when{margin-left:18px;font-size:12.5px;color:var(--ink);flex:none;width:52px;text-align:right}
+.rows li.u .who,.rows li.u .sub b,.rows li.u .when{font-weight:700}
+
+/* the draft, popping up where Gmail puts it */
+.compose{position:absolute;right:28px;bottom:0;width:min(660px,58%);background:var(--paper);border:3px solid var(--ink);border-bottom:0;border-radius:14px 14px 0 0;box-shadow:-8px -2px 0 rgba(23,21,19,.12),8px 0 0 var(--ink);z-index:5;transform:translateY(105%)}
+#compose{display:flex;flex-direction:column;max-height:calc(100% - 64px);overflow:hidden}
+#compose > *{flex:none}
+#compose .f{min-height:40px;font-size:14px}
+#compose .wf{padding:12px 20px 16px}
+#compose .send{height:48px;font-size:22px;padding:0 26px 0 28px}
+.compose.up{animation:up .65s cubic-bezier(.2,1.25,.4,1) forwards}
+@keyframes up{to{transform:translateY(0)}}
+.ch{display:flex;align-items:center;height:46px;padding:0 14px 0 20px;background:var(--ink);color:var(--paper);border-radius:10px 10px 0 0;font:400 18px "Lilita One"}
+.ch .x{margin-left:auto;display:flex;gap:14px}.ch .x .ic{width:17px;height:17px;stroke-width:2.6}
+.f{display:flex;align-items:center;gap:12px;margin:0 20px;min-height:48px;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--mute)}
+.f > span:first-child{width:36px}
+.chip{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 13px 0 3px;border:2px solid var(--ink);border-radius:17px;color:var(--ink);font-weight:500;font-size:14px;background:#fff}
+.chip i{width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font:400 13px/24px "Lilita One";font-style:normal;text-align:center;overflow:hidden}
+.chip img{width:24px;height:24px;border-radius:50%;object-fit:cover;object-position:50% 34%;display:block;background:#222}
+.subj{display:block;margin:12px 20px 0;font-size:clamp(40px,min(4.2vw,6.4vh),62px);line-height:.86;position:relative;white-space:nowrap}
+.subj .u{position:absolute;left:3px;bottom:-16px;width:60%;height:22px;overflow:visible}
+.subj .u path{fill:none;stroke:var(--red);stroke-width:6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.compose.typed .subj .u path{animation:draw .8s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.body{margin:20px 20px 0;min-height:0;font:clamp(14px,2.1vh,16px)/1.5 Roboto,Arial,sans-serif;white-space:pre-wrap;color:#25211c}
+.caret{display:inline-block;width:2px;height:1.1em;background:var(--ink);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.wf{display:flex;align-items:center;gap:16px;padding:14px 20px 20px}
+.send{position:relative;display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 30px 0 32px;border:3px solid var(--ink);border-radius:29px;background:var(--red);color:var(--paper);font:400 25px/1 "Luckiest Guy";text-transform:uppercase;letter-spacing:.04em;cursor:pointer;box-shadow:5px 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.send svg{width:21px;height:21px}
+.send.down{transform:translate(5px,5px);box-shadow:0 0 0 var(--ink)}
+.send.ready{animation:pulse 1.3s ease-in-out infinite}
+.send.ready::after{content:"";position:absolute;inset:-9px;border-radius:38px;border:3px solid var(--red);opacity:0;animation:halo 1.3s ease-out infinite}
+@keyframes pulse{0%,100%{background:var(--red)}50%{background:#d8553f}}
+@keyframes halo{0%{opacity:.9;transform:scale(.94)}100%{opacity:0;transform:scale(1.16)}}
+.tl{display:flex;gap:14px;color:var(--mute)}
+.bin{margin-left:auto;color:var(--mute)}
+
+.toast{position:absolute;left:24px;bottom:24px;z-index:6;display:flex;align-items:center;gap:22px;height:50px;padding:0 20px;background:var(--ink);color:var(--paper);border-radius:10px;font:500 14.5px Roboto;box-shadow:4px 4px 0 rgba(23,21,19,.25);opacity:0;transform:translateY(16px);transition:opacity .35s,transform .35s;pointer-events:none}
+.toast a{color:var(--sand);text-decoration:none;font-weight:700}
+.inbox.sent .toast{opacity:1;transform:none;pointer-events:auto}
+.inbox.sent .compose{display:none}
+
+/* ---------- fold + flight ---------- */
+.letter{position:absolute;width:240px;height:312px;opacity:0;pointer-events:none;z-index:8;perspective:900px}
+.p{position:absolute;left:0;right:0;height:104px;background:var(--paper);border:3px solid var(--ink);padding:14px 16px;transform-style:preserve-3d}
+.p.t{top:0;transform-origin:50% 100%;z-index:3;border-radius:8px 8px 0 0}
+.p.m{top:104px;z-index:1;border-top:0;border-bottom:0}
+.p.b{top:208px;transform-origin:50% 0;z-index:2;border-radius:0 0 8px 8px}
+.p s{display:block;height:7px;border-radius:4px;background:#ddd2bd;margin:8px 0;text-decoration:none}
+.p s.k{width:52%;height:14px;background:var(--ink)}
+.env{position:fixed;left:0;top:0;width:240px;height:170px;opacity:0;pointer-events:none;z-index:45}
+.env > svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.env .lt{position:absolute;left:30px;top:-120px;width:180px;height:190px;background:var(--paper);border:3px solid var(--ink);border-radius:6px;opacity:0}
+.env .lt s{display:block;height:6px;margin:12px 14px 0;background:#ddd2bd;border-radius:3px;text-decoration:none}
+.env .lt s.k{width:50%;height:12px;background:var(--ink)}
+.env .flap{transform-box:view-box;transform-origin:120px 10px;transform:scaleY(-1)}
+.trail{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:44;overflow:visible}
+.trail path{fill:none;stroke:var(--ink);stroke-width:3;stroke-dasharray:2 10;stroke-linecap:round}
+
+/* ---------- torn edges ---------- */
+.tear{position:absolute;left:0;right:0;top:0;height:46px;transform:translateY(-98%);z-index:6}
+.tear svg{display:block;width:100%;height:100%}
+
+/* ---------- 2. delivered ---------- */
+.s2{position:relative;background:var(--navy);padding:104px 0 120px;color:var(--paper)}
+.s2 .lab{display:flex;align-items:center;gap:22px;margin:0 6.5vw 40px;color:var(--sand)}
+.slot{position:relative;width:62px;height:44px;flex:none}
+.slot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.slot.wait svg{opacity:0}
+.stamp{display:inline-block;position:relative;padding:7px 16px 3px;border:4px solid var(--red);border-radius:6px;outline:2px solid var(--red);outline-offset:-9px;color:var(--red);font:400 30px/1 "Luckiest Guy";letter-spacing:.08em;text-transform:uppercase;transform:rotate(-6deg);filter:url(#rough);opacity:.96}
+.stamp.wait{opacity:0}
+.stamp.hit{animation:stampin .34s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes stampin{0%{opacity:0;transform:rotate(-12deg) scale(2.6)}55%{opacity:1;transform:rotate(-5deg) scale(.9)}100%{opacity:.96;transform:rotate(-6deg) scale(1)}}
+.s2 .top{display:grid;grid-template-columns:1fr minmax(260px,340px);gap:5vw;align-items:end;margin:0 6.5vw}
+.s2 h2{margin:0;font-size:clamp(48px,7vw,112px);line-height:.88;color:var(--paper);text-shadow:6px 6px 0 var(--red)}
+.s2 .side{margin:0 0 8px;font:400 17px/1.5 Roboto;color:var(--dust)}
+.feat{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:26px;margin:64px 6.5vw 0;align-items:stretch}
+.fc{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:22px 22px 20px;background:var(--paper);color:var(--ink);border:4px solid var(--ink);border-radius:10px;box-shadow:8px 8px 0 #0c1019}
+.fc img{display:block;max-width:100%;object-fit:contain;object-position:left center}
+.fc .l{font-size:17px;letter-spacing:.03em;line-height:1.1}
+.fc.big{min-height:235px;padding:28px 30px 26px;background:var(--sand);transform:rotate(-1deg)}
+.fc.big img{height:clamp(64px,7vw,104px);width:auto}
+.fc.big .cap{font:400 clamp(20px,2vw,28px)/1.1 "Lilita One";text-transform:uppercase;letter-spacing:.02em}
+.fc.big .tagx{position:absolute;right:16px;top:-18px;transform:rotate(4deg);background:var(--red);color:var(--paper);border:3px solid var(--ink);border-radius:8px;padding:6px 12px 3px;font:400 16px/1 "Lilita One";text-transform:uppercase;letter-spacing:.03em;box-shadow:3px 3px 0 var(--ink)}
+.fc.sm{justify-content:space-between;min-height:215px;align-items:flex-start}
+.fc.sm .im{flex:1;display:flex;align-items:center;width:100%}
+.fc.sm img{height:auto;width:100%;max-height:92px;object-fit:contain;object-position:left center}
+.fc.sm:nth-of-type(2){transform:rotate(1.2deg) translateY(10px)}
+.fc.sm:nth-of-type(3){transform:rotate(-.8deg) translateY(-4px)}
+.fc.sm:nth-of-type(4){transform:rotate(1.6deg) translateY(14px)}
+.mq{margin-top:64px;overflow:hidden}
+.mq + .mq{margin-top:4px}
+.track{display:flex;gap:20px;width:max-content;padding:16px 0 22px;animation:mq 80s linear infinite}
+.mq.rev .track{animation-direction:reverse;animation-duration:90s}
+@keyframes mq{to{transform:translateX(-50%)}}
+.stk{flex:none;display:grid;place-items:center;height:88px;padding:0 28px;background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:14px;box-shadow:6px 6px 0 #0c1019;font:400 27px/1 "Lilita One";text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
+.stk img{display:block;height:44px;width:auto;max-width:190px;object-fit:contain}
+.stk.wide img{max-width:215px}
+.stk.blk img{height:60px;max-width:210px}
+.stk.tall img{height:60px}
+.stk:nth-child(3n+1){transform:rotate(-2.2deg)}.stk:nth-child(3n+2){transform:rotate(1.6deg)}.stk:nth-child(3n){transform:rotate(-.7deg)}
+.stk.c1{background:var(--sand)}.stk.c2{background:#fff}.stk.c3{background:var(--dust)}
+.stk.dk{background:var(--ink)}.stk.blk{background:#07080a}
+
+/* ---------- 3. first reply ---------- */
+.s3{position:relative;background:var(--paper2);padding:120px 6.5vw 120px}
+.reply{display:grid;grid-template-columns:1.12fr 1fr;gap:56px;align-items:center}
+.pw{position:relative}
+.panel{position:relative;border:4px solid var(--ink);border-radius:6px;box-shadow:10px 10px 0 var(--ink);background:#111 50% 46%/133.4% auto no-repeat;aspect-ratio:16/9;transform:rotate(-1deg);cursor:pointer;overflow:hidden}
+.panel iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3}
+.play{position:absolute;left:-24px;bottom:-30px;width:124px;height:124px;border-radius:50%;background:var(--red);border:4px solid var(--ink);box-shadow:5px 5px 0 var(--ink);z-index:4;display:grid;place-items:center;cursor:pointer;color:var(--paper)}
+.play::before{content:"";border-left:30px solid var(--paper);border-top:19px solid transparent;border-bottom:19px solid transparent;margin:-14px 0 0 9px}
+.play b{position:absolute;bottom:22px;font:400 15px/1 "Lilita One";text-transform:uppercase;letter-spacing:.03em}
+.bub{position:relative;background:#fff;border:4px solid var(--ink);border-radius:30px;padding:32px 34px 28px;box-shadow:8px 8px 0 var(--ink)}
+.bub .tail{position:absolute;left:-58px;top:50%;width:66px;height:54px;overflow:visible}
+.bub q{display:block;quotes:none;font-size:clamp(40px,4.4vw,68px);line-height:.92}
+.bub .who{display:flex;align-items:center;gap:12px;margin-top:22px;font:400 16px/1.15 "Lilita One";text-transform:uppercase;letter-spacing:.03em}
+.bub .who img{display:block;height:30px;width:auto;flex:none}
+.vnote{margin:20px 0 0 116px;max-width:480px;font:15px/1.5 Roboto;color:var(--mute)}
+
+.proof{display:grid;grid-template-columns:.9fr 1.4fr;gap:56px;align-items:center;margin-top:110px}
+.ctx p{margin:0 0 14px;font:17.5px/1.55 Roboto;color:#2b2620;max-width:470px}
+.ctx p:first-child{font-size:20px;color:var(--ink)}
+.ctx .fine{font-size:13.5px;color:var(--mute)}
+.chart{--g:150px;position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:end;height:400px;padding:0 6px 0 var(--g);border-bottom:4px solid var(--ink)}
+.bar{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.bar .v{font:400 clamp(40px,4.6vw,70px)/.9 "Luckiest Guy";margin-bottom:10px;filter:url(#rough)}
+.bar .col{height:var(--h);background:var(--dust);border:3px solid var(--ink);border-bottom:0;border-radius:8px 8px 0 0;box-shadow:6px 0 0 var(--ink);transform-origin:50% 100%}
+.bar.hit .col{background:var(--navy)}
+.bar.top .col{background:var(--red)}
+.bar .m{position:absolute;bottom:-40px;left:0;right:0;font:400 15px "Lilita One";text-transform:uppercase;letter-spacing:.03em;color:var(--mute);white-space:nowrap}
+.target{position:absolute;left:0;right:-10px;bottom:calc(var(--t));border-top:3px dashed var(--ink);z-index:2}
+.target span{position:absolute;left:0;width:calc(var(--g) - 14px);bottom:8px;font:23px/1.05 "Gochi Hand";text-align:right}
+.chart.go .col{animation:grow 1s cubic-bezier(.2,.9,.2,1) both}
+.chart.go .bar:nth-child(2) .col{animation-delay:.12s}.chart.go .bar:nth-child(3) .col{animation-delay:.24s}
+.estrip{margin-top:96px}
+.estrip .l{display:block;font-size:21px;margin:0 0 26px}
+.erow{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;align-items:start}
+.ef{margin:0;border:4px solid var(--ink);border-radius:6px;background:#fff;box-shadow:7px 7px 0 var(--ink);overflow:hidden;height:360px}
+.ef img{display:block;width:100%;height:auto;min-height:100%;object-fit:cover;object-position:50% 0}
+.ef:nth-child(1){transform:rotate(-1.6deg)}.ef:nth-child(2){transform:rotate(1.1deg) translateY(16px)}.ef:nth-child(3){transform:rotate(-.7deg) translateY(4px)}.ef:nth-child(4){transform:rotate(1.7deg) translateY(22px)}
+@keyframes grow{from{transform:scaleY(0)}}
+
+.drafts{position:fixed;left:18px;bottom:16px;z-index:60;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 14px;background:var(--ink);color:var(--paper);border-radius:22px;font:500 13px Roboto}
+.drafts button{height:30px;min-width:30px;border-radius:15px;border:0;background:#3a3631;color:var(--paper);font:500 13px Roboto;cursor:pointer;padding:0 10px}
+.drafts button.on{background:var(--paper);color:var(--ink)}
+
+@media (max-width:900px){
+  .irail{display:none}
+  .imain{border-left:0}
+  .itabs span{width:auto;flex:1}
+  .compose{width:auto;left:14px;right:14px}
+}
+@media (max-width:640px){
+  .nav{left:12px;right:12px}
+  .nav .r{gap:6px}
+  .pill{height:34px;padding:0 11px;font-size:13px;box-shadow:2px 2px 0 var(--ink)}
+  .s1{height:auto;min-height:100svh;overflow:visible;padding:70px 10px 36px}
+  .inbox{position:relative;left:auto;top:auto;transform:none;width:auto;height:auto;max-height:none;box-shadow:6px 6px 0 var(--ink)}
+  .ibody{position:relative;top:0;display:block}
+  .ibar .mk{width:auto}.ibar .rt,.itools,.srch span{display:none}
+  .srch{height:40px}
+  .itabs span:not(.on){display:none}
+  .rows li{height:auto;padding:9px 14px;flex-wrap:wrap}
+  .rows li .ic{display:none}
+  .rows li .who{width:auto;flex:1}
+  .rows li .sub{flex-basis:100%;order:3}
+  .rows li:nth-child(n+4){display:none}
+  .inbox.sent .rows li:nth-child(-n+8){display:flex}
+  .inbox.sent .ibody{padding-bottom:84px}
+  .toast{left:12px;right:12px;bottom:14px;justify-content:space-between}
+  #compose{max-height:none;overflow:visible;display:block}
+  .compose{position:relative;left:auto;right:auto;bottom:auto;width:auto;margin:-6px 0 0;border:0;border-top:3px solid var(--ink);border-radius:0;box-shadow:none;transform:none}
+  .compose.up{animation:none}
+  .ch{border-radius:0}
+  .subj{font-size:15.5vw;white-space:normal;margin:12px 14px 0}
+  .subj .u{width:58%}
+  .f{margin:0 14px}
+  .body{margin:22px 14px 0;font-size:15.5px;min-height:0}
+  .wf{padding:14px}
+  .tl,.bin{display:none}
+  .s2 .top{grid-template-columns:1fr;gap:22px}
+  .feat{grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:44px}
+  .fc.big{grid-column:1/-1;min-height:0;padding:22px 20px 20px;gap:14px}
+  .fc.sm{min-height:0;padding:14px 12px 12px;gap:10px;box-shadow:5px 5px 0 #0c1019;border-width:3px}
+  .fc.sm .im{min-height:54px}
+  .fc.sm img{max-height:44px}
+  .fc .l{font-size:13px}
+  .stamp{font-size:24px}
+  .reply,.proof{grid-template-columns:1fr;gap:44px}
+  .bub .tail{left:50px;top:-50px;transform:rotate(80deg)}
+  .play{width:100px;height:100px;left:-8px;bottom:-24px}
+  .vnote{margin-top:46px;margin-left:0}
+  .chart{--g:92px;height:300px;gap:12px;padding-right:0}
+  .bar .v{font-size:34px}
+  .erow{grid-template-columns:1fr 1fr;gap:26px 18px}
+  .ef{height:auto;border-width:3px;box-shadow:5px 5px 0 var(--ink)}
+  .ef img{min-height:0}
+  .estrip{margin-top:80px}
+  .bar .m{font-size:12px;white-space:normal;bottom:-46px}
+  .target span{font-size:17px;line-height:1;bottom:6px}
+  .proof{margin-top:70px}
+}
+@media (prefers-reduced-motion:reduce){.track,.send.ready,.send.ready::after,.caret{animation:none}.compose{transform:none}}
+
+/* ================= v10: sections 4-9 ================= */
+.sec{position:relative;padding:112px 6.5vw 120px}
+.sec .lab2{display:flex;align-items:center;gap:14px;font-size:21px;margin:0 0 26px}
+.sec h2.big{margin:0;font-size:clamp(52px,8vw,128px);line-height:.88}
+.btn{display:inline-flex;align-items:center;gap:12px;height:62px;padding:0 34px 0 36px;border:3px solid var(--ink);border-radius:32px;background:var(--red);color:var(--paper);font:400 26px/1 "Luckiest Guy";letter-spacing:.04em;text-transform:uppercase;text-decoration:none;box-shadow:6px 6px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--ink)}
+.todo{border:3px dashed var(--ink);border-radius:10px;padding:14px 16px;font:400 17px/1.25 "Lilita One";text-transform:uppercase;letter-spacing:.03em;background:rgba(255,255,255,.55);color:var(--ink)}
+
+/* 4. AI-forward: scroll-driven scene */
+.s4{background:var(--navy);color:var(--paper);padding-bottom:0}
+.s4 .lab2{color:var(--sand)}
+.s4 h2{margin:0;font-size:clamp(34px,4vw,60px);line-height:.95;color:var(--paper);text-shadow:5px 5px 0 var(--red)}
+.s4 .hd p{margin:16px 0 0;max-width:560px;font:400 clamp(17px,1.5vw,20px)/1.5 Roboto;color:var(--dust)}
+.s4wrap{position:relative;height:300vh;margin:36px -6.5vw 0}
+@supports (height:100svh){.s4wrap{height:300svh}}
+.stage{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:1.1fr 1fr;gap:5vw;padding:92px 6.5vw 64px;align-items:stretch;will-change:transform,opacity}
+@supports (height:100svh){.stage{height:100svh}}
+.lc{display:flex;flex-direction:column;min-height:0}
+.s4t{margin:0 0 12px;font-size:20px;color:var(--sand)}
+.cl{position:relative;flex:1;min-height:0}
+.meter{margin-top:14px}
+.meter .l{display:block;margin-bottom:8px;font-size:15px;color:var(--sand)}
+.mbar{height:24px;border:3px solid var(--ink);border-radius:13px;overflow:hidden;background:var(--paper2)}
+.mbar i{display:block;height:100%;width:26%;background:var(--red);border-right:3px solid var(--ink)}
+.rc{display:flex;flex-direction:column;min-height:0}
+.tray{background:var(--paper2);color:var(--ink);border:4px solid var(--ink);border-radius:10px;box-shadow:8px 8px 0 #0c1019;padding:16px 18px 20px}
+.tray .s4t{color:var(--ink);font-size:19px}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sl{height:clamp(46px,8vh,66px);border:2.5px dashed rgba(23,21,19,.3);border-radius:10px}
+.cls{margin:30px 0 0;font-size:clamp(26px,3vw,46px);line-height:1;color:var(--paper);text-shadow:4px 4px 0 var(--red);opacity:0}
+.lay{position:absolute;inset:0;z-index:3;pointer-events:none}
+.wc{position:absolute;left:0;top:0;display:flex;align-items:center;padding:0 .7em;border:3px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);box-shadow:4px 4px 0 #0c1019;font:400 16px/1.05 "Lilita One";text-transform:uppercase;letter-spacing:.02em;will-change:transform}
+.wc.st{background:var(--sand)}
+.wc .ai{position:absolute;right:-8px;top:-13px;padding:3px 6px 1px;background:var(--red);color:var(--paper);border:2.5px solid var(--ink);border-radius:6px;font:400 13px/1 "Luckiest Guy";letter-spacing:.06em;opacity:0;transform:rotate(8deg)}
+@media (max-width:700px){
+  .stage{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:16px;padding:74px 6.5vw 44px}
+  .s4t{font-size:16px;margin-bottom:8px}
+  .tray{padding:12px 12px 14px;box-shadow:5px 5px 0 #0c1019;border-width:3px}
+  .tray .s4t{font-size:14px}
+  .tg{gap:8px}
+  .sl{height:40px}
+  .cls{margin-top:14px;font-size:22px;text-shadow:3px 3px 0 var(--red)}
+  .wc{border-width:2.5px;border-radius:9px;box-shadow:3px 3px 0 #0c1019}
+  .wc .ai{font-size:11px;right:-6px;top:-11px}
+  .meter{margin-top:10px}.mbar{height:20px}
+}
+.s4wrap.flat{height:auto}
+.s4wrap.flat .stage{position:relative}
+
+/* 5. gallery */
+.s5{background:var(--paper2);padding-bottom:110px}
+.s5 h2.big{text-shadow:6px 6px 0 var(--sand);max-width:13ch}
+.gal{margin:34px -6.5vw 0;padding:34px 6.5vw 62px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.gal::-webkit-scrollbar{display:none}
+.gt{display:flex;gap:34px;width:max-content;align-items:flex-start}
+.eml{position:relative;margin:0;width:260px;flex:none}
+.eml .shot{border:4px solid var(--ink);border-radius:6px;background:#fff;box-shadow:7px 7px 0 var(--ink);overflow:hidden;max-height:520px}
+.eml img{display:block;width:100%;height:auto}
+.eml figcaption{position:absolute;left:12px;bottom:-20px;background:var(--paper);border:3px solid var(--ink);border-radius:8px;padding:6px 11px 3px;font:400 16px/1 "Lilita One";text-transform:uppercase;letter-spacing:.03em;box-shadow:3px 3px 0 var(--ink);white-space:nowrap}
+.eml:nth-child(4n+1){transform:rotate(-1.8deg)}
+.eml:nth-child(4n+2){transform:rotate(1.2deg) translateY(30px)}
+.eml:nth-child(4n+3){transform:rotate(-.6deg) translateY(8px)}
+.eml:nth-child(4n){transform:rotate(1.9deg) translateY(44px)}
+.eml.short{align-self:center}
+.eml.c figcaption{background:var(--sand)}
+.s5 .more{margin-top:20px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.s5 .more .h{font-size:24px;color:var(--mute)}
+
+/* 6. demo */
+.s6{background:var(--navy);color:var(--paper)}
+.s6 .lab2{color:var(--sand)}
+.s6 h2.big{color:var(--paper);text-shadow:7px 7px 0 var(--red);max-width:14ch;font-size:clamp(48px,7vw,108px)}
+.strip{display:grid;grid-template-columns:1fr 40px 1.2fr 40px 1fr;align-items:center;margin-top:76px}
+.arr{width:52px;height:36px;justify-self:center;filter:url(#rough)}
+.pn{position:relative;border:4px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink);box-shadow:8px 8px 0 #0c1019;overflow:hidden}
+.pn .bar{display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-bottom:3px solid var(--ink);background:var(--sand);font:400 16px/1 "Lilita One";text-transform:uppercase;letter-spacing:.03em}
+.pn .bar i{width:11px;height:11px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);display:block}
+.pn .bar span{margin-left:6px}
+.pa{transform:rotate(-1.6deg)}
+.pn .cv{padding:22px 0;display:grid;place-items:center}
+.pa .cv{background:var(--ground)}
+.pc .cv{background:var(--paper2)}
+.pn .fr{width:62%;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);background:#fff;max-height:420px;overflow:hidden}
+.pn img{display:block;width:100%;height:auto}
+.pb{background:var(--ink);color:var(--sand);transform:rotate(.9deg) translateY(26px);border-color:#0c1019;box-shadow:8px 8px 0 var(--red)}
+.pb .bar{background:#2a2622;color:var(--paper);border-bottom-color:#0c1019}
+.pb .bar i{background:#4a443c;border-color:#0c1019}
+.pb ol{list-style:none;margin:0;padding:22px 22px 26px;font:400 15.5px/1.2 ui-monospace,"SF Mono",Menlo,monospace;display:grid;gap:15px}
+.pb li{display:flex;gap:12px;color:var(--paper)}
+.pb li::before{content:">";color:var(--red);font-weight:700}
+.pc{transform:rotate(1.5deg)}
+.pc .bar{background:var(--dust)}
+.tag{position:absolute;right:14px;top:50px;z-index:3;transform:rotate(5deg);background:var(--red);color:var(--paper);border:3px solid var(--ink);border-radius:8px;padding:6px 12px 3px;font:400 20px/1 "Luckiest Guy";text-transform:uppercase;letter-spacing:.04em;box-shadow:3px 3px 0 var(--ink)}
+.s6 .todo{margin:64px 0 0 auto;width:min(480px,100%);transform:rotate(-.8deg);background:var(--paper);box-shadow:5px 5px 0 #0c1019}
+
+/* 7. second reply */
+.s7{background:var(--paper2)}
+.reply2{display:grid;grid-template-columns:1fr minmax(260px,360px);gap:90px;align-items:center}
+.pw2{position:relative;justify-self:center;width:100%}
+.panel.v{aspect-ratio:9/16;background-size:cover;background-position:50% 50%;transform:rotate(1.2deg)}
+.pw2 .play{left:auto;right:-26px;bottom:-30px}
+.bub2{position:relative;background:#fff;border:4px solid var(--ink);border-radius:30px;padding:34px 34px 30px;box-shadow:-8px 8px 0 var(--ink)}
+.bub2 .tail{position:absolute;right:-58px;top:50%;width:66px;height:54px;overflow:visible;transform:scaleX(-1)}
+.bub2 .who{display:flex;align-items:center;gap:10px;margin-top:22px;font:400 17px "Lilita One";text-transform:uppercase;letter-spacing:.03em}
+.bub2 .who::before{content:"";width:26px;height:3px;background:var(--ink)}
+.chips{display:flex;flex-direction:column;align-items:flex-start;gap:20px;margin-top:52px}
+.chip2{border:3px solid var(--ink);border-radius:14px;background:var(--paper);box-shadow:5px 5px 0 var(--ink);padding:12px 20px 8px;font:400 clamp(26px,3vw,42px)/1.05 "Lilita One";text-transform:uppercase;letter-spacing:.02em}
+.chip2:nth-child(1){transform:rotate(-1.8deg);background:var(--sand)}
+.chip2:nth-child(2){transform:rotate(1.3deg) translateY(8px);background:var(--dust)}
+
+/* 8. cases */
+.s8{background:var(--ground)}
+.s8 h2.big{text-shadow:6px 6px 0 var(--sand);max-width:11ch}
+.cases{display:grid;grid-template-columns:repeat(12,1fr);gap:34px 30px;margin-top:70px}
+.cs{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:290px;padding:24px 26px 22px;border:4px solid var(--ink);border-radius:8px;background:var(--paper);box-shadow:8px 8px 0 var(--ink)}
+.cs .l{display:block;font-size:22px;color:var(--mute);margin-bottom:12px}
+.cs .n{font-size:clamp(48px,7vw,112px);line-height:.88;margin:6px 0 0;color:var(--ink)}
+.cs.sm .n{font-size:clamp(40px,4.6vw,72px)}
+.cs.md .n{font-size:clamp(48px,6vw,92px)}
+.cs p{margin:0;font:17px/1.4 Roboto;color:#2b2620;max-width:34ch}
+.cs p.n{max-width:none;font:400 clamp(48px,7vw,112px)/.88 "Luckiest Guy"}
+.cs.sm p.n{font-size:clamp(40px,4.6vw,72px)}
+.cs.md p.n{font-size:clamp(48px,6vw,92px)}
+.cs a{align-self:flex-start;font:400 17px "Lilita One";text-transform:uppercase;letter-spacing:.03em;color:var(--ink);text-decoration:none;border-bottom:3px solid var(--red);padding-bottom:1px}
+.cs a:hover{color:var(--red)}
+.cs.t1{grid-column:span 7;background:var(--sand);transform:rotate(-.8deg)}
+.cs.t2{grid-column:span 5;transform:rotate(.9deg) translateY(22px)}
+.cs.t3{grid-column:span 4;background:var(--navy);color:var(--paper);transform:rotate(.6deg)}
+.cs.t3 .l{color:var(--sand)}.cs.t3 .n{color:var(--paper)}.cs.t3 p{color:var(--dust)}.cs.t3 p.n{color:var(--paper)}.cs.t3 a{color:var(--paper)}
+.cs.t4{grid-column:span 8;background:#fff;transform:rotate(-.5deg) translateY(14px)}
+.cs.t5{grid-column:span 3;background:var(--dust);transform:rotate(-1.2deg)}
+.cs.t6{grid-column:span 5;transform:rotate(.7deg) translateY(18px)}
+.cs.t7{grid-column:span 4;border-style:dashed;box-shadow:none;background:transparent;transform:rotate(-.6deg)}
+.cs .from{position:absolute;right:14px;top:-18px;transform:rotate(4deg);background:var(--red);color:var(--paper);border:3px solid var(--ink);border-radius:8px;padding:5px 10px 2px;font:400 15px/1 "Lilita One";text-transform:uppercase;letter-spacing:.03em;box-shadow:3px 3px 0 var(--ink)}
+
+/* 9. audit */
+.s9{background:var(--paper)}
+.s9 .lab2{justify-content:center}
+.s9 .wrap{max-width:780px;margin:0 auto;text-align:center}
+.compose.static{position:relative;right:auto;bottom:auto;width:100%;max-width:780px;margin:30px auto 0;border-bottom:3px solid var(--ink);border-radius:14px;box-shadow:10px 10px 0 var(--ink);overflow:hidden;text-align:left;transform:rotate(-.5deg)}
+.compose.static .ch{border-radius:0}
+.compose.static .subj{font-size:clamp(46px,5.6vw,76px);white-space:normal;margin-top:22px;margin-bottom:12px;padding-bottom:10px}
+.compose.static .subj .u path{stroke-dashoffset:0}
+.compose.static .f > span:first-child{width:104px;flex:none;font-size:14px}
+.compose.static .f input,.compose.static .f textarea{flex:1;min-width:0;border:0;background:transparent;font:16px Roboto,Arial,sans-serif;color:var(--ink);padding:12px 0;outline:0;resize:none}
+.compose.static .f input::placeholder,.compose.static .f textarea::placeholder{color:#a79d8a}
+.compose.static .f:focus-within{border-bottom-color:var(--red);box-shadow:0 1px 0 var(--red)}
+.compose.static .f.ta{align-items:flex-start}
+.compose.static .f.ta > span:first-child{padding-top:15px}
+.compose.static .wf{padding:20px 20px 22px}
+.compose.static .opt{font-size:12.5px;color:#a79d8a;font-style:normal}
+.s9 .free{margin:46px auto 0;max-width:600px;font:400 clamp(19px,1.8vw,23px)/1.45 Roboto;color:var(--ink);text-align:center}
+.s9 .nokeys{margin:14px 0 0;font:25px/1.1 "Gochi Hand";color:var(--mute);text-align:center}
+.mock{font:22px/1 "Gochi Hand";color:var(--red);margin-left:6px}
+.foot{margin:84px auto 0;max-width:1240px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:22px;border-top:3px solid var(--ink)}
+.foot .nm{margin-right:auto;font-size:26px}
+
+@media (max-width:900px){
+  .s4 .top,.reply2{grid-template-columns:1fr;gap:44px}
+  .strip{grid-template-columns:1fr;gap:10px}
+  .arr{transform:rotate(90deg);margin:6px 0}
+  .pb{transform:rotate(.6deg)}
+  .pn .fr{width:56%}
+  .cs.t1,.cs.t2,.cs.t3,.cs.t4,.cs.t5,.cs.t6,.cs.t7{grid-column:span 12}
+  .pw2{max-width:340px}
+  .reply2 > div:first-child{display:contents}
+  .reply2 .bub2{order:1}.reply2 .pw2{order:2}.reply2 .chips{order:3;margin-top:0}
+}
+@media (max-width:640px){
+  .sec{padding:92px 6.5vw 90px}
+  .sec .lab2{font-size:19px}
+  .wk{padding:20px 14px 26px;margin-top:70px}
+  .wk .note{right:10px;font-size:23px;top:-30px}
+  .wb{height:64px}
+  .sg{font-size:14px;letter-spacing:0}
+  .eml{width:222px}
+  .eml .shot{max-height:430px}
+  .btn{height:56px;font-size:23px;padding:0 26px}
+  .reply2{gap:56px}
+  .pw2 .play{right:-6px}
+  .bub2 .tail{right:auto;left:50px;top:auto;bottom:-52px;transform:rotate(-80deg)}
+  .chip2{font-size:24px}
+  .cs{min-height:0}
+  .compose.static .f > span:first-child{width:84px}
+  .compose.static .subj{font-size:15vw}
+  .foot .nm{flex-basis:100%}
+}
+@media (prefers-reduced-motion:reduce){.wb{clip-path:none;animation:none}}
+.cs .cv{display:block;width:calc(100% + 0px);aspect-ratio:16/10;object-fit:cover;object-position:50% 30%;border:3px solid var(--ink);border-radius:8px;margin-bottom:16px}
+
+/* ================= PHONE PASS (<=640px). Desktop untouched. ================= */
+@media (max-width:640px){
+  :root{--navh:54px}
+  body{font-size:16px}
+  /* nav: scrolls away, small pills, right-aligned, never over content */
+  .nav{position:relative;left:auto;right:auto;top:auto;height:var(--navh);padding:0 18px;justify-content:flex-end;align-items:center;pointer-events:auto}
+  .nav .r{gap:8px}
+  .pill{position:relative;height:36px;padding:0 12px;font-size:13px;gap:6px;border-width:2.5px;border-radius:19px}
+  .pill::after{content:"";position:absolute;left:-3px;right:-3px;top:-4px;bottom:-4px}
+  .pill.dot::before{width:8px;height:8px}
+
+  /* 1. opener = a phone mail compose screen */
+  .s1{height:calc(100svh - var(--navh));min-height:560px;padding:42px 12px 54px;overflow:visible}
+  .s1 > .drafts{position:absolute;left:auto;bottom:auto;top:4px;right:18px;gap:8px;padding:3px 3px 3px 12px;border-radius:19px;z-index:6}
+  .drafts button{position:relative;height:30px;min-width:30px;padding:0}
+  .drafts button::after{content:"";position:absolute;inset:-7px -4px}
+  .inbox{height:100%;display:flex;flex-direction:column;overflow:hidden;box-shadow:5px 5px 0 var(--ink)}
+  .ibar{height:52px;flex:none;padding:0 12px;gap:10px}
+  .ibar .mk{font-size:19px;width:auto;gap:8px}
+  .ibar .mk svg{width:30px;height:22px}
+  .ibar .rt{display:flex;gap:0}
+  .ibar .rt > svg{display:none}
+  .srch{flex:1;height:38px;padding:0 12px;gap:8px;font-size:14px}
+  .srch span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+  .ibody{flex:none;position:relative;top:auto;display:block}
+  .itabs,.itools{display:none}
+  .inbox.sent .itabs{display:flex;height:44px}
+  .rows li{padding:9px 14px;min-height:60px;font-size:14px;align-content:center}
+  .rows li .when{font-size:13px;width:auto;margin-left:10px}
+  .rows li .sub{font-size:14px}
+  .rows li:nth-child(n+3){display:none}
+  .inbox.sent .rows li:nth-child(-n+8){display:flex}
+  .inbox.sent .ibody{flex:1;min-height:0;overflow:hidden;padding-bottom:0}
+  #compose{flex:1 1 0;min-height:0;max-height:none;overflow:hidden;display:flex;flex-direction:column;position:relative;left:auto;right:auto;bottom:auto;width:auto;margin:0;border:0;border-top:3px solid var(--ink);border-radius:0;box-shadow:none;transform:translateY(105%)}
+  #compose.up{animation:up .65s cubic-bezier(.2,1.25,.4,1) forwards}
+  .inbox.sent #compose{display:none}
+  #compose .ch{height:40px;font-size:16px;flex:none;border-radius:0}
+  #compose .f{min-height:44px;margin:0 14px;font-size:15px}
+  #compose .f > span:first-child{width:40px}
+  #compose .chip{font-size:14px}
+  #compose > .subj{font-size:13vw;line-height:.9;white-space:normal;margin:12px 14px 20px;max-width:none}
+  #compose > .subj .u{width:56%;bottom:-18px}
+  #compose > .body{flex:1 1 0;min-height:0!important;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:0 14px;padding:0 0 10px;font-size:16px;line-height:1.45}
+  #compose > .wf{flex:none;padding:10px 14px 14px;border-top:2px solid var(--line);background:var(--paper);display:block}
+  #compose .send{width:100%;height:54px;justify-content:center;font-size:24px;padding:0;animation:pulse 1.3s ease-in-out infinite}
+  #compose .send.down{animation:none}
+  .toast{left:14px;right:14px;bottom:14px;font-size:14px;height:52px}
+  .toast a{display:inline-flex;align-items:center;min-height:44px}
+  .stamp.wait{opacity:0}
+
+  /* 2/4. brands */
+  .s2{padding:64px 0 56px}
+  .s2 .lab{margin:0 18px 28px;gap:16px}
+  .s2 .top{margin:0 18px;gap:20px}
+  .s2 h2{font-size:13vw;text-shadow:4px 4px 0 var(--red)}
+  .s2 .side{font-size:16px;margin:0}
+  .feat{margin:44px 18px 0;gap:12px;grid-template-columns:1fr 1fr 1fr}
+  .fc.big{transform:rotate(-.5deg);padding:26px 20px 20px}
+  .fc.big img{width:100%;max-width:300px;height:auto;max-height:110px;object-fit:contain}
+  .fc.big .cap{font-size:22px}
+  .fc.big .tagx{font-size:14px;top:-16px}
+  .fc.sm:nth-of-type(2),.fc.sm:nth-of-type(3),.fc.sm:nth-of-type(4){transform:none}
+  .fc.sm{padding:14px 10px 12px;align-items:flex-start}
+  .fc.sm img{max-height:48px}
+  .fc .l{font-size:13px;line-height:1.15}
+  .mq{margin-top:48px}
+  .stk{height:64px;padding:0 20px;font-size:20px;border-radius:12px;box-shadow:4px 4px 0 #0c1019}
+  .stk img{height:32px;max-width:140px}
+  .stk.wide img{max-width:160px}
+  .stk.blk img,.stk.tall img{height:44px;max-width:150px}
+  .track{gap:16px;padding:12px 0 16px}
+
+  /* 5. acoustik attak */
+  .s3{padding:64px 18px 64px}
+  .reply{gap:54px}
+  .proof{gap:32px}
+  .pw{display:block}
+  .panel{box-shadow:6px 6px 0 var(--ink)}
+  .play{left:50%;top:calc((100vw - 36px) * 9 / 32);bottom:auto;width:84px;height:84px;transform:translate(-50%,-50%);box-shadow:4px 4px 0 var(--ink)}
+  .play::before{border-left-width:24px;border-top-width:15px;border-bottom-width:15px;margin:-12px 0 0 7px}
+  .play b{bottom:12px;font-size:13px}
+  .vnote{margin:24px 0 0;max-width:none;font-size:15px}
+  .bub{padding:24px 22px 22px;border-radius:24px;box-shadow:6px 6px 0 var(--ink)}
+  .bub q{font-size:11vw}
+  .bub .who{font-size:14px;margin-top:16px}
+  .bub .tail{left:44px;top:-48px;transform:rotate(80deg)}
+  .proof{margin-top:48px}
+  .ctx p{font-size:17px;max-width:none}
+  .ctx p:first-child{font-size:18px}
+  .ctx .fine{font-size:13px}
+  .chart{--g:0px;height:280px;gap:10px;padding:0;margin-bottom:76px}
+  .bar .v{font-size:11.5vw;margin-bottom:8px}
+  .bar .m{font-size:11px;letter-spacing:0;white-space:nowrap;bottom:-28px;text-align:center}
+  .target{right:0}
+  .target span{display:none}
+  .chart::after{content:"dashed line = the 20% benchmark";position:absolute;left:0;right:0;top:calc(100% + 44px);font:400 13px/1.3 Roboto,Arial,sans-serif;color:var(--mute);text-align:left}
+  .estrip{margin-top:20px}
+  .estrip .l{font-size:19px;margin-bottom:18px}
+  .erow{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;margin:0 -18px;padding:6px 18px 20px;scroll-padding:0 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .erow::-webkit-scrollbar{display:none}
+  .ef,.ef:nth-child(n){flex:none;width:62vw;height:calc(62vw * 1.5);scroll-snap-align:start;transform:none;box-shadow:5px 5px 0 var(--ink)}
+  .ef img{min-height:100%}
+
+  /* sections */
+  .sec{padding:64px 18px 64px}
+  .sec .lab2{font-size:18px;margin-bottom:18px}
+  .sec h2.big,.s6 h2.big{font-size:13vw;max-width:none;text-shadow:4px 4px 0 var(--sand)}
+  .s6 h2.big{text-shadow:4px 4px 0 var(--red)}
+  .btn{height:56px;font-size:22px;padding:0 26px;box-shadow:5px 5px 0 var(--ink)}
+
+  /* 6. AI-forward: in-flow, no pinned scene */
+  .s4{padding-bottom:64px}
+  .s4 h2{font-size:11vw;text-shadow:3px 3px 0 var(--red)}
+  .s4 .hd p{font-size:17px;margin-top:14px}
+  .s4wrap{height:auto;margin:32px 0 0}
+  .stage{position:relative;height:auto;display:flex;flex-direction:column;gap:26px;padding:0;opacity:1;transform:none;will-change:auto}
+  .lc{min-height:auto}
+  .s4t{font-size:20px;margin-bottom:14px}
+  .cl{flex:none;display:flex;flex-direction:column;gap:22px}
+  .lay{display:none}
+  .rc .tray{display:none}
+  .cls{opacity:1;transform:none;margin:0;font-size:9.5vw;text-shadow:3px 3px 0 var(--red)}
+  .wc{position:relative;left:auto;top:auto;width:auto;height:auto;transform:none;padding:14px 18px;font-size:17px;line-height:1.15;border-width:3px;border-radius:12px;box-shadow:4px 4px 0 #0c1019;transition:background .45s,color .45s,transform .45s;transition-delay:var(--dl,0ms)}
+  .wc .ai{right:-4px;top:-13px;font-size:15px;padding:4px 8px 2px;transition:opacity .35s,transform .35s;transition-delay:var(--dl,0ms)}
+  .wc.done{background:#cdc5b3;color:#6f675a;transform:rotate(-.4deg)}
+  .wc.done .tx{text-decoration:line-through;text-decoration-thickness:2.5px}
+  .wc.done .ai{opacity:1}
+  .wc.st{font-size:27px;padding:22px 18px 18px;line-height:1.05;box-shadow:5px 5px 0 #0c1019}
+  .wc.st:first-of-type{margin-top:8px}
+  .meter{margin-top:22px}
+  .meter .l{font-size:17px}
+  .mbar{height:26px}
+  .mbar i{transition:width 1.6s cubic-bezier(.2,.9,.2,1)}
+
+  /* 7. gallery: swipeable */
+  .s5{padding-bottom:64px}
+  .gal{margin:22px -18px 0;padding:20px 18px 52px;scroll-snap-type:x mandatory;scroll-padding:0 18px}
+  .gt{gap:22px}
+  .eml[aria-hidden]{display:none}
+  .eml,.eml:nth-child(n){width:70vw;scroll-snap-align:start;transform:none}
+  .eml:nth-child(2n){transform:rotate(.5deg)}
+  .eml:nth-child(2n+1){transform:rotate(-.5deg)}
+  .eml.short{align-self:flex-start}
+  .eml .shot{max-height:min(480px,62svh);box-shadow:5px 5px 0 var(--ink)}
+  .eml figcaption{font-size:16px;bottom:-22px;padding:7px 12px 4px}
+  .s5 .more{margin-top:14px;gap:16px}
+  .s5 .more .h{font-size:22px}
+
+  /* 8. figma -> klaviyo */
+  .strip{margin-top:44px;gap:6px}
+  .pa{transform:rotate(-.5deg)}
+  .pb{transform:rotate(.4deg)}
+  .pc{transform:rotate(.5deg)}
+  .pn{box-shadow:5px 5px 0 #0c1019;border-width:3px}
+  .pb{box-shadow:5px 5px 0 var(--red)}
+  .pn .bar{font-size:15px}
+  .pn .cv{padding:18px 0}
+  .pn .fr{width:fit-content;max-width:78%;max-height:none}
+  .pn .fr img{width:auto;max-width:100%;height:auto;max-height:60svh}
+  .pb ol{font-size:15px;padding:20px 18px 22px;gap:13px}
+  .arr{margin:10px 0}
+  .tag{font-size:18px;top:46px}
+  .s6 .todo{margin:44px 0 0;width:100%;transform:rotate(-.4deg);font-size:15px}
+
+  /* 9. second reply */
+  .reply2{gap:30px}
+  .reply2 > div:first-child{display:contents}
+  .reply2 .bub2{order:1}
+  .reply2 .chips{order:2;margin-top:0;gap:16px}
+  .reply2 .pw2{order:3}
+  .bub2{padding:24px 22px 22px;border-radius:24px;box-shadow:-6px 6px 0 var(--ink)}
+  .bub2 .tail{display:none}
+  .bub2 .who{font-size:15px}
+  .chip2{font-size:25px;padding:11px 16px 7px}
+  .pw2{width:auto;max-width:100%;height:min(62svh,560px);aspect-ratio:9/16;justify-self:center}
+  .pw2 .panel.v{width:100%;height:100%;aspect-ratio:auto;transform:rotate(.6deg);box-shadow:6px 6px 0 var(--ink)}
+  .pw2 .play{left:50%;right:auto;top:50%;bottom:auto;width:84px;height:84px;transform:translate(-50%,-50%)}
+
+  /* 10. case tiles */
+  .cases{grid-template-columns:1fr;gap:30px;margin-top:44px}
+  .cases .cs{grid-column:1/-1;width:100%;min-height:0;padding:20px 20px 20px;gap:12px;border-width:3px;box-shadow:6px 6px 0 var(--ink)}
+  .cases .cs.t7{box-shadow:none}
+  .cs.t1,.cs.t3,.cs.t5,.cs.t7{transform:rotate(-.4deg)}
+  .cs.t2,.cs.t4,.cs.t6{transform:rotate(.4deg)}
+  .cs .cv{margin-bottom:6px;aspect-ratio:16/10}
+  .cs .l{font-size:19px;margin-bottom:8px}
+  .cs .n,.cs p.n,.cs.sm .n,.cs.md .n,.cs.sm p.n,.cs.md p.n{font-size:11vw;line-height:.9}
+  .cs p{font-size:16px}
+  .cs a{display:inline-flex;align-items:center;min-height:44px;font-size:17px;border-bottom:0;padding:0;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:6px}
+  .cs .from{font-size:14px}
+
+  /* 11. audit form */
+  .compose.static{margin-top:22px;transform:rotate(-.3deg);box-shadow:6px 6px 0 var(--ink);border-width:3px}
+  .compose.static .ch{height:42px}
+  .compose.static .f{margin:0 16px}
+  .compose.static label.f{flex-direction:column;align-items:stretch;gap:2px;padding:10px 0 8px}
+  .compose.static label.f > span:first-child{width:auto;font-size:14px;padding-top:0}
+  .compose.static .f input,.compose.static .f textarea{font-size:16px;height:48px;flex:none;padding:0 4px;width:100%;border-radius:0}
+  .compose.static .f textarea{height:auto;min-height:96px;padding:12px 4px;flex:none}
+  .compose.static .f.ta > span:first-child{padding-top:0}
+  .compose.static .opt{font-size:13px}
+  .compose.static .subj{font-size:13vw;margin:18px 16px 14px}
+  .compose.static .wf{display:flex;flex-direction:column;align-items:stretch;padding:18px 16px 20px;gap:12px}
+  .compose.static .send{width:100%;height:56px;justify-content:center;padding:0}
+  .compose.static .mock{margin:0;font-size:22px;text-align:center}
+  .s9 .free{font-size:18px;margin-top:36px}
+  .s9 .nokeys{font-size:24px}
+  .foot{margin-top:56px;gap:10px}
+  .foot .pill{height:44px}
+  .foot .pill::after{display:none}
+}
+@media (max-width:640px) and (max-height:780px){
+  .rows li:nth-child(n+2){display:none}
+  .inbox.sent .rows li:nth-child(-n+8){display:flex}
+  #compose > .f:nth-child(2){display:none}
+  #compose > .subj{margin-bottom:18px}
+}
+@media (max-width:640px) and (prefers-reduced-motion:reduce){#compose{transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="4.5"/></filter>
+  <symbol id="mail" viewBox="0 0 240 170">
+    <rect x="8" y="10" width="224" height="150" rx="14" fill="#faf6ee"/>
+    <path d="M22 26 V150 M218 26 V150" stroke="#c0412e" stroke-width="22"/>
+    <path d="M22 18 L120 94 L218 18" fill="none" stroke="#c0412e" stroke-width="20" stroke-linejoin="round"/>
+    <rect x="8" y="10" width="224" height="150" rx="14" fill="none" stroke="#171513" stroke-width="6"/>
+    <path d="M33 30 V150 M207 30 V150" stroke="#171513" stroke-width="4"/>
+    <path d="M33 30 L120 98 L207 30" fill="none" stroke="#171513" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M10 12 L120 98 L230 12" fill="none" stroke="#171513" stroke-width="6" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<header class="nav">
+  <span class="r"><a class="pill dot" href="#audit">Open to roles</a><a class="pill" href="https://www.linkedin.com/in/hani-siraj-7758a2135/" target="_blank" rel="noopener">CV</a><a class="pill" href="https://www.linkedin.com/in/hani-siraj-7758a2135/" target="_blank" rel="noopener">LinkedIn</a></span>
+</header>
+
+<!-- 1 -->
+<section class="s1" id="s1">
+  <div class="inbox" id="inbox">
+    <div class="ibar">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <span class="mk"><svg viewBox="0 0 240 170"><use href="#mail"/></svg>Inbox</span>
+      <span class="srch"><svg class="ic" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Search mail</span></span>
+      <span class="rt">
+        <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5 1c0 1.8-2.5 2.2-2.5 3.7M12 17.2h.01"/></svg>
+        <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>
+        <span class="av">Y</span>
+      </span>
+    </div>
+    <div class="ibody">
+      <aside class="irail">
+        <span class="cmpz"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20l1.3-4.6L16 4.7l3.3 3.3L8.6 18.7zM14 6.7l3.3 3.3"/></svg>Compose</span>
+        <ul>
+          <li class="b"><svg class="ic" viewBox="0 0 24 24"><path d="M3 13h5l1.5 3h5L16 13h5M5 5h14l2 8v6H3v-6z"/></svg>Inbox<i>2,847</i></li>
+          <li><svg class="ic" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg>Starred</li>
+          <li><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Snoozed</li>
+          <li><svg class="ic" viewBox="0 0 24 24"><path d="M3.5 19.5 21 12 3.5 4.5l.02 5.9L15 12l-11.48 1.6z"/></svg>Sent</li>
+          <li class="on"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h5"/></svg>Drafts<i>1</i></li>
+        </ul>
+        <p class="lb">Labels</p>
+        <ul>
+          <li><b style="background:#c0412e"></b>Steak King</li><li><b style="background:#8a8f99"></b>SharkNinja</li><li><b style="background:#7b5c8f"></b>Bendon</li><li><b style="background:#73906a"></b>Pistachio Papi</li><li><b style="background:#4f7398"></b>Rippl</li><li><b style="background:#c9a25a"></b>BON CHARGE</li><li><b style="background:#2f3a52"></b>Crop Shop Boutique</li>
+        </ul>
+      </aside>
+      <section class="imain">
+        <div class="itools">
+          <svg class="ic" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+          <svg class="ic" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.1-5M19 4v4h-4"/></svg>
+          <svg class="ic" viewBox="0 0 24 24"><path d="M12 6h.01M12 12h.01M12 18h.01"/></svg>
+          <span class="pg">1–50 of 2,847</span>
+        </div>
+        <div class="itabs"><span>Primary</span><span class="on">Promotions <em>31 new</em></span><span>Social</span><span>Updates</span></div>
+        <ul class="rows"><li class="u"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="who">Steak King</span><span class="sub"><b>🥩 MEAT EMPORIUM is open!!</b> - Grab the M4-5 Wagyu Striploin for $368/kg before midnight.</span><span class="when">9:41 am</span></li><li class="u"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="who">Shark</span><span class="sub"><b>$300 off Shark&#x27;s most loved cordless vac!</b> - Cleans both directions + empties itself = game changer</span><span class="when">9:02 am</span></li><li class="u"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="who">Rippl</span><span class="sub"><b>$227 off your second Rippl Nano 🎁</b> - Buy one, get $227 off the second. One for your bench, one to give.</span><span class="when">8:30 am</span></li><li class="u"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="who">Steak King UK</span><span class="sub"><b>15% off the cut you picked 🥩</b> - WELCOME15 takes 15% off your first order. Your cart&#x27;s still there.</span><span class="when">7:52 am</span></li><li class=""><svg class="ic" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="who">Pistachio Papi</span><span class="sub"><b>$12 JARS? 👀</b> - Papi&#x27;s Arrived at Woolworths</span><span class="when">7:15 am</span></li><li class=""><svg class="ic" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="who">Ninja</span><span class="sub"><b>New SLUSHi shades just dropped 🍹</b> - Frosé Pink or Margarita Green? Your pick.</span><span class="when">6:03 am</span></li><li class=""><svg class="ic" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="who">lohnr</span><span class="sub"><b>made to last, if you let it</b> - a few notes on care, from us</span><span class="when">15 Dec</span></li><li class=""><svg class="ic" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="who">Steak King</span><span class="sub"><b>⏰ The $368/kg striploin is back today</b> - Its lowest price, today only. Back to $398/kg at midnight.</span><span class="when">15 Dec</span></li><li class=""><svg class="ic" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="who">Shark</span><span class="sub"><b>60% off the vacuum that does everything!</b> - Spills to broken glass - there&#x27;s nothing it can&#x27;t handle!</span><span class="when">15 Dec</span></li><li class=""><svg class="ic" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="who">Ninja</span><span class="sub"><b>We&#x27;re rewarding your loyalty 👋</b> - Enjoy an extra 12% off your next order. Stacks on Easter Sale prices.</span><span class="when">14 Dec</span></li><li class=""><svg class="ic" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="who">Rippl</span><span class="sub"><b>240 cans. That&#x27;s all it takes.</b> - The lowest MOQ for digital print in Australia.</span><span class="when">14 Dec</span></li><li class=""><svg class="ic" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="who">lohnr</span><span class="sub"><b>look what just landed</b> - brand new pieces added to the rotation</span><span class="when">13 Dec</span></li><li class=""><svg class="ic" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="who">Pistachio Papi</span><span class="sub"><b>20% OFF SITEWIDE!</b> - PAPI&#x27;S EASTER SALE</span><span class="when">13 Dec</span></li><li class=""><svg class="ic" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="who">Ninja</span><span class="sub"><b>Tomorrow 👀</b> - Up to 30% off selected Ninja favourites. Starts tomorrow.</span><span class="when">12 Dec</span></li><li class=""><svg class="ic" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="who">Rippl</span><span class="sub"><b>Three reasons this isn&#x27;t just another branded can.</b> - Victorian volcanic mineral water. Colour-accurate print. Quality guaranteed.</span><span class="when">12 Dec</span></li><li class=""><svg class="ic" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span class="who">Ninja</span><span class="sub"><b>Slushi is now ON SALE!!</b> - Summer is ending but the savings just keep getting better!</span><span class="when">11 Dec</span></li></ul>
+      </section>
+    </div>
+
+    <div class="compose" id="compose">
+      <div class="ch">New message<span class="x">
+        <svg class="ic" viewBox="0 0 20 20"><path d="M4 15h12"/></svg>
+        <svg class="ic" viewBox="0 0 20 20"><path d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6"/></svg>
+        <svg class="ic" viewBox="0 0 20 20"><path d="M4 4l12 12M16 4 4 16"/></svg></span></div>
+      <div class="f"><span>From</span><span class="chip"><img src="img/hani-cut.png" alt="">Hani Siraj</span></div>
+      <div class="f"><span>To</span><span class="chip"><i>Y</i><span id="to">You, hiring for retention</span></span></div>
+      <span class="subj d">Hey, I'm Hani.<svg class="u" viewBox="0 0 600 30" preserveAspectRatio="none"><path pathLength="1" d="M4 18 C 120 6, 260 26, 380 14 S 560 8, 596 20"/></svg></span>
+      <div class="body" id="body"></div>
+      <div class="wf">
+        <button class="send" id="send" type="button">Send <svg viewBox="0 0 24 24" fill="#faf6ee"><path d="M3 20.5 21 12 3 3.5l.02 6.6L15 12 3.02 13.9z"/></svg></button>
+        <span class="tl" aria-hidden="true">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M5 19h14M8 15l4-11 4 11M9.5 11h5"/></svg>
+          <svg class="ic" viewBox="0 0 24 24"><path d="M21 11.5 12.5 20a5 5 0 0 1-7-7L14 4.5a3.4 3.4 0 0 1 4.8 4.8L10.3 17.8a1.7 1.7 0 0 1-2.4-2.4L15.5 7.8"/></svg>
+          <svg class="ic" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
+          <svg class="ic" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m20.5 16-5-5-8 8"/></svg>
+        </span>
+        <svg class="ic bin" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
+      </div>
+    </div>
+    <div class="toast" id="toast">Message sent<a href="#s2">View message</a></div>
+  </div>
+
+  <div class="letter" id="letter">
+    <div class="p t"><s class="k"></s><s></s><s style="width:80%"></s></div>
+    <div class="p m"><s></s><s style="width:70%"></s><s></s><s style="width:84%"></s></div>
+    <div class="p b"><s style="width:60%"></s><s></s><s style="width:30%"></s></div>
+  </div>
+</section>
+
+<!-- the envelope: back, letter, front, flap -->
+<div class="env" id="env" aria-hidden="true">
+  <svg viewBox="0 0 240 170"><rect x="8" y="10" width="224" height="150" rx="14" fill="#faf6ee" stroke="#171513" stroke-width="6"/></svg>
+  <div class="lt" id="lt"><s class="k"></s><s></s><s style="width:70%"></s><s></s><s style="width:55%"></s></div>
+  <svg viewBox="0 0 240 170">
+    <path d="M11 64 V146 a12 12 0 0 0 12 12 H217 a12 12 0 0 0 12 -12 V64 Z" fill="#faf6ee"/>
+    <path d="M22 26 V150 M218 26 V150" stroke="#c0412e" stroke-width="22"/>
+    <path d="M8 24 V146 a14 14 0 0 0 14 14 H218 a14 14 0 0 0 14 -14 V24" fill="none" stroke="#171513" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M33 30 V150 M207 30 V150" stroke="#171513" stroke-width="4"/>
+  </svg>
+  <svg viewBox="0 0 240 170">
+    <g class="flap">
+      <path d="M10 12 L120 98 L230 12 Z" fill="#faf6ee" stroke="#171513" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M22 18 L120 94 L218 18" fill="none" stroke="#c0412e" stroke-width="20" stroke-linejoin="round"/>
+      <path d="M33 30 L120 98 L207 30" fill="none" stroke="#171513" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M10 12 L120 98 L230 12" fill="none" stroke="#171513" stroke-width="6" stroke-linejoin="round"/>
+    </g>
+  </svg>
+</div>
+<svg class="trail" id="trail" aria-hidden="true"><path id="tpath" d=""/></svg>
+<div class="drafts" id="drafts">Draft copy <button type="button" data-v="0" class="on">1</button><button type="button" data-v="1">2</button><button type="button" data-v="2">3</button></div>
+
+<!-- 2 -->
+<section class="s2" id="s2">
+  <div class="tear" data-c="#1c2434"></div>
+  <p class="lab"><span class="slot" id="slot"><svg viewBox="0 0 240 170"><use href="#mail"/></svg></span><span class="stamp" id="stamp">Delivered</span></p>
+  <div class="top">
+    <h2 class="d">I've delivered for 30+ brands</h2>
+    <p class="side">Across Australia, New Zealand, Hong Kong, the UK and the US. From ten-figure household names to small niche stores, I led email and retention for every one of them.</p>
+  </div>
+  <div class="feat">
+    <article class="fc big"><span class="tagx">10-figure brand</span><img src="img/logos/t/sharkninja.svg" alt="Shark and Ninja logos"><p class="cap" style="margin:0">SharkNinja ANZ - I led retention</p></article>
+    <article class="fc sm"><div class="im"><img src="img/logos/t/bendon.svg" alt="Bendon Lingerie"></div><span class="l">Bendon Lingerie</span></article>
+    <article class="fc sm"><div class="im"><img src="img/logos/t/boncharge.png" alt="BON CHARGE"></div><span class="l">BON CHARGE</span></article>
+    <article class="fc sm"><div class="im"><img src="img/logos/t/lifecykel.png" alt="Life Cykel"></div><span class="l">Life Cykel</span></article>
+  </div>
+  <div class="mq"><div class="track"><span class="stk "><img src="img/logos/t/sharkninja.svg" alt="SharkNinja" loading="lazy" decoding="async"></span><span class="stk c1 wide"><img src="img/logos/t/bendon.svg" alt="Bendon Lingerie" loading="lazy" decoding="async"></span><span class="stk dk"><img src="img/logos/t/steakking-wordmark.png" alt="Steak King" loading="lazy" decoding="async"></span><span class="stk c2"><img src="img/logos/t/attakpik.png" alt="Acoustik Attak" loading="lazy" decoding="async"></span><span class="stk "><img src="img/logos/t/boncharge.png" alt="BON CHARGE" loading="lazy" decoding="async"></span><span class="stk c3"><img src="img/logos/t/cropshopboutique.svg" alt="Crop Shop Boutique" loading="lazy" decoding="async"></span><span class="stk "><img src="img/logos/t/rippl.png" alt="Rippl" loading="lazy" decoding="async"></span><span class="stk c1"><img src="img/logos/t/mochidoki.png" alt="Mochidoki" loading="lazy" decoding="async"></span><span class="stk  tall"><img src="img/logos/t/pistachiopapi.png" alt="Pistachio Papi" loading="lazy" decoding="async"></span><span class="stk c2"><img src="img/logos/t/seelbachs.svg" alt="Seelbach&#x27;s" loading="lazy" decoding="async"></span><span class="stk "><img src="img/logos/t/waterdrop.svg" alt="Waterdrop" loading="lazy" decoding="async"></span><span class="stk dk"><img src="img/logos/t/nooma.png" alt="NOOMA" loading="lazy" decoding="async"></span><span class="stk blk"><img src="img/logos/t/helixbiolabs.jpg" alt="Helix Biolabs" loading="lazy" decoding="async"></span><span aria-hidden="true" class="stk "><img src="img/logos/t/sharkninja.svg" alt="" data-a="SharkNinja" loading="lazy" decoding="async"></span><span aria-hidden="true" class="stk c1 wide"><img src="img/logos/t/bendon.svg" alt="" data-a="Bendon Lingerie" loading="lazy" decoding="async"></span><span aria-hidden="true" class="stk dk"><img src="img/logos/t/steakking-wordmark.png" alt="" data-a="Steak King" loading="lazy" decoding="async"></span><span aria-hidden="true" class="stk c2"><img src="img/logos/t/attakpik.png" alt="" data-a="Acoustik Attak" loading="lazy" decoding="async"></span><span aria-hidden="true" class="stk "><img src="img/logos/t/boncharge.png" alt="" data-a="BON CHARGE" loading="lazy" decoding="async"></span><span aria-hidden="true" class="stk c3"><img src="img/logos/t/cropshopboutique.svg" alt="" data-a="Crop Shop Boutique" loading="lazy" decoding="async"></span><span aria-hidden="true" class="stk "><img src="img/logos/t/rippl.png" alt="" data-a="Rippl" loading="lazy" decoding="async"></span><span aria-hidden="true" class="stk c1"><img src="img/logos/t/mochidoki.png" alt="" data-a="Mochidoki" loading="lazy" decoding="async"></span><span aria-hidden="true" class="stk  tall"><img src="img/logos/t/pistachiopapi.png" alt="" data-a="Pistachio Papi" loading="lazy" decoding="async"></span><span aria-hidden="true" class="stk c2"><img src="img/logos/t/seelbachs.svg" alt="" data-a="Seelbach&#x27;s" loading="lazy" decoding="async"></span><span aria-hidden="true" class="stk "><img src="img/logos/t/waterdrop.svg" alt="" data-a="Waterdrop" loading="lazy" decoding="async"></span><span aria-hidden="true" class="stk dk"><img src="img/logos/t/nooma.png" alt="" data-a="NOOMA" loading="lazy" decoding="async"></span><span aria-hidden="true" class="stk blk"><img src="img/logos/t/helixbiolabs.jpg" alt="" data-a="Helix Biolabs" loading="lazy" decoding="async"></span></div></div>
+  <div class="mq rev"><div class="track"><span class="stk dk"><img src="img/logos/t/allfreshseafood.svg" alt="All Fresh Seafood" loading="lazy" decoding="async"></span><span class="stk "><img src="img/logos/t/healthycell.png" alt="HealthyCell" loading="lazy" decoding="async"></span><span class="stk dk"><img src="img/logos/t/steakking-uk.png" alt="Steak King UK" loading="lazy" decoding="async"></span><span class="stk dk"><img src="img/logos/t/blkgrn-white.png" alt="BLK+GRN" loading="lazy" decoding="async"></span><span class="stk c1"><img src="img/logos/t/lohnr.png" alt="lohnr" loading="lazy" decoding="async"></span><span class="stk c2"><img src="img/logos/t/yurtrock.jpg" alt="Yurt Rock" loading="lazy" decoding="async"></span><span class="stk c2"><img src="img/logos/t/palmora.png" alt="Palmora" loading="lazy" decoding="async"></span><span class="stk "><img src="img/logos/t/sunice.png" alt="Sunice" loading="lazy" decoding="async"></span><span class="stk c2"><img src="img/logos/t/kentstreetcellars.png" alt="Kent Street Cellars" loading="lazy" decoding="async"></span><span class="stk "><img src="img/logos/t/handupco.png" alt="Handup" loading="lazy" decoding="async"></span><span class="stk c1"><img src="img/logos/t/lifecykel.png" alt="Life Cykel" loading="lazy" decoding="async"></span><span class="stk dk"><img src="img/logos/t/niaautodesign.svg" alt="NIA Auto Design" loading="lazy" decoding="async"></span><span aria-hidden="true" class="stk dk"><img src="img/logos/t/allfreshseafood.svg" alt="" data-a="All Fresh Seafood" loading="lazy" decoding="async"></span><span aria-hidden="true" class="stk "><img src="img/logos/t/healthycell.png" alt="" data-a="HealthyCell" loading="lazy" decoding="async"></span><span aria-hidden="true" class="stk dk"><img src="img/logos/t/steakking-uk.png" alt="" data-a="Steak King UK" loading="lazy" decoding="async"></span><span aria-hidden="true" class="stk dk"><img src="img/logos/t/blkgrn-white.png" alt="" data-a="BLK+GRN" loading="lazy" decoding="async"></span><span aria-hidden="true" class="stk c1"><img src="img/logos/t/lohnr.png" alt="" data-a="lohnr" loading="lazy" decoding="async"></span><span aria-hidden="true" class="stk c2"><img src="img/logos/t/yurtrock.jpg" alt="" data-a="Yurt Rock" loading="lazy" decoding="async"></span><span aria-hidden="true" class="stk c2"><img src="img/logos/t/palmora.png" alt="" data-a="Palmora" loading="lazy" decoding="async"></span><span aria-hidden="true" class="stk "><img src="img/logos/t/sunice.png" alt="" data-a="Sunice" loading="lazy" decoding="async"></span><span aria-hidden="true" class="stk c2"><img src="img/logos/t/kentstreetcellars.png" alt="" data-a="Kent Street Cellars" loading="lazy" decoding="async"></span><span aria-hidden="true" class="stk "><img src="img/logos/t/handupco.png" alt="" data-a="Handup" loading="lazy" decoding="async"></span><span aria-hidden="true" class="stk c1"><img src="img/logos/t/lifecykel.png" alt="" data-a="Life Cykel" loading="lazy" decoding="async"></span><span aria-hidden="true" class="stk dk"><img src="img/logos/t/niaautodesign.svg" alt="" data-a="NIA Auto Design" loading="lazy" decoding="async"></span></div></div>
+</section>
+
+<!-- 3 -->
+<section class="s3" id="s3">
+  <div class="tear" data-c="#efe8da"></div>
+  <div class="reply">
+    <div class="pw">
+      <div class="panel" id="vid" style="background-image:url('https://i.ytimg.com/vi/2YrHMLZ6mN0/maxresdefault.jpg')"></div>
+      <span class="play" id="play"><b>Play</b></span>
+      <p class="vnote">Video recorded for RetainIQ, where I led strategy and ran this account myself.</p>
+    </div>
+    <div class="bub">
+      <svg class="tail" viewBox="0 0 66 54" aria-hidden="true"><path d="M64 6 L2 40 L64 34" fill="#fff" stroke="#171513" stroke-width="4" stroke-linejoin="round"/><path d="M66 9 V31" stroke="#fff" stroke-width="6"/></svg>
+      <q class="d">"They put their money where their mouth is."</q>
+      <div class="who"><img src="img/logos/t/attakpik.png" alt="Acoustik Attak"><span>Marcus, marketing lead at Acoustik Attak</span></div>
+    </div>
+  </div>
+
+  <div class="proof">
+    <div class="ctx">
+      <p>Marcus knew he could get email to 20% of store revenue if he gave it all his time. He didn't have the time, so he made 20% our benchmark and tied our fee to beating it.</p>
+      <p>He also set the rules: one-day click attribution only. No opens counted. It's the strictest way to measure email there is.</p>
+      <p>We rebuilt the designs, the flows and the campaigns. Months one and two hit the benchmark. Month three reached 23%. Month four, with Black Friday, reached 33%.</p>
+      <p class="fine">Email's share of store revenue, one-day click attribution.</p>
+    </div>
+    <div class="chart" id="chart" style="--t:60.6%">
+      <!-- heights are % of 33 -->
+      <div class="bar hit"><span class="v">20%</span><span class="col" style="--h:60.6%"></span><span class="m">Months 1-2</span></div>
+      <div class="bar hit"><span class="v">23%</span><span class="col" style="--h:69.7%"></span><span class="m">Month 3</span></div>
+      <div class="bar top"><span class="v">33%</span><span class="col" style="--h:100%"></span><span class="m">Month 4 · BFCM</span></div>
+      <div class="target"><span class="h">the benchmark, 20%</span></div>
+    </div>
+  </div>
+
+  <div class="estrip">
+    <span class="l">Some of the emails</span>
+    <div class="erow">
+      <figure class="ef"><img src="img/old/acoustik-13.jpg" alt="Acoustik Attak email design" loading="lazy"></figure>
+      <figure class="ef"><img src="img/old/acoustik-16.jpg" alt="Acoustik Attak email design" loading="lazy"></figure>
+      <figure class="ef"><img src="img/old/acoustik-27.jpg" alt="Acoustik Attak email design" loading="lazy"></figure>
+      <figure class="ef"><img src="img/old/acoustik-32.jpg" alt="Acoustik Attak email design" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="sec s4" id="s4">
+  <div class="tear" data-c="#1c2434"></div>
+  <div class="hd">
+    <h2 class="d">AI-forward, not traditional.</h2>
+    <p>I use AI to take the repeatable work off my plate, so my hours go on strategy.</p>
+  </div>
+  <div class="s4wrap" id="s4wrap">
+    <div class="stage" id="stage">
+      <div class="lc">
+        <p class="s4t l">My week</p>
+        <div class="cl" id="cl"></div>
+        <div class="meter"><span class="l">Time on strategy</span><div class="mbar"><i id="mfill"></i></div></div>
+      </div>
+      <div class="rc">
+        <div class="tray" id="tray">
+          <p class="s4t l">Handled by my AI workflows</p>
+          <div class="tg"><i class="sl"></i><i class="sl"></i><i class="sl"></i><i class="sl"></i><i class="sl"></i><i class="sl"></i></div>
+        </div>
+        <p class="cls d" id="s4close">Same week. More of it spent on the part that moves revenue.</p>
+      </div>
+      <div class="lay" id="lay"><span class="wc"><span class="tx">Build emails in Klaviyo</span><span class=ai>AI</span></span><span class="wc"><span class="tx">Slice and link images</span><span class=ai>AI</span></span><span class="wc"><span class="tx">QA on mobile and desktop</span><span class=ai>AI</span></span><span class="wc"><span class="tx">Set up segments</span><span class=ai>AI</span></span><span class="wc"><span class="tx">Pull the weekly numbers</span><span class=ai>AI</span></span><span class="wc"><span class="tx">Format reports</span><span class=ai>AI</span></span><span class="wc st"><span class="tx">Plan the calendar</span></span><span class="wc st"><span class="tx">Decide the offer</span></span><span class="wc st"><span class="tx">Work out why something won or lost</span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="sec s5" id="s5">
+  <div class="tear" data-c="#efe8da"></div>
+  <p class="lab2 l">Sent</p>
+  <h2 class="d big">Emails I'd put my name on</h2>
+  <div class="gal" id="gal"><div class="gt" id="gt"><figure class="eml"><div class="shot"><img src="img/me-launch.jpg" alt="Steak King email" loading="lazy" decoding="async"></div><figcaption>Steak King</figcaption></figure><figure class="eml"><div class="shot"><img src="img/shark-turboblade.webp" alt="SharkNinja email" loading="lazy" decoding="async"></div><figcaption>SharkNinja</figcaption></figure><figure class="eml c"><div class="shot"><img src="img/nooma-2.jpg" alt="NOOMA email" loading="lazy" decoding="async"></div><figcaption>NOOMA</figcaption></figure><figure class="eml"><div class="shot"><img src="img/old/handup-dare.jpg" alt="Handup email" loading="lazy" decoding="async"></div><figcaption>Handup</figcaption></figure><figure class="eml"><div class="shot"><img src="img/flash-sale-2.jpg" alt="Steak King email" loading="lazy" decoding="async"></div><figcaption>Steak King</figcaption></figure><figure class="eml"><div class="shot"><img src="img/old/acoustik-pick.jpg" alt="Acoustik Attak email" loading="lazy" decoding="async"></div><figcaption>Acoustik Attak</figcaption></figure><figure class="eml"><div class="shot"><img src="img/ninja-slushi.webp" alt="SharkNinja email" loading="lazy" decoding="async"></div><figcaption>SharkNinja</figcaption></figure><figure class="eml c"><div class="shot"><img src="img/old/nia-designs.jpg" alt="NIA Auto Design email" loading="lazy" decoding="async"></div><figcaption>NIA Auto Design</figcaption></figure><figure class="eml"><div class="shot"><img src="img/seelbachs-2.jpg" alt="Seelbach's email" loading="lazy" decoding="async"></div><figcaption>Seelbach's</figcaption></figure><figure class="eml"><div class="shot"><img src="img/old/sunice-winter.jpg" alt="Sunice email" loading="lazy" decoding="async"></div><figcaption>Sunice</figcaption></figure><figure class="eml"><div class="shot"><img src="img/hero-v2.jpg" alt="Steak King email" loading="lazy" decoding="async"></div><figcaption>Steak King</figcaption></figure><figure class="eml"><div class="shot"><img src="img/old/mochidoki-spring.jpg" alt="Mochidoki email" loading="lazy" decoding="async"></div><figcaption>Mochidoki</figcaption></figure><figure class="eml c"><div class="shot"><img src="img/shark-color-story.webp" alt="SharkNinja email" loading="lazy" decoding="async"></div><figcaption>SharkNinja</figcaption></figure><figure class="eml"><div class="shot"><img src="img/old/acoustik-stealth.jpg" alt="Acoustik Attak email" loading="lazy" decoding="async"></div><figcaption>Acoustik Attak</figcaption></figure><figure class="eml"><div class="shot"><img src="img/last-chance.jpg" alt="Steak King email" loading="lazy" decoding="async"></div><figcaption>Steak King</figcaption></figure><figure class="eml short"><div class="shot"><img src="img/healthycell-2.jpg" alt="HealthyCell email" loading="lazy" decoding="async"></div><figcaption>HealthyCell</figcaption></figure><figure class="eml"><div class="shot"><img src="img/old/allfresh-15.jpg" alt="All Fresh Seafood email" loading="lazy" decoding="async"></div><figcaption>All Fresh Seafood</figcaption></figure><figure class="eml c"><div class="shot"><img src="img/old/handup-ok.jpg" alt="Handup email" loading="lazy" decoding="async"></div><figcaption>Handup</figcaption></figure><figure class="eml"><div class="shot"><img src="img/me-hype1.jpg" alt="Steak King email" loading="lazy" decoding="async"></div><figcaption>Steak King</figcaption></figure><figure class="eml"><div class="shot"><img src="img/old/nooma-potassium.jpg" alt="NOOMA email" loading="lazy" decoding="async"></div><figcaption>NOOMA</figcaption></figure><figure class="eml short"><div class="shot"><img src="img/mochidoki-4.jpg" alt="Mochidoki email" loading="lazy" decoding="async"></div><figcaption>Mochidoki</figcaption></figure><figure class="eml"><div class="shot"><img src="img/old/acoustik-early.jpg" alt="Acoustik Attak email" loading="lazy" decoding="async"></div><figcaption>Acoustik Attak</figcaption></figure><figure class="eml c"><div class="shot"><img src="img/old/handup-small.jpg" alt="Handup email" loading="lazy" decoding="async"></div><figcaption>Handup</figcaption></figure><figure class="eml" aria-hidden="true"><div class="shot"><img src="img/me-launch.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Steak King</figcaption></figure><figure class="eml" aria-hidden="true"><div class="shot"><img src="img/shark-turboblade.webp" alt="" loading="lazy" decoding="async"></div><figcaption>SharkNinja</figcaption></figure><figure class="eml c" aria-hidden="true"><div class="shot"><img src="img/nooma-2.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>NOOMA</figcaption></figure><figure class="eml" aria-hidden="true"><div class="shot"><img src="img/old/handup-dare.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Handup</figcaption></figure><figure class="eml" aria-hidden="true"><div class="shot"><img src="img/flash-sale-2.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Steak King</figcaption></figure><figure class="eml" aria-hidden="true"><div class="shot"><img src="img/old/acoustik-pick.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Acoustik Attak</figcaption></figure><figure class="eml" aria-hidden="true"><div class="shot"><img src="img/ninja-slushi.webp" alt="" loading="lazy" decoding="async"></div><figcaption>SharkNinja</figcaption></figure><figure class="eml c" aria-hidden="true"><div class="shot"><img src="img/old/nia-designs.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>NIA Auto Design</figcaption></figure><figure class="eml" aria-hidden="true"><div class="shot"><img src="img/seelbachs-2.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Seelbach's</figcaption></figure><figure class="eml" aria-hidden="true"><div class="shot"><img src="img/old/sunice-winter.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Sunice</figcaption></figure><figure class="eml" aria-hidden="true"><div class="shot"><img src="img/hero-v2.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Steak King</figcaption></figure><figure class="eml" aria-hidden="true"><div class="shot"><img src="img/old/mochidoki-spring.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Mochidoki</figcaption></figure><figure class="eml c" aria-hidden="true"><div class="shot"><img src="img/shark-color-story.webp" alt="" loading="lazy" decoding="async"></div><figcaption>SharkNinja</figcaption></figure><figure class="eml" aria-hidden="true"><div class="shot"><img src="img/old/acoustik-stealth.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Acoustik Attak</figcaption></figure><figure class="eml" aria-hidden="true"><div class="shot"><img src="img/last-chance.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Steak King</figcaption></figure><figure class="eml short" aria-hidden="true"><div class="shot"><img src="img/healthycell-2.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>HealthyCell</figcaption></figure><figure class="eml" aria-hidden="true"><div class="shot"><img src="img/old/allfresh-15.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>All Fresh Seafood</figcaption></figure><figure class="eml c" aria-hidden="true"><div class="shot"><img src="img/old/handup-ok.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Handup</figcaption></figure><figure class="eml" aria-hidden="true"><div class="shot"><img src="img/me-hype1.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Steak King</figcaption></figure><figure class="eml" aria-hidden="true"><div class="shot"><img src="img/old/nooma-potassium.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>NOOMA</figcaption></figure><figure class="eml short" aria-hidden="true"><div class="shot"><img src="img/mochidoki-4.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Mochidoki</figcaption></figure><figure class="eml" aria-hidden="true"><div class="shot"><img src="img/old/acoustik-early.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Acoustik Attak</figcaption></figure><figure class="eml c" aria-hidden="true"><div class="shot"><img src="img/old/handup-small.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Handup</figcaption></figure></div></div>
+  <div class="more"><a class="btn" href="#all-emails">See all the emails</a><span class="h">drag the row, or let it drift</span></div>
+</section>
+
+<!-- 6 -->
+<section class="sec s6" id="s6">
+  <div class="tear" data-c="#1c2434"></div>
+  <p class="lab2 l">How it gets built</p>
+  <h2 class="d big">Figma to Klaviyo, while I do something else</h2>
+  <div class="strip">
+    <div class="pn pa"><div class="bar"><i></i><i></i><i></i><span>Figma</span></div>
+      <div class="cv"><div class="fr"><img src="img/me-launch.jpg" alt="Steak King email design in Figma" loading="lazy"></div></div></div>
+    <svg class="arr" viewBox="0 0 60 40" aria-hidden="true"><path d="M4 20h46M36 6l16 14-16 14" fill="none" stroke="#dccba6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="pn pb"><div class="bar"><i></i><i></i><i></i><span>Terminal</span></div>
+      <ol><li>read frame</li><li>slice images</li><li>link every image</li><li>build template</li><li>create draft campaign</li><li>verify on mobile and desktop</li></ol></div>
+    <svg class="arr" viewBox="0 0 60 40" aria-hidden="true"><path d="M4 20h46M36 6l16 14-16 14" fill="none" stroke="#dccba6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="pn pc"><div class="bar"><i></i><i></i><i></i><span>Klaviyo</span></div><span class="tag">Draft</span>
+      <div class="cv"><div class="fr"><img src="img/me-launch.jpg" alt="The same email as a Klaviyo draft campaign" loading="lazy"></div></div></div>
+  </div>
+  <div class="todo">TO COME: real build replay</div>
+</section>
+
+<!-- 7 -->
+<section class="sec s7" id="s7">
+  <div class="tear" data-c="#efe8da"></div>
+  <p class="lab2 l">Second reply · BLK+GRN</p>
+  <div class="reply2">
+    <div>
+      <div class="bub2">
+        <svg class="tail" viewBox="0 0 66 54" aria-hidden="true"><path d="M64 6 L2 40 L64 34" fill="#fff" stroke="#171513" stroke-width="4" stroke-linejoin="round"/><path d="M66 9 V31" stroke="#fff" stroke-width="6"/></svg>
+        <div class="todo">TO COME: pull-quote from the video</div>
+        <div class="who">Kristen Edwards, BLK+GRN</div>
+      </div>
+      <div class="chips"><span class="chip2">Email revenue more than doubled</span><span class="chip2">+30% engagement</span></div>
+    </div>
+    <div class="pw2">
+      <div class="panel v" id="vid2" style="background-image:url('https://i.ytimg.com/vi/3iSpXiJRX4c/hqdefault.jpg')"></div>
+      <span class="play" id="play2"><b>Play</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="sec s8" id="s8">
+  <div class="tear" data-c="#e6ddcc"></div>
+  <p class="lab2 l">Results</p>
+  <h2 class="d big">The work, case by case</h2>
+  <div class="cases">
+    <article class="cs t1"><img class="cv" src="img/covers/skuk.jpg" alt="" loading="lazy"><div><span class="l">Steak King UK</span><p class="d n">£0 to £112k a month</p></div><p>Launched from scratch, five months.</p><a href="case-studies/steak-king-uk/">Read the case</a></article>
+    <article class="cs t2"><img class="cv" src="img/covers/steakking-preview.webp" alt="" loading="lazy"><div><span class="l">Steak King Hong Kong</span><p class="d n">+152%</p></div><p>Email revenue, year on year.</p><a href="#case-steak-king-hk">Read the case</a></article>
+    <article class="cs t3 md"><img class="cv" src="img/covers/sharkninja-preview.webp" alt="" loading="lazy"><div><span class="l">SharkNinja ANZ</span><p class="d n">276K to 1M+</p></div><p>Active profiles on the list in about 16 months.</p><a href="#case-sharkninja">Read the case</a></article>
+    <article class="cs t4 sm"><img class="cv" src="img/covers/attak.jpg" alt="" loading="lazy"><div><span class="l">Acoustik Attak</span><p class="d n">20% target, 33% delivered</p></div><p>Email's share of store revenue, click-based.</p><a href="#case-acoustik-attak">Read the case</a></article>
+    <article class="cs t5"><img class="cv" src="img/covers/blkgrn.jpg" alt="" loading="lazy"><div><span class="l">BLK+GRN</span><p class="d n">2x</p></div><p>Email revenue more than doubled.</p><a href="#case-blk-grn">Read the case</a></article>
+    <article class="cs t6"><img class="cv" src="img/covers/seelbachs-preview.webp" alt="" loading="lazy"><span class="from">From the archive</span><div><span class="l">Seelbach's</span><p class="d n">+3,789%</p></div><p>Browse abandonment conversion, after live stock checks went into the emails.</p><a href="#case-seelbachs">Read the case</a></article>
+    <article class="cs t7"><img class="cv" src="img/covers/bendon.jpg" alt="" loading="lazy"><div><span class="l">Bendon Lingerie</span><p class="d n">TO COME</p></div><p>TO COME: headline result and one-line description.</p></article>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="sec s9" id="audit">
+  <div class="tear" data-c="#faf6ee"></div>
+  <div class="wrap">
+    <p class="lab2 l">Free audit</p>
+    <form class="compose static" id="auditForm" novalidate>
+      <div class="ch">New message<span class="x">
+        <svg class="ic" viewBox="0 0 20 20"><path d="M4 15h12"/></svg>
+        <svg class="ic" viewBox="0 0 20 20"><path d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6"/></svg>
+        <svg class="ic" viewBox="0 0 20 20"><path d="M4 4l12 12M16 4 4 16"/></svg></span></div>
+      <div class="f"><span>To</span><span class="chip"><img src="img/hani-cut.png" alt="">Hani Siraj</span></div>
+      <span class="subj d">Audit my Klaviyo.<svg class="u" viewBox="0 0 600 30" preserveAspectRatio="none"><path pathLength="1" d="M4 18 C 120 6, 260 26, 380 14 S 560 8, 596 20"/></svg></span>
+      <label class="f"><span>Store URL</span><input type="text" name="store" placeholder="yourstore.com" autocomplete="off"></label>
+      <label class="f"><span>Your name</span><input type="text" name="name" autocomplete="off"></label>
+      <label class="f"><span>Work email</span><input type="email" name="email" autocomplete="off"></label>
+      <label class="f ta"><span>What's bugging you? <em class="opt">(optional)</em></span><textarea name="note" rows="3"></textarea></label>
+      <div class="wf">
+        <button class="send" id="auditSend" type="submit">Send <svg viewBox="0 0 24 24" fill="#faf6ee"><path d="M3 20.5 21 12 3 3.5l.02 6.6L15 12 3.02 13.9z"/></svg></button>
+        <span class="mock" id="mock" hidden>Mockup only. Nothing was sent.</span>
+      </div>
+    </form>
+    <p class="free">Free. I'll send back a health score, the findings ranked by impact and a 90-day plan.</p>
+    <p class="nokeys">I'll never ask for API keys in this form.</p>
+  </div>
+  <div class="foot"><span class="nm d">Hani Siraj</span><a class="pill" href="#cv">CV</a><a class="pill" href="#li">LinkedIn</a><a class="pill" href="#email">Email</a></div>
+</section>
+
+<script>
+(function () {
+  function tear(seed, w) {
+    var x = 0, d = "M0 46 L0 " + (20 + (seed % 7)), r = seed;
+    function rnd() { r = (r * 9301 + 49297) % 233280; return r / 233280; }
+    while (x < w) { x += 14 + rnd() * 26; d += " L" + x.toFixed(1) + " " + (8 + rnd() * 30).toFixed(1); }
+    return d + " L" + w + " 46 Z";
+  }
+  [].forEach.call(document.querySelectorAll(".tear"), function (t, i) {
+    t.innerHTML = '<svg viewBox="0 0 1440 46" preserveAspectRatio="none"><path fill="' + t.dataset.c + '" d="' + tear(17 + i * 31, 1440) + '"/></svg>';
+  });
+
+  try { var to = new URLSearchParams(location.search).get("to"); if (to) { to = to.slice(0, 40); document.getElementById("to").textContent = "The team at " + to; } } catch (e) {}
+  var DRAFTS = [
+    "Welcome to my portfolio.\n\nI turn email into a revenue engine for e-commerce brands. Retention is my specialty, and I've helped generate over $50 million in email-attributed revenue for brands around the world.\n\nI'm an AI-forward retention marketer. I've led the retention team at three agencies, working with brands across the US, the UK, Australia, New Zealand and Hong Kong.\n\nPress send and I'll show you a bit more about me and my work.\n\nHani",
+    "Welcome to my portfolio.\n\nI'm an AI-forward email and retention specialist for e-commerce brands. Over $50 million in email-attributed revenue so far, across the US, the UK, Australia, New Zealand and Hong Kong.\n\nI've led retention at three agencies, for brands from household names to small niche stores.\n\nPress send and I'll show you the work.\n\nHani",
+    "Welcome to my portfolio.\n\nI help e-commerce brands make more money from email. I've led retention teams at three agencies and helped generate over $50 million in email-attributed revenue along the way.\n\nI lean on AI for the heavy lifting, so my time goes on strategy.\n\nPress send and I'll show you a bit more about me and my work.\n\nHani"
+  ];
+  var TEXT = DRAFTS[0];
+
+  var s1 = document.getElementById("s1"), inbox = document.getElementById("inbox"), compose = document.getElementById("compose");
+  var body = document.getElementById("body"), sendBtn = document.getElementById("send");
+  var letter = document.getElementById("letter"), env = document.getElementById("env"), lt = document.getElementById("lt");
+  var flap = env.querySelector(".flap"), slot = document.getElementById("slot"), stamp = document.getElementById("stamp");
+  var trail = document.getElementById("trail"), tpath = document.getElementById("tpath");
+  var pt = letter.querySelector(".t"), pb = letter.querySelector(".b");
+  var typing = null, busy = false, done = false;
+  var PH = window.matchMedia && matchMedia("(max-width:640px)").matches;
+  if (PH) s1.appendChild(document.getElementById("drafts"));
+  var IO = "cubic-bezier(.65,0,.25,1)";
+
+  function reserve() {
+    body.style.minHeight = "0"; body.innerHTML = '<span id="tx"></span><span class="caret"></span>';
+    var t = document.getElementById("tx"); t.textContent = TEXT;
+    body.style.minHeight = body.scrollHeight + "px"; t.textContent = "";
+  }
+  function type() {
+    reserve(); var i = 0;
+    var tx = document.getElementById("tx");
+    typing = setInterval(function () { i += 2; tx.textContent = TEXT.slice(0, i); if (PH) body.scrollTop = body.scrollHeight; if (i >= TEXT.length) { clearInterval(typing); typing = null; compose.classList.add("typed"); sendBtn.classList.add("ready"); } }, 14);
+  }
+  function openDraft() { compose.classList.add("up"); setTimeout(type, 520); }
+  window.__skip = function () {
+    compose.classList.add("up", "typed"); if (typing) { clearInterval(typing); typing = null; }
+    if (!document.getElementById("tx")) reserve();
+    document.getElementById("tx").textContent = TEXT; sendBtn.classList.add("ready");
+    if (PH) body.scrollTop = 0;
+  };
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function A(el, kf, o) { return el.animate(kf, Object.assign({ fill: "forwards" }, o)).finished; }
+  function box(el) { return el.getBoundingClientRect(); }
+  function scrollTween(to, ms) {
+    var from = window.scrollY, t0 = performance.now();
+    return new Promise(function (res) {
+      (function step(now) {
+        var k = Math.min(1, (now - t0) / ms), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+        window.scrollTo(0, from + (to - from) * e);
+        if (k < 1) requestAnimationFrame(step); else res();
+      })(t0);
+    });
+  }
+
+  async function send() {
+    if (busy || done) return; busy = true;
+    window.__skip(); sendBtn.classList.remove("ready"); sendBtn.classList.add("down");
+    slot.classList.add("wait"); stamp.classList.add("wait");
+    await wait(170);
+    // 1. the whole screen, inbox and draft, shrinks to one sheet
+    var sb1 = box(s1), ib = box(inbox);
+    var cx = ib.left + ib.width / 2, cy = Math.min(ib.top + ib.height / 2, innerHeight / 2 + 20);
+    letter.style.left = (cx - sb1.left - 120) + "px"; letter.style.top = (cy - sb1.top - 156) + "px";
+    [].forEach.call(inbox.children, function (c) { A(c, [{ opacity: 1 }, { opacity: 0 }], { duration: 220 }); });
+    var base = getComputedStyle(inbox).transform; base = base === "none" ? "" : base;
+    await A(inbox, [{ transform: base + " translate(0,0) scale(1)" },
+                    { transform: base + " translate(0," + (cy - (ib.top + ib.height / 2)) + "px) scale(" + (240 / ib.width) + "," + (312 / ib.height) + ")" }], { duration: 480, easing: IO });
+    inbox.style.visibility = "hidden"; letter.style.opacity = 1;
+    // 2. folded in three
+    await A(pb, [{ transform: "rotateX(0)" }, { transform: "rotateX(-180deg) translateZ(1px)" }], { duration: 320, easing: IO });
+    await A(pt, [{ transform: "rotateX(0)" }, { transform: "rotateX(180deg) translateZ(-2px)" }], { duration: 320, easing: IO });
+    // 3. into the envelope, flap shut: the red M
+    var lb = box(letter);
+    env.style.left = (lb.left + lb.width / 2 - 120) + "px"; env.style.top = (lb.top + lb.height / 2 - 40) + "px";
+    lt.style.opacity = 1; letter.style.opacity = 0;
+    await A(env, [{ opacity: 0, transform: "scale(.85)" }, { opacity: 1, transform: "scale(1)" }], { duration: 200, easing: "ease-out" });
+    await A(lt, [{ transform: "translateY(0)" }, { transform: "translateY(130px)" }], { duration: 280, easing: IO });
+    lt.style.opacity = 0;
+    await A(flap, [{ transform: "scaleY(-1)" }, { transform: "scaleY(1)" }], { duration: 300, easing: IO });
+    await wait(220);
+    // 4. it flies down the page to its slot while the page follows
+    var eb = box(env), s2top = document.getElementById("s2").getBoundingClientRect().top + window.scrollY;
+    var target = Math.max(0, s2top - 40), sb = box(slot);
+    var ex = sb.left + sb.width / 2, ey = sb.top + sb.height / 2 - (target - window.scrollY);
+    var sx = eb.left + eb.width / 2, sy = eb.top + eb.height / 2;
+    var k = sb.width / 240, dx = ex - sx, dy = ey - sy;
+    // dotted trail, in page coordinates
+    var Y0 = window.scrollY;
+    trail.style.height = document.documentElement.scrollHeight + "px";
+    var c1x = sx + Math.min(260, innerWidth * .2), c1y = sy + Y0 + (ey + target - sy - Y0) * .35, c2x = ex - Math.min(220, innerWidth * .15), c2y = sy + Y0 + (ey + target - sy - Y0) * .75;
+    tpath.setAttribute("d", "M" + sx + " " + (sy + Y0) + " C " + c1x + " " + c1y + ", " + c2x + " " + c2y + ", " + ex + " " + (ey + target));
+    var len = tpath.getTotalLength(), steps = 36, kf = [];
+    for (var j = 0; j <= steps; j++) {
+      var q = tpath.getPointAtLength(len * j / steps), u = j / steps;
+      var sc = 1 + (k - 1) * u;
+      kf.push({ transform: "translate(" + (q.x - sx) + "px," + (q.y - (sy + Y0) - (target - Y0) * ease(u)) + "px) rotate(" + (Math.sin(u * Math.PI) * -10) + "deg) scale(" + sc + ")" });
+    }
+    function ease(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+    tpath.style.strokeDashoffset = 0;
+    A(trail, [{ opacity: 0 }, { opacity: .55, offset: .15 }, { opacity: .55, offset: .8 }, { opacity: 0 }], { duration: 1900 });
+    await Promise.all([A(env, kf, { duration: 1300, easing: "linear" }), scrollTween(target, 1300)]);
+    // 5. it becomes the icon next to "Delivered to"
+    slot.classList.remove("wait"); stamp.classList.remove("wait"); stamp.classList.add("hit"); env.style.opacity = 0; env.getAnimations().forEach(function (a) { a.cancel(); });
+    env.style.opacity = 0;
+    slot.animate([{ transform: "scale(1.25)" }, { transform: "scale(1)" }], { duration: 300, easing: "cubic-bezier(.3,1.6,.5,1)" });
+    // 6. scroll back up and the inbox is there again, draft gone, "Message sent"
+    var h0 = s1.offsetHeight;
+    inbox.getAnimations().forEach(function (a) { a.cancel(); });
+    [].forEach.call(inbox.children, function (c) { c.getAnimations().forEach(function (a) { a.cancel(); }); });
+    letter.style.opacity = 0; inbox.classList.add("sent"); inbox.style.visibility = "visible";
+    var dc = document.querySelector(".irail li.on i"); if (dc) dc.textContent = "";
+    var dh = s1.offsetHeight - h0; if (dh) window.scrollBy(0, dh);
+    document.getElementById("drafts").style.display = "none";
+    busy = false; done = true;
+  }
+  sendBtn.addEventListener("click", send);
+  window.__send = send;
+
+  [].forEach.call(document.querySelectorAll("#drafts button"), function (b) {
+    b.addEventListener("click", function () {
+      if (busy || done) return;
+      TEXT = DRAFTS[+b.dataset.v];
+      [].forEach.call(document.querySelectorAll("#drafts button"), function (x) { x.classList.toggle("on", x === b); });
+      if (typing) clearInterval(typing); sendBtn.classList.remove("ready"); type();
+    });
+  });
+  window.__draft = function (i) { document.querySelector('#drafts button[data-v="' + i + '"]').click(); };
+
+  var vid = document.getElementById("vid");
+  function playClip() {
+    if (vid.querySelector("iframe")) return;
+    document.getElementById("play").style.display = "none";
+    vid.insertAdjacentHTML("beforeend", '<iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/2YrHMLZ6mN0?start=112&end=203&autoplay=1&rel=0&cc_load_policy=1" title="Acoustik Attak on the results" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>');
+  }
+  vid.addEventListener("click", playClip);
+  document.getElementById("play").addEventListener("click", playClip);
+
+  var chart = document.getElementById("chart");
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es, o) { es.forEach(function (e) { if (e.isIntersecting) { chart.classList.add("go"); o.disconnect(); } }); }, { threshold: .4 }).observe(chart);
+  }
+  setTimeout(openDraft, 450);
+})();
+</script>
+<script>
+(function () {
+
+  // gallery drift
+  var gal = document.getElementById("gal"), gt = document.getElementById("gt");
+  var pos = 0, hold = 0, vis = true;
+  var PH = window.matchMedia && matchMedia("(max-width:640px)").matches;
+  var reduce = PH || (window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches);
+  if (PH) { var hint = document.querySelector(".s5 .more .h"); if (hint) hint.textContent = "swipe the row"; }
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }).observe(gal);
+  function pause() { hold = performance.now() + 3000; pos = gal.scrollLeft; }
+  ["pointerdown", "wheel", "touchstart", "keydown", "pointerenter"].forEach(function (n) { gal.addEventListener(n, pause, { passive: true }); });
+  gal.addEventListener("scroll", function () { if (performance.now() < hold) pos = gal.scrollLeft; }, { passive: true });
+  function tick() {
+    if (!reduce && vis && performance.now() > hold) {
+      var half = gt.scrollWidth / 2; pos += .45;
+      if (pos >= half) pos -= half;
+      gal.scrollLeft = pos;
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  // vertical video facade
+  var v2 = document.getElementById("vid2");
+  function playV() {
+    if (v2.querySelector("iframe")) return;
+    document.getElementById("play2").style.display = "none";
+    v2.insertAdjacentHTML("beforeend", '<iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/3iSpXiJRX4c?autoplay=1&rel=0&cc_load_policy=1" title="BLK+GRN on the results" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>');
+  }
+  v2.addEventListener("click", playV);
+  document.getElementById("play2").addEventListener("click", playV);
+
+  // audit form never submits
+  document.getElementById("auditForm").addEventListener("submit", function (e) { e.preventDefault(); document.getElementById("mock").hidden = false; });
+
+  // the draft switcher only matters while the opener is on screen
+  var dr = document.getElementById("drafts");
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { dr.style.visibility = es[0].isIntersecting ? "visible" : "hidden"; }).observe(document.getElementById("s1"));
+})();
+</script>
+<script>
+(function () {
+  var wrap = document.getElementById("s4wrap"), stage = document.getElementById("stage"), cl = document.getElementById("cl");
+  var lay = document.getElementById("lay"), tray = document.getElementById("tray"), mfill = document.getElementById("mfill"), cls = document.getElementById("s4close");
+  var chips = [].slice.call(lay.children), slots = [].slice.call(tray.querySelectorAll(".sl"));
+  var ROT = [-1.4, .9, -.6, 1.2, -1, .7, 1.1, -.8, .5], WF = [.72, .84, .64, .78, .7, .82, .9, .9, .94];
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches;
+  if (window.matchMedia && matchMedia("(max-width:640px)").matches) {
+    // phone: no pinned scene. The week is an in-flow list; the six repeatable tasks get stamped AI and struck as they scroll in.
+    chips.forEach(function (c) { cl.appendChild(c); });
+    var queue = [], timer = null;
+    function drain() {
+      if (!queue.length) { timer = null; return; }
+      var c = queue.shift(); c.classList.add("done");
+      timer = setTimeout(drain, 260);
+    }
+    var ai = chips.slice(0, 6);
+    function markDone(c) { if (reduce) c.classList.add("done"); else { queue.push(c); if (!timer) drain(); } }
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.filter(function (e) { return e.isIntersecting; }).sort(function (a, b) { return a.boundingClientRect.top - b.boundingClientRect.top; }).forEach(function (e) { io.unobserve(e.target); markDone(e.target); });
+      }, { threshold: 1, rootMargin: "0px 0px -22% 0px" });
+      ai.forEach(function (c) { io.observe(c); });
+      var mo = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { mfill.style.width = "90%"; mo.disconnect(); } }, { threshold: .9 });
+      mo.observe(mfill.parentNode);
+    } else { ai.forEach(function (c) { c.classList.add("done"); }); mfill.style.width = "90%"; }
+    return;
+  }
+  if (reduce) wrap.classList.add("flat");
+  var G = null, lastP = -1, lastF = -1;
+  function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function ease(x) { return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
+  function rel(el) { var r = el.getBoundingClientRect(), s = stage.getBoundingClientRect(); return { x: r.left - s.left, y: r.top - s.top, w: r.width, h: r.height }; }
+  function measure() {
+    var c = rel(cl), phone = innerWidth < 700, gap = phone ? 6 : 10;
+    var rowH = clamp((c.h - 8 * gap) / 9, 24, 58);
+    var sl = slots.map(rel);
+    G = { c: c, gap: gap, rowH: rowH, fs0: clamp(rowH * .4, 11, 19), H0: 9 * rowH + 8 * gap, sl: sl, fsT: clamp(sl[0].h * .27, 11, 16),
+          fsE: clamp(((c.h - 2 * gap) / 3) * .24, 18, 34) };
+    lastP = -1;
+  }
+  function update(p) {
+    var g = G, c = g.c, removed = 0, i;
+    for (i = 0; i < 6; i++) {
+      var k = 5 - i, u = clamp((p - (.1 + k * .09)) / .2, 0, 1), e = ease(u); removed += e;
+      var el = chips[i], sx = c.x, sy = c.y + i * (g.rowH + g.gap), sw = c.w * WF[i], sh = g.rowH, t = g.sl[k];
+      var x = lerp(sx, t.x, e), y = lerp(sy, t.y, e) - Math.sin(Math.PI * e) * 26, w = lerp(sw, t.w, e), h = lerp(sh, t.h, e);
+      el.style.width = w + "px"; el.style.height = h + "px"; el.style.fontSize = lerp(g.fs0, g.fsT, e) + "px";
+      el.style.transform = "translate(" + x + "px," + y + "px) rotate(" + (ROT[i] * (1 - e)) + "deg)";
+      el.style.zIndex = u > 0 && u < 1 ? 5 : 1;
+      el.firstChild.nextSibling.style.opacity = clamp(u * 4 - .1, 0, 1);
+    }
+    var gr = removed / 6, top = c.y + (6 - removed) * (g.rowH + g.gap), bottom = c.y + lerp(g.H0, c.h, gr);
+    var sh2 = (bottom - top - 2 * g.gap) / 3;
+    for (i = 6; i < 9; i++) {
+      var el2 = chips[i], s = i - 6, w2 = lerp(c.w * WF[i], c.w, gr);
+      el2.style.width = w2 + "px"; el2.style.height = sh2 + "px"; el2.style.fontSize = lerp(g.fs0, g.fsE, gr) + "px";
+      el2.style.transform = "translate(" + c.x + "px," + (top + s * (sh2 + g.gap)) + "px) rotate(" + (ROT[i] * (1 - gr)) + "deg)";
+    }
+    mfill.style.width = lerp(26, 90, gr) + "%";
+    var ce = clamp((p - .8) / .1, 0, 1);
+    cls.style.opacity = ce; cls.style.transform = "translateY(" + (1 - ce) * 16 + "px)";
+  }
+  function frame() {
+    var r = wrap.getBoundingClientRect(), range = Math.max(1, r.height - innerHeight);
+    var p = reduce ? 1 : clamp(-r.top / range, 0, 1);
+    var f = reduce ? 1 : clamp(Math.max((innerHeight - r.top) / (innerHeight * .6), p / .1), 0, 1);
+    if (G && (p !== lastP)) { update(p); lastP = p; }
+    if (f !== lastF) { stage.style.opacity = f; stage.style.transform = "translateY(" + (1 - f) * 40 + "px)"; lastF = f; }
+    requestAnimationFrame(frame);
+  }
+  window.addEventListener("resize", function () { if (G) measure(); });
+  function go() { measure(); requestAnimationFrame(frame); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go();
+  window.__s4 = function (p) { var r = wrap.getBoundingClientRect(), top = r.top + scrollY, range = wrap.offsetHeight - innerHeight; window.scrollTo(0, top + p * range); };
+})();
+</script>
+</body>
+</html>
