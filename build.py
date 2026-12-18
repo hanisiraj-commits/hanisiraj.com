@@ -7,10 +7,11 @@
 Sources (relative to the workspace root, the folder above this repo):
   reference/portfolio-v2/site-mock-v10/              homepage (v10.src.html + build.py + img/)
   reference/portfolio-v2/case-studies/steak-king-uk/ case study (index.html + assets it references)
+  reference/portfolio-v2/case-studies/bendon/        case study (index.html + assets it references)
 
-The case study is encrypted with StatiCrypt. Its passphrase is read from
-keys/hanisiraj-com-case-study-password.txt (gitignored). The unencrypted page
-is only ever written to a temporary folder, never into this repo.
+Each case study is encrypted with StatiCrypt. The passphrase is read from
+keys/hanisiraj-com-case-study-password.txt (gitignored). The unencrypted pages
+are only ever written to a temporary folder, never into this repo.
 """
 from __future__ import annotations
 
@@ -26,7 +27,14 @@ SITE = Path(__file__).resolve().parent
 WORKSPACE = SITE.parent
 PORTFOLIO = WORKSPACE / "reference" / "portfolio-v2"
 HOME_SRC = PORTFOLIO / "site-mock-v10"
-CASE_SRC = PORTFOLIO / "case-studies" / "steak-king-uk"
+CASES_SRC = PORTFOLIO / "case-studies"
+# slug: (asset folder prefixes the page may reference, gate title, strings that must not survive encryption)
+CASES = {
+    "steak-king-uk": (("assets-v3/webp/", "art/web/"), "Steak King UK case study",
+                      ("Steak King UK launch playbook", "assets-v3/webp")),
+    "bendon": (("assets/", "art/web/"), "Bendon case study",
+               ("The store data playbook", "assets/nz-flow", "NZ$327,042")),
+}
 PASSWORD_FILE = WORKSPACE / "keys" / "hanisiraj-com-case-study-password.txt"
 STATICRYPT = "staticrypt@3.5.4"
 
@@ -84,6 +92,15 @@ def build_home() -> None:
     page = must_replace(page, "£0 to £50k+ a month", "£0 to £112k a month", "Steak King UK figure")
     page = must_replace(page, "350k to 1M+", "276K to 1M+", "SharkNinja figure")
     page = must_replace(page, '<a href="#case-steak-king-uk">', '<a href="case-studies/steak-king-uk/">', "Steak King UK link")
+    # Bendon: real tile in place of the "to come" placeholder. No client figure on the public homepage.
+    page = must_replace(
+        page,
+        '<article class="cs t7"><img class="cv" src="@IMG/covers/bendon.jpg" alt="" loading="lazy"><div><span class="l">Bendon Lingerie</span><p class="d n">TO COME</p></div><p>TO COME: headline result and one-line description.</p></article>',
+        '<article class="cs t7 sm"><img class="cv" src="@IMG/covers/bendon-store.jpg" alt="" loading="lazy"><div><span class="l">Bendon Lingerie</span><p class="d n">Record month</p></div><p>Offline store data the brand had overlooked for four years, put to work in email.</p><a href="case-studies/bendon/">Read the case</a></article>',
+        "Bendon tile")
+    page = must_replace(page, ".cs.t7{grid-column:span 4;border-style:dashed;box-shadow:none;background:transparent;transform:rotate(-.6deg)}",
+                        ".cs.t7{grid-column:span 4;background:#fff;transform:rotate(-.6deg)}", "Bendon tile style")
+    page = must_replace(page, ".cases .cs.t7{box-shadow:none}", "", "Bendon tile mobile style")
 
     page = page.replace("@IMG/", "img/")
     page = set_robots(page)
@@ -94,13 +111,15 @@ def build_home() -> None:
     print(f"homepage: index.html + {n} images")
 
 
-def build_case_study() -> None:
-    page = (CASE_SRC / "index.html").read_text()
-    page = must_replace(page, 'href="../../cv/Hani_Siraj_CV_2026.pdf"', f'href="{LINKEDIN}"', "case-study CV link")
+def build_case_study(slug: str) -> None:
+    prefixes, title, leak_markers = CASES[slug]
+    src = CASES_SRC / slug
+    page = (src / "index.html").read_text()
+    page = must_replace(page, 'href="../../cv/Hani_Siraj_CV_2026.pdf"', f'href="{LINKEDIN}"', f"{slug} CV link")
     page = set_robots(page)
 
-    out = SITE / "case-studies" / "steak-king-uk"
-    n = copy_refs(page, CASE_SRC, out, ("assets-v3/webp/", "art/web/"))
+    out = SITE / "case-studies" / slug
+    n = copy_refs(page, src, out, prefixes)
 
     if not PASSWORD_FILE.is_file():
         sys.exit(f"build stopped: passphrase file missing ({PASSWORD_FILE.relative_to(WORKSPACE)})")
@@ -113,7 +132,7 @@ def build_case_study() -> None:
         subprocess.run(
             ["npx", "--yes", STATICRYPT, "index.html", "-d", "encrypted", "--short",
              "--config", "false", "--remember", "30",
-             "--template-title", "Steak King UK case study",
+             "--template-title", title,
              "--template-instructions", "This case study is private for now. Enter the password Hani sent you.",
              "--template-button", "OPEN",
              "--template-color-primary", "#c0412e", "--template-color-secondary", "#f3ede2"],
@@ -122,10 +141,12 @@ def build_case_study() -> None:
         shell = (tmp_path / "encrypted" / "index.html").read_text()
 
     shell = set_robots(shell)
-    if "Steak King UK launch playbook" in shell or "assets-v3/webp" in shell:
-        sys.exit("build stopped: the encrypted page still contains plain text from the case study")
+    if any(marker in shell for marker in leak_markers):
+        sys.exit(f"build stopped: the encrypted {slug} page still contains plain text from the case study")
+    if not all(marker in page for marker in leak_markers):
+        sys.exit(f"build stopped: a leak marker for {slug} is no longer in the source, so the check proves nothing")
     (out / "index.html").write_text(shell)
-    print(f"case study: encrypted index.html + {n} images")
+    print(f"{slug}: encrypted index.html + {n} images")
 
 
 def publish() -> None:
@@ -146,7 +167,8 @@ def main() -> None:
         elif target.exists():
             target.unlink()
     build_home()
-    build_case_study()
+    for slug in CASES:
+        build_case_study(slug)
     if "--publish" in sys.argv:
         publish()
 
