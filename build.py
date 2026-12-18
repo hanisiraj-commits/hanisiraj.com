@@ -8,6 +8,7 @@ Sources (relative to the workspace root, the folder above this repo):
   reference/portfolio-v2/site-mock-v10/              homepage (v10.src.html + build.py + img/)
   reference/portfolio-v2/case-studies/steak-king-uk/ case study (index.html + assets it references)
   reference/portfolio-v2/case-studies/bendon/        case study (index.html + assets it references)
+  reference/portfolio-v2/case-studies/seelbachs/     case study (index.html + assets it references)
 
 Each case study is encrypted with StatiCrypt. The passphrase is read from
 keys/hanisiraj-com-case-study-password.txt (gitignored). The unencrypted pages
@@ -34,6 +35,8 @@ CASES = {
                       ("Steak King UK launch playbook", "assets-v3/webp")),
     "bendon": (("assets/", "art/web/"), "Bendon case study",
                ("The store data playbook", "assets/nz-flow", "NZ$327,042")),
+    "seelbachs": (("assets/", "art/web/"), "Seelbach's case study",
+                  ("The live stock playbook", "assets/block-", "US$59,548")),
 }
 PASSWORD_FILE = WORKSPACE / "keys" / "hanisiraj-com-case-study-password.txt"
 STATICRYPT = "staticrypt@3.5.4"
@@ -101,6 +104,7 @@ def build_home() -> None:
     page = must_replace(page, ".cs.t7{grid-column:span 4;border-style:dashed;box-shadow:none;background:transparent;transform:rotate(-.6deg)}",
                         ".cs.t7{grid-column:span 4;background:#fff;transform:rotate(-.6deg)}", "Bendon tile style")
     page = must_replace(page, ".cases .cs.t7{box-shadow:none}", "", "Bendon tile mobile style")
+    page = must_replace(page, '<a href="#case-seelbachs">', '<a href="case-studies/seelbachs/">', "Seelbach's link")
 
     page = page.replace("@IMG/", "img/")
     page = set_robots(page)
