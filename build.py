@@ -5,10 +5,13 @@
     python3 build.py --publish  # rebuild, commit and push (GitHub Pages redeploys)
 
 Sources (relative to the workspace root, the folder above this repo):
-  reference/portfolio-v2/site-mock-v10/              homepage (v10.src.html + build.py + img/)
+  reference/portfolio-v2/site-mock-v10/              homepage + emails.html (v10.src.html, emails.src.html, build.py, img/)
+  reference/cv/Hani_Siraj_CV_2026.pdf                the CV the homepage links to
   reference/portfolio-v2/case-studies/steak-king-uk/ case study (index.html + assets it references)
   reference/portfolio-v2/case-studies/bendon/        case study (index.html + assets it references)
   reference/portfolio-v2/case-studies/seelbachs/     case study (index.html + assets it references)
+  reference/portfolio-v2/case-studies/nooma/          case study (index.html + assets it references)
+  reference/portfolio-v2/case-studies/pistachio-papi/ case study (index.html + assets it references)
 
 Each case study is encrypted with StatiCrypt. The passphrase is read from
 keys/hanisiraj-com-case-study-password.txt (gitignored). The unencrypted pages
@@ -39,6 +42,10 @@ CASES = {
                ("The store data playbook", "assets/nz-flow", "NZ$327,042")),
     "seelbachs": (("assets/", "art/web/"), "Seelbach's case study",
                   ("The live stock playbook", "assets/block-", "US$59,548")),
+    "nooma": (("assets/",), "NOOMA case study",
+              ("The subscriber playbook", "assets/welcome-", "55.8%")),
+    "pistachio-papi": (("assets/",), "Pistachio Papi case study",
+                       ("How we resurrected", "assets/st-", "793%")),
 }
 PASSWORD_FILE = WORKSPACE / "keys" / "hanisiraj-com-case-study-password.txt"
 STATICRYPT = "staticrypt@3.5.4"
@@ -52,7 +59,8 @@ HOME_TITLE = "Hani Siraj | Retention & Email Marketing"
 HOME_DESCRIPTION = ("Retention marketer for e-commerce brands. Over $50 million in email-attributed revenue "
                     "for brands across the US, UK, Australia, New Zealand and Hong Kong.")
 LINKEDIN = "https://www.linkedin.com/in/hani-siraj-7758a2135/"
-GENERATED = ["index.html", "img", "case-studies"]
+CV_PATH = "cv/Hani_Siraj_CV_2026.pdf"
+GENERATED = ["index.html", "emails.html", "cv", "img", "case-studies"]
 
 
 def must_replace(text: str, old: str, new: str, label: str) -> str:
@@ -110,51 +118,48 @@ def copy_refs(page: str, src_root: Path, out_root: Path, prefixes: tuple[str, ..
     return len(refs)
 
 
-def build_home() -> None:
-    # Reuse the row and sticker definitions from the mockup's own build.py
-    # (everything before it reads and writes files, which points at old paths).
+def render_home() -> dict[str, str]:
+    """The homepage and the all-emails page as strings. Touches no files, so a source problem
+    stops the build before anything in this repo is deleted."""
+    # The mockup's build.py holds the rows, stickers, email wall and case cards; load everything
+    # above its __main__ block (which only writes the local preview).
     mock = (HOME_SRC / "build.py").read_text()
-    ns: dict = {"__file__": str(HOME_SRC / "build.py")}
-    exec(mock.split("\nsrc = (")[0], ns)
+    ns: dict = {"__file__": str(HOME_SRC / "build.py"), "__name__": "home_mock"}
+    exec(mock.split("\nif __name__ ==")[0], ns)
 
-    page = (HOME_SRC / "v10.src.html").read_text()
-    page = (page.replace("<!--ROWS-->", ns["rows"]())
-                .replace("<!--ROW1-->", ns["stickers"](ns["ROW1"], 0))
-                .replace("<!--ROW2-->", ns["stickers"](ns["ROW2"], 3)))
+    # A case card links only to a case study this build publishes; the rest read "Coming soon".
+    pages = ns["render"]("img/", lambda slug: f"case-studies/{slug}/" if slug in CASES else None, CV_PATH)
 
-    # No public CV PDF (it carries a phone number and personal email): CV pill goes to LinkedIn.
-    page = must_replace(page, 'href="@IMG/../cv/Hani_Siraj_CV_2026.pdf"', f'href="{LINKEDIN}"', "homepage CV link")
-    # Verified figures and the one live case link.
-    page = must_replace(page, "£0 to £50k+ a month", "£0 to £112k a month", "Steak King UK figure")
-    page = must_replace(page, "350k to 1M+", "276K to 1M+", "SharkNinja figure")
-    page = must_replace(page, '<a href="#case-steak-king-uk">', '<a href="case-studies/steak-king-uk/">', "Steak King UK link")
-    # Bendon: real tile in place of the "to come" placeholder. No client figure on the public homepage.
-    page = must_replace(
-        page,
-        '<article class="cs t7"><img class="cv" src="@IMG/covers/bendon.jpg" alt="" loading="lazy"><div><span class="l">Bendon Lingerie</span><p class="d n">TO COME</p></div><p>TO COME: headline result and one-line description.</p></article>',
-        '<article class="cs t7 sm"><img class="cv" src="@IMG/covers/bendon-store.jpg" alt="" loading="lazy"><div><span class="l">Bendon Lingerie</span><p class="d n">Record month</p></div><p>Offline store data the brand had overlooked for four years, put to work in email.</p><a href="case-studies/bendon/">Read the case</a></article>',
-        "Bendon tile")
-    page = must_replace(page, ".cs.t7{grid-column:span 4;border-style:dashed;box-shadow:none;background:transparent;transform:rotate(-.6deg)}",
-                        ".cs.t7{grid-column:span 4;background:#fff;transform:rotate(-.6deg)}", "Bendon tile style")
-    page = must_replace(page, ".cases .cs.t7{box-shadow:none}", "", "Bendon tile mobile style")
-    page = must_replace(page, '<a href="#case-seelbachs">', '<a href="case-studies/seelbachs/">', "Seelbach's link")
-
-    page = page.replace("@IMG/", "img/")
-    page = set_robots(page, HOME_ROBOTS)
-    page = must_replace(page, "<title>Hani Siraj</title>",
+    home = set_robots(pages["index.html"], HOME_ROBOTS)
+    home = must_replace(home, "<title>Hani Siraj</title>",
                         f"<title>{html.escape(HOME_TITLE)}</title>\n" + home_seo_head(), "homepage title")
-    if "@IMG" in page:
-        sys.exit("build stopped: unresolved @IMG left in the homepage")
-    n = copy_refs(page, HOME_SRC, SITE, ("img/",))
-    (SITE / "index.html").write_text(page)
-    print(f"homepage: index.html + {n} images")
+    emails = set_robots(pages["emails.html"])  # the email wall stays out of search
+    for name, page in (("index.html", home), ("emails.html", emails)):
+        if "@IMG" in page:
+            sys.exit(f"build stopped: unresolved @IMG left in {name}")
+    if not (WORKSPACE / "reference" / CV_PATH).is_file():
+        sys.exit(f"build stopped: the CV is missing (reference/{CV_PATH})")
+    return {"index.html": home, "emails.html": emails}
+
+
+def build_home(pages: dict[str, str]) -> None:
+    n = 0
+    for name, page in pages.items():
+        n += copy_refs(page, HOME_SRC, SITE, ("img/",))
+        (SITE / name).write_text(page)
+    # The CV pill opens the real CV (the 19/12/2026 version: no phone number, no location).
+    (SITE / "cv").mkdir(exist_ok=True)
+    shutil.copy2(WORKSPACE / "reference" / CV_PATH, SITE / CV_PATH)
+    print(f"homepage: index.html + emails.html + {n} image references + {CV_PATH}")
 
 
 def build_case_study(slug: str) -> None:
     prefixes, title, leak_markers = CASES[slug]
     src = CASES_SRC / slug
     page = (src / "index.html").read_text()
-    page = must_replace(page, 'href="../../cv/Hani_Siraj_CV_2026.pdf"', f'href="{LINKEDIN}"', f"{slug} CV link")
+    # The CV pill opens the real CV, which the homepage build copies to /cv/.
+    if page.count('href="../../cv/Hani_Siraj_CV_2026.pdf"') != 1:
+        sys.exit(f"build stopped: expected 1 CV link in the {slug} page")
     page = set_robots(page)
 
     out = SITE / "case-studies" / slug
@@ -199,13 +204,14 @@ def publish() -> None:
 
 
 def main() -> None:
+    pages = render_home()  # before anything is deleted: a source problem must not empty the repo
     for name in GENERATED:
         target = SITE / name
         if target.is_dir():
             shutil.rmtree(target)
         elif target.exists():
             target.unlink()
-    build_home()
+    build_home(pages)
     for slug in CASES:
         build_case_study(slug)
     if "--publish" in sys.argv:
