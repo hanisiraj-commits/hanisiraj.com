@@ -92,6 +92,13 @@ body{background:var(--ground);color:var(--ink);font-family:Roboto,Arial,sans-ser
 #compose .wf{padding:22px 20px 22px}
 #compose .send{height:48px;font-size:22px;padding:0 26px 0 28px}
 .compose.up{animation:up .65s cubic-bezier(.2,1.25,.4,1) forwards}
+/* Hani leans in over the top of his own draft: a die-cut sticker of his photo, sitting behind the window */
+.peek{position:absolute;z-index:4;right:54px;bottom:0;width:clamp(150px,15vw,230px);height:auto;transform:translateY(110%) rotate(6deg);transform-origin:50% 100%;filter:drop-shadow(5px 5px 0 rgba(23,21,19,.9));pointer-events:none;opacity:0}
+.peek.in{opacity:1;animation:peekin .7s .9s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes peekin{0%{opacity:1;transform:translateY(60%) rotate(-4deg)}100%{opacity:1;transform:translateY(0) rotate(6deg)}}
+.inbox.sent .peek{display:none}
+@media (prefers-reduced-motion:reduce){.peek.in{animation:none;transform:rotate(6deg)}}
+@media (max-width:640px){.peek{display:none}}
 @keyframes up{to{transform:translateY(0)}}
 .ch{display:flex;align-items:center;height:46px;padding:0 14px 0 20px;background:var(--ink);color:var(--paper);border-radius:10px 10px 0 0;font:400 18px "Lilita One"}
 .ch .x{margin-left:auto;display:flex;gap:14px}.ch .x .ic{width:17px;height:17px;stroke-width:2.6}
@@ -633,7 +640,7 @@ html.lbx-on,html.lbx-on body{overflow:hidden}
   .s2 .top{margin:0 18px;gap:20px}
   .s2 h2{font-size:13vw;text-shadow:4px 4px 0 var(--red)}
   .s2 .side{font-size:16px;margin:0}
-  .feat{margin:78px 18px 0;gap:54px 14px;grid-template-columns:1fr 1fr}
+  .feat{margin:70px 18px 0;gap:46px 14px;grid-template-columns:1fr 1fr}
   .fc{min-height:132px;padding:14px 14px 12px;border-width:3px;box-shadow:5px 5px 0 #0c1019}
   .fc .lg{height:34px}
   .fc.f1{grid-column:1/-1;min-height:150px;padding-right:47%;transform:rotate(-.5deg)}
@@ -641,16 +648,18 @@ html.lbx-on,html.lbx-on body{overflow:hidden}
   .fc.f1 .pr.a{right:15%;height:108%}
   .fc.f1 .pr.b{right:4%;height:146%}
   .fc.f2,.fc.f3,.fc.f4,.fc.f5{transform:none}
-  .fc.f2{padding:84px 12px 12px}
+  .fc.f2{padding:74px 12px 12px}
   .fc.f2 .lg{max-height:56px}
-  .fc.f2 .pr{right:-8px;top:-50px;width:62%}
+  .fc.f2 .pr{right:-6px;top:-34px;width:60%}
   .fc.f3{padding-right:46%}
   .fc.f3 .lg{height:66px}
   .fc.f3 .pr.a{right:23%;height:104%}
   .fc.f3 .pr.b{right:4%;height:124%}
-  .fc.f4{grid-column:1/-1;min-height:118px;padding:12px 58% 12px 22px}
+  .fc.f4{grid-column:1/-1;min-height:132px;padding:12px 50% 12px 22px}
+  .fc.f4 .lg{width:auto;height:74px;max-width:100%;object-position:left center}
   .fc.f4 .pm{border-radius:0 0 5px 5px}
-  .fc.f4 .pm img{right:5%;bottom:-16%;width:43%}
+  .fc.f4 .pm{top:-46px}
+  .fc.f4 .pm img{right:2%;bottom:-34%;width:50%}
   .fc.f5{grid-column:1/-1;min-height:118px;padding-right:50%}
   .fc.f5 .lg{height:62px}
   .fc.f5 .md{right:9%;height:calc(100% + 40px)}
@@ -666,14 +675,18 @@ html.lbx-on,html.lbx-on body{overflow:hidden}
   .proof{gap:32px}
   .pw{display:block}
   .panel{box-shadow:6px 6px 0 var(--ink)}
-  .play{left:50%;top:calc((100vw - 36px) * 9 / 32);bottom:auto;width:84px;height:84px;transform:translate(-50%,-50%);box-shadow:4px 4px 0 var(--ink)}
-  .play::before{border-left-width:24px;border-top-width:15px;border-bottom-width:15px;margin:-12px 0 0 7px}
-  .play b{bottom:12px;font-size:13px}
-  .vnote{margin:24px 0 0;max-width:none;font-size:15px}
+  .play{left:6px;top:calc((100vw - 36px) * 9 / 16 - 58px);bottom:auto;width:72px;height:72px;transform:none;box-shadow:4px 4px 0 var(--ink)}
+  .play::before{border-left-width:20px;border-top-width:13px;border-bottom-width:13px;margin:-10px 0 0 6px}
+  .play b{bottom:9px;font-size:11.5px}
+  .s3 .reply{display:flex;flex-direction:column;position:relative;gap:0}
+  .s3 .pw{display:contents}
+  .s3 .panel{order:1;position:relative;width:100%;aspect-ratio:16/9;height:auto;transform:rotate(-.6deg)}
+  .s3 .bub{order:2;margin-top:34px}
+  .vnote{order:3;margin:26px 0 0;max-width:none;font-size:14px}
   .bub{padding:24px 22px 22px;border-radius:24px;box-shadow:6px 6px 0 var(--ink)}
   .bub q{font-size:11vw}
   .bub .who{font-size:14px;margin-top:16px}
-  .bub .tail{left:44px;top:-48px;transform:rotate(80deg)}
+  .bub .tail{left:150px;top:-48px;transform:rotate(80deg)}
   .proof{margin-top:48px}
   .ctx p{font-size:17px;max-width:none}
   .ctx p:first-child{font-size:18px}
@@ -873,6 +886,7 @@ html.lbx-on,html.lbx-on body{overflow:hidden}
       </section>
     </div>
 
+    <img class="peek" id="peek" src="img/hani-peek.webp" width="642" height="760" alt="Hani Siraj" decoding="async">
     <div class="compose" id="compose">
       <div class="ch">New message<span class="x">
         <svg class="ic" viewBox="0 0 20 20"><path d="M4 15h12"/></svg>
@@ -1133,7 +1147,11 @@ html.lbx-on,html.lbx-on body{overflow:hidden}
     var tx = document.getElementById("tx");
     typing = setInterval(function () { i += 2; tx.textContent = TEXT.slice(0, i); if (PH) body.scrollTop = body.scrollHeight; if (i >= TEXT.length) { clearInterval(typing); typing = null; compose.classList.add("typed"); sendBtn.classList.add("ready"); } }, 14);
   }
-  function openDraft() { compose.classList.add("up"); setTimeout(type, 520); }
+  var peek = document.getElementById("peek");
+  if (peek && !/[?&]peek\b/.test(location.search)) { peek.remove(); peek = null; }
+  function seatPeek() { if (!peek) return; var h = compose.offsetHeight, ph = peek.offsetHeight; peek.style.bottom = Math.max(0, h - ph * .34) + "px"; }
+  window.addEventListener("resize", seatPeek);
+  function openDraft() { compose.classList.add("up"); seatPeek(); if (peek) peek.classList.add("in"); setTimeout(seatPeek, 700); setTimeout(type, 520); }
   window.__skip = function () {
     compose.classList.add("up", "typed"); if (typing) { clearInterval(typing); typing = null; }
     if (!document.getElementById("tx")) reserve();
