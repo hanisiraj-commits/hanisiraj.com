@@ -50,6 +50,8 @@ CASES = {
     "pistachio-papi": (("assets/",), "Pistachio Papi case study",
                        ("How we resurrected", "assets/st-", "793%")),
 }
+# True publishes the case studies as plain pages; False puts the StatiCrypt password gate back on all of them.
+OPEN_CASES = True
 PASSWORD_FILE = WORKSPACE / "keys" / "hanisiraj-com-case-study-password.txt"
 STATICRYPT = "staticrypt@3.5.4"
 
@@ -167,6 +169,13 @@ def build_case_study(slug: str) -> None:
 
     out = SITE / "case-studies" / slug
     n = copy_refs(page, src, out, prefixes)
+
+    if OPEN_CASES:
+        # Hani opened every case study on 19/12/2026 ("open without a password ... happy to start sharing").
+        # The pages stay out of search engines (noindex) until he asks for them to be findable.
+        (out / "index.html").write_text(page)
+        print(f"{slug}: open index.html + {n} images")
+        return
 
     if not PASSWORD_FILE.is_file():
         sys.exit(f"build stopped: passphrase file missing ({PASSWORD_FILE.relative_to(WORKSPACE)})")
