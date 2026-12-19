@@ -16,6 +16,8 @@ are only ever written to a temporary folder, never into this repo.
 """
 from __future__ import annotations
 
+import html
+import json
 import os
 import re
 import shutil
@@ -42,6 +44,13 @@ PASSWORD_FILE = WORKSPACE / "keys" / "hanisiraj-com-case-study-password.txt"
 STATICRYPT = "staticrypt@3.5.4"
 
 ROBOTS = '<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">'
+# The homepage is public and should show up in Google. Case studies stay noindex while gated:
+# when one is opened up, drop it from CASES' encryption and add its URL to sitemap.xml.
+HOME_ROBOTS = '<meta name="robots" content="index, follow, max-image-preview:large">'
+SITE_URL = "https://hanisiraj.com/"
+HOME_TITLE = "Hani Siraj | Retention & Email Marketing"
+HOME_DESCRIPTION = ("Retention marketer for e-commerce brands. Over $50 million in email-attributed revenue "
+                    "for brands across the US, UK, Australia, New Zealand and Hong Kong.")
 LINKEDIN = "https://www.linkedin.com/in/hani-siraj-7758a2135/"
 GENERATED = ["index.html", "img", "case-studies"]
 
@@ -54,13 +63,37 @@ def must_replace(text: str, old: str, new: str, label: str) -> str:
     return text.replace(old, new)
 
 
-def set_robots(page: str) -> str:
-    page, n = re.subn(r'<meta name="robots"[^>]*>', ROBOTS, page)
+def set_robots(page: str, robots: str = ROBOTS) -> str:
+    page, n = re.subn(r'<meta name="robots"[^>]*>', robots, page)
     if n == 0:
-        page = page.replace("<head>", "<head>\n" + ROBOTS, 1)
-    if ROBOTS not in page:
-        sys.exit("build stopped: could not place the robots noindex meta")
+        page = page.replace("<head>", "<head>\n" + robots, 1)
+    if robots not in page:
+        sys.exit("build stopped: could not place the robots meta")
     return page
+
+
+def home_seo_head() -> str:
+    """Search and link-preview tags for the homepage (share.png lives at the repo root)."""
+    person = json.dumps({
+        "@context": "https://schema.org", "@type": "Person", "name": "Hani Siraj",
+        "url": SITE_URL, "jobTitle": "Retention and email marketing strategist",
+        "sameAs": [LINKEDIN],
+    })
+    image = SITE_URL + "share.png"
+    return "\n".join([
+        f'<meta name="description" content="{html.escape(HOME_DESCRIPTION)}">',
+        f'<link rel="canonical" href="{SITE_URL}">',
+        '<meta property="og:type" content="website">',
+        f'<meta property="og:url" content="{SITE_URL}">',
+        f'<meta property="og:title" content="{html.escape(HOME_TITLE)}">',
+        f'<meta property="og:description" content="{html.escape(HOME_DESCRIPTION)}">',
+        f'<meta property="og:image" content="{image}">',
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="630">',
+        '<meta name="twitter:card" content="summary_large_image">',
+        f'<meta name="twitter:image" content="{image}">',
+        f'<script type="application/ld+json">{person}</script>',
+    ])
 
 
 def copy_refs(page: str, src_root: Path, out_root: Path, prefixes: tuple[str, ...]) -> int:
@@ -107,7 +140,9 @@ def build_home() -> None:
     page = must_replace(page, '<a href="#case-seelbachs">', '<a href="case-studies/seelbachs/">', "Seelbach's link")
 
     page = page.replace("@IMG/", "img/")
-    page = set_robots(page)
+    page = set_robots(page, HOME_ROBOTS)
+    page = must_replace(page, "<title>Hani Siraj</title>",
+                        f"<title>{html.escape(HOME_TITLE)}</title>\n" + home_seo_head(), "homepage title")
     if "@IMG" in page:
         sys.exit("build stopped: unresolved @IMG left in the homepage")
     n = copy_refs(page, HOME_SRC, SITE, ("img/",))
