@@ -10,6 +10,7 @@ Sources (relative to the workspace root, the folder above this repo):
   reference/portfolio-v2/case-studies/steak-king-uk/ case study (index.html + assets it references)
   reference/portfolio-v2/case-studies/bendon/        case study (index.html + assets it references)
   reference/portfolio-v2/case-studies/seelbachs/     case study (index.html + assets it references)
+  reference/portfolio-v2/case-studies/steak-king-hk/  case study (index.html + assets it references)
   reference/portfolio-v2/case-studies/nooma/          case study (index.html + assets it references)
   reference/portfolio-v2/case-studies/pistachio-papi/ case study (index.html + assets it references)
 
@@ -42,6 +43,8 @@ CASES = {
                ("The store data playbook", "assets/nz-flow", "NZ$327,042")),
     "seelbachs": (("assets/", "art/web/"), "Seelbach's case study",
                   ("The live stock playbook", "assets/block-", "US$59,548")),
+    "steak-king-hk": (("assets/",), "Steak King Hong Kong case study",
+                      ("The big-day playbook", "assets/hype", "1,009,505")),
     "nooma": (("assets/",), "NOOMA case study",
               ("The subscriber playbook", "assets/welcome-", "55.8%")),
     "pistachio-papi": (("assets/",), "Pistachio Papi case study",
