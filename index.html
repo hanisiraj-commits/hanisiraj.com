@@ -85,8 +85,6 @@ body{background:var(--ground);color:var(--ink);font-family:Roboto,Arial,sans-ser
 #compose{display:flex;flex-direction:column;max-height:calc(100% - 64px);overflow:hidden}
 #compose > *{flex:none}
 /* Hani's own photo, as the stamp on the letter: top right of the draft, where a stamp goes. It lands once the draft is open. */
-#compose{--me:clamp(150px,14.5vw,212px);overflow:visible}
-#compose .ch{padding-right:calc(var(--me) - 4px)}
 .me{position:absolute;z-index:3;right:-12px;top:-84px;width:var(--me);height:auto;transform:rotate(5deg);filter:drop-shadow(6px 6px 0 var(--ink));pointer-events:none;opacity:0}
 .compose.up .me{animation:melands .34s .62s cubic-bezier(.2,.9,.3,1.2) both}
 @keyframes melands{0%{opacity:0;transform:rotate(-4deg) scale(1.9)}60%{opacity:1;transform:rotate(6deg) scale(.94)}100%{opacity:1;transform:rotate(5deg) scale(1)}}
@@ -887,7 +885,6 @@ html.lbx-on,html.lbx-on body{overflow:hidden}
         </span>
         <svg class="ic bin" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
       </div>
-      <img class="me" src="img/hani-stamp.webp" width="560" height="690" alt="Hani Siraj" decoding="async">
     </div>
     <div class="toast" id="toast">Message sent<a href="#s2">View message</a></div>
   </div>
