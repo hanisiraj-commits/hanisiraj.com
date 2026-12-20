@@ -90,6 +90,7 @@ ICONS = "\n".join([
     '<link rel="icon" href="/favicon.ico" sizes="48x48">',
     '<link rel="icon" href="/favicon.png" type="image/png">',
     '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
+    '<script src="/favicon-wave.js" defer></script>',  # the 👋 that waves in the tab icon
 ])
 
 
