@@ -10,9 +10,26 @@
   // Hand angle per frame (degrees): pop in, wave back and forth, pop out.
   var ANGLES = [null, 0, -20, 15, -20, 15, -20, 0, null];
 
-  var link = document.querySelector('link[rel="icon"][type="image/png"]');
-  if (!link) return;
-  var still = link.href;
+  var png = document.querySelector('link[rel="icon"][type="image/png"]');
+  if (!png) return;
+  var still = png.href;
+  var link = null;
+
+  // Chrome picks one of several icon links and ignores changes to the others, so once the frames
+  // are ready this script owns the only icon link on the page, replacing it on every frame.
+  function show(src) {
+    var next = document.createElement("link");
+    next.rel = "icon";
+    next.type = "image/png";
+    next.href = src;
+    if (link) {
+      link.replaceWith(next);
+    } else {
+      document.querySelectorAll('link[rel="icon"], link[rel="shortcut icon"]').forEach(function (el) { el.remove(); });
+      document.head.appendChild(next);
+    }
+    link = next;
+  }
   var face = new Image();
   face.onload = start;
   face.src = still;
@@ -46,7 +63,7 @@
     }
     function wave() {
       frames.forEach(function (src, i) {
-        setTimeout(function () { link.href = i === frames.length - 1 ? still : src; }, i * FRAME_MS);
+        setTimeout(function () { show(i === frames.length - 1 ? still : src); }, i * FRAME_MS);
       });
     }
     setTimeout(wave, 1500);
