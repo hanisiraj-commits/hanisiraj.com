@@ -85,6 +85,22 @@ def set_robots(page: str, robots: str = ROBOTS) -> str:
     return page
 
 
+# Favicon files (Hani's face on a red sticker) live at the repo root, like share.png.
+ICONS = "\n".join([
+    '<link rel="icon" href="/favicon.ico" sizes="48x48">',
+    '<link rel="icon" href="/favicon.png" type="image/png">',
+    '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
+])
+
+
+def add_icons(page: str) -> str:
+    if ICONS in page:
+        return page
+    if page.count("<head>") != 1:
+        sys.exit("build stopped: could not place the favicon links")
+    return page.replace("<head>", "<head>\n" + ICONS, 1)
+
+
 def home_seo_head() -> str:
     """Search and link-preview tags for the homepage (share.png lives at the repo root)."""
     person = json.dumps({
@@ -135,10 +151,10 @@ def render_home() -> dict[str, str]:
     # A case card links only to a case study this build publishes; the rest read "Coming soon".
     pages = ns["render"]("img/", lambda slug: f"case-studies/{slug}/" if slug in CASES else None, CV_PATH)
 
-    home = set_robots(pages["index.html"], HOME_ROBOTS)
+    home = add_icons(set_robots(pages["index.html"], HOME_ROBOTS))
     home = must_replace(home, "<title>Hani Siraj</title>",
                         f"<title>{html.escape(HOME_TITLE)}</title>\n" + home_seo_head(), "homepage title")
-    emails = set_robots(pages["emails.html"])  # the email wall stays out of search
+    emails = add_icons(set_robots(pages["emails.html"]))  # the email wall stays out of search
     for name, page in (("index.html", home), ("emails.html", emails)):
         if "@IMG" in page:
             sys.exit(f"build stopped: unresolved @IMG left in {name}")
@@ -165,7 +181,7 @@ def build_case_study(slug: str) -> None:
     # The CV pill opens the real CV, which the homepage build copies to /cv/.
     if page.count('href="../../cv/Hani_Siraj_CV_2026.pdf"') != 1:
         sys.exit(f"build stopped: expected 1 CV link in the {slug} page")
-    page = set_robots(page)
+    page = add_icons(set_robots(page))
 
     out = SITE / "case-studies" / slug
     n = copy_refs(page, src, out, prefixes)
@@ -196,7 +212,7 @@ def build_case_study(slug: str) -> None:
         )
         shell = (tmp_path / "encrypted" / "index.html").read_text()
 
-    shell = set_robots(shell)
+    shell = add_icons(set_robots(shell))
     if any(marker in shell for marker in leak_markers):
         sys.exit(f"build stopped: the encrypted {slug} page still contains plain text from the case study")
     if not all(marker in page for marker in leak_markers):
