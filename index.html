@@ -896,6 +896,132 @@ html.lbx-on,html.lbx-on body{overflow:hidden}
   .wn em{display:none}
 }
 
+/* ===== homepage teaser ===== */
+.s4t .hd p.readme{max-width:26ch}
+.tzw{margin-top:54px}
+.s4 .tzl{margin:0 0 20px;max-width:none;font:400 18px/1.5 Roboto,Arial,sans-serif;color:var(--dust)}
+.tzl b{display:inline-block;margin-right:12px;padding:6px 10px 3px;border:3px solid var(--ink);border-radius:7px;background:var(--red);color:var(--paper);font:400 15px/1 "Lilita One",Impact,sans-serif;text-transform:uppercase;letter-spacing:.03em}
+.tz .trm li em{display:none}
+.tz .fg,.tz .kv{min-height:400px}
+.agl{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:54px}
+.ag{position:relative;display:flex;flex-direction:column;gap:8px;padding:18px 16px 16px;border:3px solid var(--ink);border-radius:10px;background:var(--paper);color:#2b2620;box-shadow:5px 5px 0 #0c1019;text-decoration:none;transition:transform .14s,box-shadow .14s}
+.ag:nth-child(odd){transform:rotate(-.6deg)}.ag:nth-child(even){transform:rotate(.6deg);background:var(--sand)}
+.ag:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 #0c1019}
+.ag i{align-self:flex-start;padding:5px 9px 2px;border:3px solid var(--ink);border-radius:7px;background:var(--red);color:var(--paper);font:400 15px/1 "Luckiest Guy",Impact,sans-serif;font-style:normal}
+.ag b{font:400 21px/1.05 "Lilita One",Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;color:var(--ink)}
+.ag span{font:400 15px/1.45 Roboto,Arial,sans-serif}
+.tcta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:44px}
+.tcta .h{font:400 22px/1 "Gochi Hand",cursive;color:var(--sand)}
+@media (max-width:1000px){.agl{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){
+  .tzw{margin-top:36px}
+  .s4 .tzl{font-size:16px}.tzl b{display:table;margin:0 0 8px}
+  .tz .trm{display:none}
+  .agl{grid-template-columns:1fr;gap:10px;margin-top:34px}
+  .ag,.ag:nth-child(n){transform:none;flex-direction:row;align-items:center;gap:12px;padding:12px 14px 10px;box-shadow:4px 4px 0 #0c1019}
+  .ag span{display:none}
+  .ag b{font-size:18px}
+  .tcta{margin-top:30px}
+}
+
+/* ===== homepage: "can't be done" ===== */
+.s4t{overflow-x:clip}
+.cbd{max-width:none;margin-top:56px}
+.s4 .cbl{margin:0 0 26px;max-width:none;font:400 clamp(20px,2vw,27px)/1 "Gochi Hand",cursive;color:var(--sand)}
+.cbg2{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 26px}
+.no-c{position:relative;display:block;min-height:186px;padding:22px 22px 74px;border:3px solid var(--ink);border-radius:16px 16px 16px 4px;background:var(--paper);color:var(--ink);box-shadow:6px 6px 0 #0c1019;text-decoration:none;transition:background .3s}
+.no-c:nth-child(3n+1){transform:rotate(-1.2deg)}.no-c:nth-child(3n+2){transform:rotate(.8deg)}.no-c:nth-child(3n){transform:rotate(-.5deg)}
+.no-c q{quotes:none;font:400 clamp(19px,1.75vw,25px)/1.25 Roboto,Arial,sans-serif;transition:opacity .3s}
+.no-c b{position:absolute;left:auto;right:16px;top:auto;bottom:-14px;padding:12px 18px 8px;border:5px solid var(--red);border-radius:10px;background:rgba(250,246,238,.94);color:var(--red);font:400 clamp(22px,2.2vw,32px)/.95 "Luckiest Guy",Impact,sans-serif;letter-spacing:.03em;text-align:center;text-transform:uppercase;white-space:nowrap;opacity:0;transform:rotate(-6deg) scale(1.8);transform-origin:70% 60%;background:var(--paper);box-shadow:3px 3px 0 #0c1019;transition:opacity .12s,transform .28s cubic-bezier(.2,.9,.3,1.25)}
+.no-c:nth-child(even) b{transform:rotate(5deg) scale(1.8)}
+.cbd.st1 .no-c:nth-child(1) b,.cbd.st2 .no-c:nth-child(2) b,.cbd.st3 .no-c:nth-child(3) b,.cbd.st4 .no-c:nth-child(4) b,.cbd.st5 .no-c:nth-child(5) b,.cbd.st6 .no-c:nth-child(6) b{opacity:1;transform:rotate(-6deg)}
+.cbd.st2 .no-c:nth-child(2) b,.cbd.st4 .no-c:nth-child(4) b,.cbd.st6 .no-c:nth-child(6) b{transform:rotate(5deg)}
+.cbd.st1 .no-c:nth-child(1),.cbd.st2 .no-c:nth-child(2),.cbd.st3 .no-c:nth-child(3),.cbd.st4 .no-c:nth-child(4),.cbd.st5 .no-c:nth-child(5),.cbd.st6 .no-c:nth-child(6){background:var(--ground)}
+.cbd.st1 .no-c:nth-child(1) q,.cbd.st2 .no-c:nth-child(2) q,.cbd.st3 .no-c:nth-child(3) q,.cbd.st4 .no-c:nth-child(4) q,.cbd.st5 .no-c:nth-child(5) q,.cbd.st6 .no-c:nth-child(6) q{opacity:.5;text-decoration:line-through;text-decoration-thickness:2px}
+.cbd .rail{margin-top:30px}
+.s4t .tcta{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:60px}
+.s4t .tcta .cls{margin:0;max-width:none}
+@media (max-width:1000px){.cbg2{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){
+  .cbd{margin-top:36px}
+  .cbg2{grid-template-columns:1fr;gap:16px}
+  .no-c,.no-c:nth-child(n){transform:none;min-height:0;padding:16px 16px 54px;box-shadow:4px 4px 0 #0c1019}
+  .cbg2{gap:26px}
+  .no-c q{font-size:18px}
+  .no-c b{font-size:22px;border-width:4px;padding:9px 13px 6px}
+  .s4t .tcta{margin-top:40px}
+}
+
+/* ===== homepage: the crew ===== */
+.crew{position:relative;display:block;margin-top:46px;color:inherit;text-decoration:none}
+.crew-h{display:block;margin-bottom:6px;font:400 clamp(24px,2.4vw,34px)/1 "Gochi Hand",cursive;color:var(--sand);transform:rotate(-2deg);transform-origin:0 50%}
+.crew-i{position:relative;display:block;max-width:1180px;margin:0 auto;padding-bottom:34px}
+.crew-i img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 7%,#000 93%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 7%,#000 93%,transparent);mask-composite:intersect;transition:transform .25s cubic-bezier(.2,.9,.3,1.3)}
+.crew:hover .crew-i img{transform:translateY(-6px) scale(1.01)}
+.crew-i b{position:absolute;bottom:0;transform:translateX(-50%) rotate(-2deg);padding:7px 12px 4px;border:3px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink);box-shadow:3px 3px 0 #0c1019;font:400 clamp(13px,1.35vw,18px)/1 "Lilita One",Impact,sans-serif;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
+.crew-i b:nth-of-type(even){transform:translateX(-50%) rotate(2deg);background:var(--sand)}
+.crew-c{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:38px}
+.crew-c i{font:400 22px/1 "Gochi Hand",cursive;font-style:normal;color:var(--sand)}
+@media (max-width:640px){
+  .crew{margin-top:30px}
+  .crew-i{margin:0 -12px;padding-bottom:28px}
+  .crew-i b{padding:4px 5px 2px;border-width:2px;box-shadow:2px 2px 0 #0c1019;font-size:10.5px;letter-spacing:0}
+  .crew-c{margin-top:26px;justify-content:flex-start}
+  .crew-c i{font-size:19px}
+}
+
+/* the crew as logo figurines */
+.fgs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:end;max-width:1120px;margin:26px auto 0}
+.fgr{display:flex;flex-direction:column;align-items:center;gap:14px;animation:bob 2.6s ease-in-out infinite}
+.fgr:nth-child(2){animation-delay:-.5s}.fgr:nth-child(3){animation-delay:-1.1s}.fgr:nth-child(4){animation-delay:-1.7s}.fgr:nth-child(5){animation-delay:-.8s}
+.fgr svg{display:block;width:100%;max-width:210px;height:auto;overflow:visible}
+.fgr .lg{fill:none;stroke:var(--paper);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.fgr .sh{fill:var(--paper)}.fgr .hd2{fill:var(--paper)}
+.fgr .shd{fill:#0c1019;opacity:.55}
+.fgr .lg{stroke-width:7}
+.fgr .lg.pk{stroke:#ea4b71}
+.fgr .rg{fill:var(--navy);stroke:#ea4b71;stroke-width:5.5}
+.fgr .tk{fill:none;stroke:var(--sand);stroke-width:3;stroke-linecap:round}
+.fgr .wv{animation:wave .7s ease-in-out infinite alternate}
+.fgr:nth-child(2) .wv{animation-delay:-.2s}.fgr:nth-child(3) .wv{animation-delay:-.45s}.fgr:nth-child(4) .wv{animation-delay:-.1s}.fgr:nth-child(5) .wv{animation-delay:-.35s}
+.fgr b{padding:7px 12px 4px;border:3px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink);box-shadow:3px 3px 0 #0c1019;font:400 clamp(13px,1.35vw,18px)/1 "Lilita One",Impact,sans-serif;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;transform:rotate(-2deg)}
+.fgr:nth-child(even) b{transform:rotate(2deg);background:var(--sand)}
+.crew:hover .fgr .wv{animation-duration:.35s}
+@keyframes wave{from{transform:rotate(-14deg)}to{transform:rotate(22deg)}}
+@keyframes bob{0%,100%{transform:none}50%{transform:translateY(-7px)}}
+@media (prefers-reduced-motion:reduce){.fgr,.fgr .wv{animation:none}}
+@media (max-width:640px){
+  .fgs{gap:2px;margin-top:16px}
+  .fgr{gap:8px}
+  .fgr b{padding:4px 5px 2px;border-width:2px;box-shadow:2px 2px 0 #0c1019;font-size:10.5px;letter-spacing:0}
+}
+
+/* figurines made from the real logos (images), plus Claude's own mascot (drawn) */
+.fgs{align-items:end}
+.fgr,.fgr:nth-child(n){animation:none}
+.fgr .fi{position:relative;display:flex;align-items:flex-end;justify-content:center;height:clamp(120px,17vw,230px)}
+.fgr .fi::after{content:"";position:absolute;left:18%;right:18%;bottom:-7px;height:12px;border-radius:50%;background:#0c1019;opacity:.6}
+.fgr .fi img{position:relative;z-index:1;display:block;height:100%;width:auto;max-width:100%;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%;animation:sway 3.2s ease-in-out infinite}
+.fgr:nth-child(3) .fi img{height:74%;animation-delay:-.9s}
+.fgr:nth-child(4) .fi img{animation-delay:-1.7s}
+.fgr:nth-child(5) .fi img{height:88%;animation-delay:-2.4s}
+.fgr.cl svg{max-width:230px;margin-bottom:-4px}
+.fgr.cl .hop{animation:hop 2.6s cubic-bezier(.3,0,.3,1) infinite}
+.fgr.cl .shd{animation:hops 2.6s cubic-bezier(.3,0,.3,1) infinite;transform-box:fill-box;transform-origin:50% 50%}
+.fgr.cl .eyes{transform-box:fill-box;transform-origin:50% 50%;animation:eyes 5.2s steps(1,end) infinite}
+@keyframes sway{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
+@keyframes hop{0%,12%,100%{transform:translateY(0)}6%{transform:translateY(3px)}30%{transform:translateY(-26px)}46%{transform:translateY(0)}52%{transform:translateY(3px)}62%{transform:translateY(-12px)}74%{transform:translateY(0)}}
+@keyframes hops{0%,12%,46%,74%,100%{transform:scaleX(1);opacity:.55}30%{transform:scaleX(.7);opacity:.3}62%{transform:scaleX(.85);opacity:.42}}
+@keyframes eyes{0%,100%{transform:none}18%{transform:scaleY(.12)}21%{transform:none}44%{transform:translateX(9px)}60%{transform:translateX(-9px)}74%{transform:none}86%{transform:scaleY(.12)}89%{transform:none}}
+@media (prefers-reduced-motion:reduce){.fgr .fi img,.fgr.cl .hop,.fgr.cl .shd,.fgr.cl .eyes{animation:none}}
+@media (max-width:640px){.fgr .fi{height:24vw}}
+
+.fgr .fi svg.vf{position:relative;z-index:1;display:block;height:100%;width:auto;max-width:100%;overflow:visible;transform-origin:50% 100%;animation:sway 3.2s ease-in-out infinite;animation-delay:-1.7s}
+.fgr .fi svg.vf .wv{animation:wave2 .8s ease-in-out infinite alternate}
+@keyframes wave2{from{transform:rotate(-7deg)}to{transform:rotate(12deg)}}
+.fgr{gap:0}
+@media (prefers-reduced-motion:reduce){.fgr .fi svg.vf,.fgr .fi svg.vf .wv{animation:none}}
+
 
 /* 5. gallery */
 .s5{background:var(--paper2);padding-bottom:110px}
@@ -1464,276 +1590,25 @@ html.lbx-on,html.lbx-on body{overflow:hidden}
 </section>
 
 <!-- 4 -->
-<section class="sec s4" id="s4">
+<section class="sec s4 s4t" id="s4">
   <div class="tear" data-c="#1c2434"></div>
   <div class="hd">
     <h2 class="d">AI-forward, not traditional.</h2>
-    <p class="readme" data-read>I'm not a traditional marketer. I work straight out of the terminal, and I build my own agents for the work that used to need a team. These are the ones that have saved me the most time and money.</p>
+    <p class="readme" data-read>I'm not a traditional marketer. I work straight out of the terminal, and I build my own agents for the work that used to need a team.</p>
   </div>
-  <div class="acts">
-
-    <!-- 01 campaigns -->
-    <div class="act">
-      <div class="at"><span class="no">01</span><h3>Figma to Klaviyo, built by an agent</h3></div>
-      <div class="ctx">
-        <div class="cx was"><b>How it's usually done</b>
-          <p>I write a brief. A Klaviyo specialist picks it up and builds the email by hand. Because a person is building it, a link or a price is wrong every so often, so I check every email before it goes out.</p>
-          <ol class="chain"><li>Brief</li><li>Specialist builds</li><li>I check it</li><li>Fixes</li><li>Ready</li></ol></div>
-        <div class="cx now"><b>What I built</b>
-          <p>I paste the Figma link. The agent builds the email in Klaviyo, attaches the audience, tests it in real inboxes and hands me a draft that is ready to schedule. One email takes it under two minutes.</p>
-          <ol class="chain"><li>Figma link</li><li>Agent builds and tests</li><li>Ready</li></ol></div>
-      </div>
-
-      <div class="sc cb" data-scroll="9" data-pin aria-hidden="true">
-        <div class="cbg">
-          <div class="ui fg">
-            <div class="fg-l"><b class="fg-file">Pistachio Papi Emails<small>Drafts</small></b>
-              <span class="fg-tabs"><u class="on">File</u><u>Assets</u></span>
-              <small class="fg-h">Layers</small>
-              <ul class="fg-ly"><li class="sel"># C_PROMO_XMAS-BARS_ORDER-TODAY</li><li>Header</li><li>Hero</li><li>Shop now</li><li>Lights</li><li>Timer</li><li>Pav Me Baby</li><li>Cherry Kissmas</li><li>Footer</li></ul></div>
-            <div class="fg-c">
-              <span class="fg-top"><i></i>17%<b>Share</b></span>
-              <span class="fg-name">C_PROMO_XMAS-BARS_ORDER-TODAY</span>
-              <div class="fr" style="background-image:url('img/ai/design-top.webp')">
-                <b class="scn"></b>
-                <span class="rg" style="top:0;height:78.4%"><em>Image</em><u>alt + link</u></span>
-                <span class="rg" style="top:78.4%;height:11.6%"><em>Image</em><u>alt text</u></span>
-                <span class="rg tmr" style="top:90%;height:8%"><em>Timer</em><u>live</u></span>
-              </div>
-              <span class="fg-size">600 &times; 5847</span>
-              <span class="fg-bar"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span>
-            </div>
-          </div>
-          <div class="win trm"><div class="wb"><i></i><i></i><i></i><span>Claude Code</span></div>
-            <ol>
-              <li><span>read the Figma frame<em>every layer and every line of copy</em></span></li>
-              <li><span>pull context from the second brain<em>brand rules, links, audience, past fixes</em></span></li>
-              <li><span>decide what each part is<em>image, button, timer or real text</em></span></li>
-              <li><span>describe and link every image<em>"Papi in Santa's sleigh with Chunky bars" &rarr; the bars</em></span></li>
-              <li><span>build the countdown timer<em>a live one that counts down in the inbox</em></span></li>
-              <li><span>build it in Klaviyo<em>drag-and-drop blocks, images compressed</em></span></li>
-              <li><span>attach the audience and weigh it<em>62 KB, under Gmail's cut-off</em></span></li>
-              <li><span>test in six real inboxes<em>Outlook, Gmail, iPhone and dark mode</em></span></li>
-              <li><span>hand back the draft<em>ready to schedule</em></span></li>
-            </ol></div>
-          <div class="ui kv">
-            <div class="kv-top"><span>&lsaquo; Exit</span><b>20261221_C_PROMO_XMAS-BARS_ORDER-TODAY</b><u>Preview &amp; test</u><i>Save</i></div>
-            <div class="kv-b">
-              <div class="kv-l"><span class="kv-tabs"><u class="on">Blocks</u><u>Styles</u></span>
-                <div class="kv-g"><i>Text</i><i>Image</i><i>Split</i><i>Button</i><i>Header</i><i>Divider</i><i>Social</i><i>Spacer</i><i>Product</i><i>Table</i></div></div>
-              <div class="kv-c"><div class="fr kf">
-                <i class="bk" style="--t:0;--h:78.4"><b>Image</b></i><i class="bk" style="--t:78.4;--h:11.6"><b>Image</b></i><i class="bk tm" style="--t:90;--h:8"><b>Timer</b></i>
-              </div></div>
-            </div>
-            <span class="chipn k1">Audience on</span><span class="chipn k2">62 KB</span><span class="chipn k3">Draft ready</span>
-          </div>
-        </div>
-        <div class="ib">
-          <b class="ibl">Tested in real inboxes before I see it <small>the actual test screenshots for this email</small></b>
-          <div class="ibs">
-            <span><i style="background-image:url('img/ai/inbox-outlook-desktop.webp')"></i>Outlook<small>desktop</small></span>
-            <span><i style="background-image:url('img/ai/inbox-outlook-dark.webp')"></i>Outlook<small>dark mode</small></span>
-            <span><i style="background-image:url('img/ai/inbox-gmail-desktop.webp')"></i>Gmail<small>desktop</small></span>
-            <span><i style="background-image:url('img/ai/inbox-gmail-android.webp')"></i>Gmail<small>Android</small></span>
-            <span><i style="background-image:url('img/ai/inbox-gmail-android-dark.webp')"></i>Gmail<small>Android, dark</small></span>
-            <span><i style="background-image:url('img/ai/inbox-iphone.webp')"></i>iPhone<small>Mail</small></span>
-          </div>
-        </div>
-      </div>
-
-      <ul class="facts">
-        <li><b>No brief needed</b>It reads the brand's rules, links and past decisions from my second brain before it starts.</li>
-        <li><b>Countdown timers built in</b>If the design has a timer, the agent makes a real one that counts down in the inbox and sets its deadline from the copy.</li>
-        <li><b>Inbox testing built in</b>An inbox testing tool is wired in, so every email is opened in six real inboxes and compared with the design.</li>
-        <li><b>Editable like any other</b>It uses Klaviyo's drag-and-drop blocks, not a slab of code, so I or any specialist can open it and change a line.</li>
-      </ul>
-    </div>
-
-    <!-- 02 flows -->
-    <div class="act">
-      <div class="at"><span class="no">02</span><h3>It builds whole flows too</h3></div>
-      <div class="ctx">
-        <div class="cx was"><b>How it's usually done</b>
-          <p>A flow is a chain of automatic emails: a trigger, waits, splits and an email at each step. A specialist builds the chain by hand in Klaviyo, then builds each email, then tests each path. It takes days, and one wrong filter sends the wrong email to the wrong people.</p></div>
-        <div class="cx now"><b>What I built</b>
-          <p>The same agent builds the whole flow from one Figma section. It agrees the flow chart with me first, builds every email, lays out the trigger, waits and splits in Klaviyo, puts each email in its place and checks every one before handing it back as a draft.</p></div>
-      </div>
-
-      <div class="sc fb" data-scroll="7" data-pin aria-hidden="true">
-        <div class="win trm"><div class="wb"><i></i><i></i><i></i><span>Claude Code</span></div>
-          <ol>
-            <li><span>agree the flow chart first<em>trigger, filters, waits and the split signed off</em></span></li>
-            <li><span>set the trigger<em>Placed Order, web orders only</em></span></li>
-            <li><span>lay out the waits<em>5 minutes, 2 hours, 2 days, 1 day</em></span></li>
-            <li><span>build and place each email<em>six emails, each one a normal template</em></span></li>
-            <li><span>add the split<em>has this customer ordered again?</em></span></li>
-            <li><span>check every email<em>phone, desktop and Outlook</em></span></li>
-            <li><span>hand it back<em>ready to switch on</em></span></li>
-          </ol></div>
-        <div class="ui kf2">
-          <div class="kv-top"><span>&lsaquo; Flows</span><b>F_THANK-YOU-UPSELL</b><em class="kp">Live</em><i>Manage flow</i></div>
-          <div class="kf-c">
-            <div class="kn trg"><small>Trigger</small>Placed Order<em>Source Name equals web</em></div>
-            <s></s><div class="kn wt">Wait 5 minutes</div><s></s>
-            <div class="kn em"><small>Email #1</small>Thank you for your order<em class="kp">Live</em></div>
-            <s></s><div class="kn wt">Wait 2 hours</div><s></s>
-            <div class="kn em"><small>Email #2</small>Your order just unlocked something<em class="kp">Live</em></div>
-            <s></s><div class="kn wt">Wait 2 days</div><s></s>
-            <div class="kn em"><small>Email #3</small>Johnny's one rule for the perfect steak<em class="kp">Live</em></div>
-            <s></s><div class="kn wt">Wait 1 day</div><s></s>
-            <div class="kn sp"><small>Conditional split</small>Placed Order zero times since starting this flow</div>
-            <div class="kbr">
-              <div class="kbc"><b class="yn y">Yes</b><div class="kn em"><small>Email #4</small>Store credit added to your account<em class="kp">Live</em></div><s></s><div class="kn wt">Wait 7 days</div><s></s><div class="kn em"><small>Email #5</small>How was your order?<em class="kp d">Draft</em></div></div>
-              <div class="kbc"><b class="yn n">No</b><div class="kn wt">Wait 8 days</div><s></s><div class="kn em"><small>Email #5</small>How was your order?<em class="kp d">Draft</em></div></div>
-            </div>
-          </div>
-          <p class="uinote">The real structure of a flow the agent built for Steak King UK, redrawn in Klaviyo's flow builder.</p>
-        </div>
-      </div>
-
-      <ul class="facts f3">
-        <li><b>The chart comes first</b>Trigger, filters, waits and splits are agreed before anything is built, so the flow is built once.</li>
-        <li><b>Editable inside Klaviyo</b>Every email sits in its step as a normal template, so a later change is a quick edit, not a rebuild.</li>
-        <li><b>Checked by measurement</b>Every email is measured at phone and desktop width and tested in Outlook, not eyeballed.</li>
-      </ul>
-    </div>
-
-    <!-- savings -->
-    <div class="save">
-      <h3 class="d">What that saves</h3>
-      <div class="svg">
-        <div class="svt b"><b>15x faster</b><span>About 30 minutes to build and check an email by hand. Under two for the agent. That is 93% less build time on every email.</span></div>
-        <div class="svt a"><b>It scales</b><span>Twice the emails is not twice the work. The agent's time barely moves as the volume grows.</span></div>
-        <div class="svt c"><b>No specialist hire</b><span>A Klaviyo specialist can handle five or six accounts, so growth usually means hiring another. Here it doesn't.</span></div>
-      </div>
-      <div class="svc">
-        <svg viewBox="0 0 640 250" role="img" aria-label="Build time as email volume grows: by hand it climbs with every email, with the agent it stays almost flat">
-          <g class="ax"><path d="M56 16v196h568"/><path d="M56 163h568M56 114h568M56 65h568" class="gr"/></g>
-          <path class="by" d="M56 212 L624 30"/>
-          <path class="ag" d="M56 212 L624 200"/>
-          <text x="420" y="78" class="lb" text-anchor="end">Built by hand</text>
-          <text x="610" y="186" class="lb g" text-anchor="end">Built by the agent</text>
-          <text x="340" y="238" class="tk" text-anchor="middle">more emails sent each month &rarr;</text>
-          <text x="48" y="24" class="tk" text-anchor="end">time</text>
-        </svg>
-        <p>By hand, every extra email adds the same half hour, so a growing client list means a growing team. With the agent the line stays almost flat. I run my accounts with one designer and no Klaviyo specialist.</p>
-      </div>
-    </div>
-
-    <!-- 03 design QA -->
-    <div class="act">
-      <div class="at"><span class="no">03</span><h3>A QA agent, before the client sees a design</h3></div>
-      <div class="ctx">
-        <div class="cx was"><b>How it's usually done</b>
-          <p>Someone looks over each design before it goes to the client. They rely on memory for what the client has complained about before, so the same mistake comes back a month later and the client has to point it out twice.</p></div>
-        <div class="cx now"><b>What I built</b>
-          <p>An agent that reads every comment the client has ever left, then checks each new design against all of them, and against the live store for prices and links. It fixes what it can in the Figma file itself and only leaves a comment where a person has to decide.</p></div>
-      </div>
-
-      <div class="sc qa" data-scroll="7" data-pin aria-hidden="true">
-        <div class="win fig"><div class="wb"><i></i><i></i><i></i><span>Figma, before the client sees it</span></div>
-          <div class="stg"><div class="fr" style="background-image:url('img/emails/ninja-swirl.webp')">
-            <b class="scn"></b>
-            <span class="pin p1"><i>1</i><em>Same mistake as last month</em></span>
-            <span class="pin p2"><i>2</i><em>Price is different on the site</em></span>
-            <span class="pin p3"><i>3</i><em>Needs a person: which photo?</em></span>
-          </div></div></div>
-        <div class="qside">
-          <div class="hist"><b>Every past comment, remembered</b>
-            <span>"The terms asterisk is too big"</span><span>"Prices must match the site"</span><span>"No 'up to' on a flat sale"</span><span>"Show the full face in the hero"</span></div>
-          <div class="win trm"><div class="wb"><i></i><i></i><i></i><span>What the agent is doing</span></div>
-            <ol>
-              <li><span>collect every past comment<em>from every earlier design for this client</em></span></li>
-              <li><span>check the new design against them<em>so no old mistake comes back</em></span></li>
-              <li><span>check prices and links on the live store<em>the site is the source of truth</em></span></li>
-              <li><span>fix it in Figma<em>the change is made in the design itself</em></span></li>
-              <li><span>re-check the fixed design<em>a fix only counts once it shows</em></span></li>
-              <li><span>comment only where a person must decide<em>one question, not twelve</em></span></li>
-              <li><span>ready for the client</span></li>
-            </ol></div>
-        </div>
-      </div>
-
-      <ul class="facts f3">
-        <li><b>No repeat mistakes</b>A comment the client made once is checked on every design after it.</li>
-        <li><b>It makes the fix</b>It changes the design itself, then checks the change is really there before marking it done.</li>
-        <li><b>Only real questions reach me</b>I get one short list of decisions to make, not a list of typos to fix.</li>
-      </ul>
-    </div>
-
-    <!-- 04 custom builds -->
-    <div class="act">
-      <div class="at"><span class="no">04</span><h3>Custom builds for what the platforms can't do</h3></div>
-      <div class="ctx">
-        <div class="cx was"><b>How it's usually done</b>
-          <p>Klaviyo and Shopify do what they do out of the box. When an idea needs more than that, the usual answer is "the platform can't do that", or a developer is hired to build it.</p></div>
-        <div class="cx now"><b>What I built</b>
-          <p>I build the missing piece myself in Claude Code and n8n, with no developer involved. Here is one in full, then three more.</p></div>
-      </div>
-      <div class="btc" aria-hidden="true">
-        <div class="btx"><b class="bt">Steak King Hong Kong</b>
-          <h4>Beat the Clock</h4>
-          <p>We wanted to test a new kind of sale that created real urgency: the price starts at its lowest and goes up at set times through the day, so the earlier you buy, the less you pay.</p>
-          <p>That meant someone editing the price in the store by hand every few hours, which nobody can do reliably. So we built an agent in an n8n workflow that does it for us.</p>
-          <button class="btplay" type="button"><i></i><span>Play it</span></button></div>
-        <div class="ui btw">
-          <div class="br-top"><i></i><i></i><i></i><span>steak-king.com/products/wood-smoked-salmon</span></div>
-          <div class="pdp" style="background-image:url('img/ai/sk-pdp.webp')">
-            <span class="prc"><b class="p1">$498.00</b><b class="p2">$548.00</b><b class="p3">$598.00</b><s>$1,495.00</s></span>
-            <span class="clk2"><i></i><b class="c1">9am</b><b class="c2">1pm</b><b class="c3">5pm</b></span>
-            <span class="prup">Price up!</span>
-          </div>
-          <div class="wflow"><small>Behind the page: the n8n workflow</small>
-            <span class="wn w1"><i>&#9716;</i>Schedule<em>wakes before each step</em></span><b></b>
-            <span class="wn w2"><i>?</i>Is a price step due?<em>checks the day's plan</em></span><b></b>
-            <span class="wn w3"><i>$</i>Shopify<em>updates the price</em></span>
-          </div>
-          <p class="uinote">The real Steak King product page and the real price steps from this deal: $498 at 9am, $548 at 1pm, $598 at 5pm.</p>
-        </div>
-      </div>
-      <div class="a3" id="a3" data-scroll="9" aria-hidden="true">
-        <div class="fl"><b class="bt">Steak King Hong Kong</b><span class="nd"><span><small>NOT POSSIBLE AS STANDARD</small>Spotting a product that has been relisted at a lower price</span></span><span class="wr"><i></i></span><span class="nd"><span><small>WHAT I BUILT</small>A matcher that finds any clone of a product page and ties it back to the original</span></span><span class="wr"><i></i></span><span class="nd"><span><small>WHAT HAPPENS</small>A price-drop alert goes out for a product that would have been missed</span></span></div>
-        <div class="fl"><b class="bt">Rippl</b><span class="nd"><span><small>NOT POSSIBLE AS STANDARD</small>A reorder reminder that fits each business customer</span></span><span class="wr"><i></i></span><span class="nd"><span><small>WHAT I BUILT</small>A reorder date worked out from that account&#x27;s own ordering rhythm</span></span><span class="wr"><i></i></span><span class="nd"><span><small>WHAT HAPPENS</small>A fully personalised reminder, timed to when they usually reorder</span></span></div>
-        <div class="fl"><b class="bt">Steak King UK</b><span class="nd"><span><small>NOT POSSIBLE AS STANDARD</small>Sending when an order is out for delivery</span></span><span class="wr"><i></i></span><span class="nd"><span><small>WHAT I BUILT</small>A daily job that finds every order arriving today</span></span><span class="wr"><i></i></span><span class="nd"><span><small>WHAT HAPPENS</small>A delivery-day email to that customer</span></span></div>
-      </div>
-      <div class="gain"><span><b>No developer involved</b>Every one of these was built in Claude Code, from the idea to the working version.</span><span><b>No longer limited by the platform</b>What a retention marketer can do used to stop at what the tools did out of the box. Now, if we can think of it, I can build it.</span></div>
-    </div>
-
-    <!-- 05 second brain -->
-    <div class="act">
-      <div class="at"><span class="no">05</span><h3>The second brain behind all of it</h3></div>
-      <div class="ctx">
-        <div class="cx was"><b>How it's usually done</b>
-          <p>An AI chat only knows what you type into it. Everything else a brand has said or decided sits in emails, Slack threads and call recordings, so each new chat starts from zero and misses whatever you forgot to mention.</p></div>
-        <div class="cx now"><b>What I built</b>
-          <p>One brain that takes in my Gmail, Slack, call recordings and work sessions and joins them up. Every new Claude session reads from it first, so it works from the whole picture and not only from what I typed.</p></div>
-      </div>
-      <div class="bw sc" data-scroll="9" data-pin>
-        <div class="bcol">
-          <div class="feed"><b>What goes in</b><span>Gmail</span><span>Slack</span><span>Call recordings</span><span>Work sessions</span><i></i><em>One joined-up brain</em></div>
-          <div class="win brain"><div class="wb"><i></i><i></i><i></i><span>Second brain</span></div>
-            <canvas id="brain" aria-label="A map of my second brain: every dot is a page of notes and every line is a link between two pages"></canvas>
-            <p class="bnote">My real second brain. Each dot is a page of notes and each line links two related pages. Hover a dot to see what it connects to, or drag one. <b style="background:#73b85f"></b>clients <b style="background:#6a9fd8"></b>people and tools <b style="background:#dd9a63"></b>ideas. Only client names are shown.</p></div>
-        </div>
-        <div class="win trm cc" aria-hidden="true"><div class="wb"><i></i><i></i><i></i><span>Claude Code, a new session</span></div>
-          <div class="ccb">
-            <p class="cq"><b>&gt;</b> build CSP's Thursday campaign 3472</p>
-            <p class="cr"><u>Second brain</u>Reading what I know about this client before I start.</p>
-            <p class="cl"><u>Call</u>On Tuesday's call the client moved the sale's end date. Using the new date.</p>
-            <p class="cl"><u>Slack</u>The hero product sold out yesterday. Swapping it for the next best seller.</p>
-            <p class="cl"><u>Gmail</u>Their legal team asked for a new terms line on every offer. Added.</p>
-            <p class="cl"><u>Past session</u>The subject line style that won on the last sale. Using it.</p>
-            <p class="cd">Draft ready. Four things applied that the prompt never mentioned.</p>
-          </div>
-          <p class="mmn">An example of the kind of thing it catches, not a real client's details.</p>
-        </div>
-      </div>
-      <div class="gain"><span><b>It acts like a mini me</b>It answers with what I would have known, including the things I had forgotten or never thought to connect.</span><span><b>Nothing depends on my memory</b>If a decision was made on a call three weeks ago, the next piece of work already reflects it.</span></div>
-    </div>
-
-  </div>
-  <div class="fin"><p class="cls d">The old limits are gone.</p>
-    <p class="fin-p">AI has taken away the restrictions retention marketers used to plan around: the specialist you had to brief, the developer you had to wait for, the things the platform simply couldn't do. Anything we can think of is now feasible, and that is how I work.</p></div>
+  <a class="crew" href="ai.html" aria-label="Look what I built with Claude, ChatGPT, n8n, Figma and Klaviyo">
+    <span class="fgs"><span class="fgr cl"><svg viewBox="-10 40 160 114" aria-hidden="true"><g class="hop"><g transform="translate(15 68)"><g fill="#d97757"><rect x="10" y="0" width="10.5" height="10.5"/><rect x="20" y="0" width="10.5" height="10.5"/><rect x="30" y="0" width="10.5" height="10.5"/><rect x="40" y="0" width="10.5" height="10.5"/><rect x="50" y="0" width="10.5" height="10.5"/><rect x="60" y="0" width="10.5" height="10.5"/><rect x="70" y="0" width="10.5" height="10.5"/><rect x="80" y="0" width="10.5" height="10.5"/><rect x="90" y="0" width="10.5" height="10.5"/><rect x="100" y="0" width="10.5" height="10.5"/><rect x="10" y="10" width="10.5" height="10.5"/><rect x="20" y="10" width="10.5" height="10.5"/><rect x="30" y="10" width="10.5" height="10.5"/><rect x="40" y="10" width="10.5" height="10.5"/><rect x="50" y="10" width="10.5" height="10.5"/><rect x="60" y="10" width="10.5" height="10.5"/><rect x="70" y="10" width="10.5" height="10.5"/><rect x="80" y="10" width="10.5" height="10.5"/><rect x="90" y="10" width="10.5" height="10.5"/><rect x="100" y="10" width="10.5" height="10.5"/><rect x="10" y="20" width="10.5" height="10.5"/><rect x="20" y="20" width="10.5" height="10.5"/><rect x="30" y="20" width="10.5" height="10.5"/><rect x="40" y="20" width="10.5" height="10.5"/><rect x="50" y="20" width="10.5" height="10.5"/><rect x="60" y="20" width="10.5" height="10.5"/><rect x="70" y="20" width="10.5" height="10.5"/><rect x="80" y="20" width="10.5" height="10.5"/><rect x="90" y="20" width="10.5" height="10.5"/><rect x="100" y="20" width="10.5" height="10.5"/><rect x="10" y="30" width="10.5" height="10.5"/><rect x="20" y="30" width="10.5" height="10.5"/><rect x="30" y="30" width="10.5" height="10.5"/><rect x="40" y="30" width="10.5" height="10.5"/><rect x="50" y="30" width="10.5" height="10.5"/><rect x="60" y="30" width="10.5" height="10.5"/><rect x="70" y="30" width="10.5" height="10.5"/><rect x="80" y="30" width="10.5" height="10.5"/><rect x="90" y="30" width="10.5" height="10.5"/><rect x="100" y="30" width="10.5" height="10.5"/><rect x="10" y="40" width="10.5" height="10.5"/><rect x="20" y="40" width="10.5" height="10.5"/><rect x="30" y="40" width="10.5" height="10.5"/><rect x="40" y="40" width="10.5" height="10.5"/><rect x="50" y="40" width="10.5" height="10.5"/><rect x="60" y="40" width="10.5" height="10.5"/><rect x="70" y="40" width="10.5" height="10.5"/><rect x="80" y="40" width="10.5" height="10.5"/><rect x="90" y="40" width="10.5" height="10.5"/><rect x="100" y="40" width="10.5" height="10.5"/><rect x="0" y="20" width="10.5" height="10.5"/><rect x="20" y="50" width="10.5" height="20.5"/><rect x="40" y="50" width="10.5" height="20.5"/><rect x="70" y="50" width="10.5" height="20.5"/><rect x="90" y="50" width="10.5" height="20.5"/></g><g class="eyes"><rect x="30" y="10" width="10.5" height="20.5" fill="#171513"/><rect x="80" y="10" width="10.5" height="20.5" fill="#171513"/></g><g class="wv" style="transform-origin:110px 30px"><rect x="110" y="20" width="10.5" height="10.5" fill="#d97757"/><rect x="120" y="0" width="10.5" height="30.5" fill="#d97757"/></g></g></g><ellipse class="shd" cx="70" cy="146" rx="46" ry="6"/></svg></span><span class="fgr im"><span class="fi"><img src="img/ai/fig-openai.webp" alt="" loading="lazy" decoding="async"></span></span><span class="fgr im"><span class="fi"><img src="img/ai/fig-n8n.webp" alt="" loading="lazy" decoding="async"></span></span><span class="fgr im"><span class="fi"><svg class="vf" viewBox="0 0 220 264" aria-hidden="true">
+<g fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M73 172c-2 30 1 58-3 88"/><path d="M93 172c3 30 0 58 5 88"/>
+<path d="M56 96c-22 8-32 30-30 58"/>
+<g class="wv" style="transform-origin:164px 96px"><path d="M164 96c20-6 30-26 30-50"/><path fill="#fff" stroke-width="4" d="M186 44c-5-10-2-24 7-24 8 0 12 12 8 24-3 6-11 6-15 0zM186 38c-6-2-10 2-8 7"/></g>
+</g>
+<path fill="#fff" d="M46 262c0-7 10-9 24-8 6 0 8 4 8 8zM92 262c0-4 2-8 8-8 14-1 24 1 24 8z"/>
+<path fill="#fff" d="M17 152c2-6 16-6 18 1 2 9-2 18-9 18s-11-10-9-19zM33 158c5-1 8 3 6 8"/>
+<g transform="translate(54 10) scale(7)"><path fill="#f24e1e" d="M8 0H4a4 4 0 0 0 0 8h4z"/><path fill="#ff7262" d="M8 0h4a4 4 0 0 1 0 8H8z"/><path fill="#a259ff" d="M8 8H4a4 4 0 0 0 0 8h4z"/><circle fill="#1abcfe" cx="12" cy="12" r="4"/><path fill="#0acf83" d="M4 16a4 4 0 1 0 4 4v-4z"/></g>
+</svg></span></span><span class="fgr im"><span class="fi"><img src="img/ai/fig-klaviyo.webp" alt="" loading="lazy" decoding="async"></span></span></span>
+    <span class="crew-c"><span class="btn">Look what I built</span></span>
+  </a>
 </section>
 
 
@@ -1815,6 +1690,7 @@ html.lbx-on,html.lbx-on body{overflow:hidden}
   });
 
   try { var to = new URLSearchParams(location.search).get("to"); if (to) { to = to.slice(0, 40); document.getElementById("to").textContent = "The team at " + to; } } catch (e) {}
+  if (!document.getElementById("s1")) return;   // the rest of this script drives the homepage hero
   var TEXT = "Welcome to my portfolio.\n\nI help turn emails into revenue engines for e\u2011commerce brands.\n\nRetention is my speciality, and I've helped generate over $50 million in email-attributed revenue for 30+ brands across the world.\n\nPress send and I'll show you a bit more about me and my work.";
 
   var s1 = document.getElementById("s1"), inbox = document.getElementById("inbox"), compose = document.getElementById("compose");
@@ -1945,8 +1821,9 @@ html.lbx-on,html.lbx-on body{overflow:hidden}
 <script>
 (function () {
 
-  // gallery drift
+  // gallery drift (the homepage only; the AI page shares this script but has no gallery or review video)
   var gal = document.getElementById("gal"), gt = document.getElementById("gt");
+  if (gal) (function () {
   var pos = 0, hold = 0, vis = true, over = false;
   var PH = window.matchMedia && matchMedia("(max-width:640px)").matches;
   var reduce = PH || (window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches);
@@ -1966,9 +1843,11 @@ html.lbx-on,html.lbx-on body{overflow:hidden}
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
+  })();
 
   // the video is a vertical phone recording, so it plays inside the upright phone frame, uncropped
   var v2 = document.getElementById("vid2");
+  if (v2) (function () {
   function playV() {
     if (v2.querySelector("iframe")) return;
     document.getElementById("play2").style.display = "none";
@@ -1976,6 +1855,7 @@ html.lbx-on,html.lbx-on body{overflow:hidden}
   }
   v2.addEventListener("click", playV);
   document.getElementById("play2").addEventListener("click", playV);
+  })();
 
   // audit form: posts to FormSubmit, which emails the request to Hani. It only says "sent" when FormSubmit confirms it.
   (function () {

@@ -65,7 +65,7 @@ HOME_DESCRIPTION = ("Retention marketer for e-commerce brands. Over $50 million 
                     "for brands across the US, UK, Australia, New Zealand and Hong Kong.")
 LINKEDIN = "https://www.linkedin.com/in/hani-siraj-7758a2135/"
 CV_PATH = "cv/Hani_Siraj_CV_2026.pdf"
-GENERATED = ["index.html", "emails.html", "cv", "img", "case-studies"]
+GENERATED = ["index.html", "emails.html", "ai.html", "cv", "img", "case-studies"]
 
 
 def must_replace(text: str, old: str, new: str, label: str) -> str:
@@ -156,12 +156,13 @@ def render_home() -> dict[str, str]:
     home = must_replace(home, "<title>Hani Siraj</title>",
                         f"<title>{html.escape(HOME_TITLE)}</title>\n" + home_seo_head(), "homepage title")
     emails = add_icons(set_robots(pages["emails.html"]))  # the email wall stays out of search
-    for name, page in (("index.html", home), ("emails.html", emails)):
+    ai = add_icons(set_robots(pages["ai.html"]))  # the agents page: reachable from the homepage, kept out of search for now
+    for name, page in (("index.html", home), ("emails.html", emails), ("ai.html", ai)):
         if "@IMG" in page:
             sys.exit(f"build stopped: unresolved @IMG left in {name}")
     if not (WORKSPACE / "reference" / CV_PATH).is_file():
         sys.exit(f"build stopped: the CV is missing (reference/{CV_PATH})")
-    return {"index.html": home, "emails.html": emails}
+    return {"index.html": home, "emails.html": emails, "ai.html": ai}
 
 
 def build_home(pages: dict[str, str]) -> None:
@@ -172,7 +173,7 @@ def build_home(pages: dict[str, str]) -> None:
     # The CV pill opens the real CV (the 19/12/2026 version: no phone number, no location).
     (SITE / "cv").mkdir(exist_ok=True)
     shutil.copy2(WORKSPACE / "reference" / CV_PATH, SITE / CV_PATH)
-    print(f"homepage: index.html + emails.html + {n} image references + {CV_PATH}")
+    print(f"homepage: index.html + emails.html + ai.html + {n} image references + {CV_PATH}")
 
 
 def build_case_study(slug: str) -> None:
