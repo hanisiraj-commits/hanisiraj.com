@@ -1121,7 +1121,9 @@ html.lbx-on,html.lbx-on body{overflow:hidden}
   .fc.f5 .md{right:9%;height:calc(100% + 40px)}
   .mq{margin-top:48px}
   .mq.dsk{display:none}.mq.mob{display:block}
-  .mq.mob .track{animation-duration:46s}.mq.mob.rev .track{animation-duration:54s}
+  /* phones: these rows are moved by scrolling the row itself (see the script), because Safari on iPhone stops drawing parts of a wide row that is slid with a transform */
+  .mq.mob .track{animation:none;will-change:auto;backface-visibility:visible;transform:none}
+  .mq.mob{overflow-x:hidden;-webkit-overflow-scrolling:auto}
   .fc.f3{display:none}
   .fc.f2{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;min-height:132px;padding:14px 46% 14px 20px}
   .fc.f2 .lg{width:100%;max-height:64px;object-position:left center}
@@ -2019,6 +2021,34 @@ html.lbx-on,html.lbx-on body{overflow:hidden}
     });
   })();
 
+})();
+</script>
+<script>
+(function () {
+  // The logo rows on phones. Each row is scrolled sideways a little every frame and wraps half way, where the second copy of the logos begins.
+  var rows = [].slice.call(document.querySelectorAll(".mq.mob")); if (!rows.length) return;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  var live = [], last = 0, raf = 0;
+  rows.forEach(function (row, i) {
+    var s = { row: row, track: row.querySelector(".track"), dir: row.classList.contains("rev") ? -1 : 1, speed: 26 + i * 4, pos: 0, half: 0, on: false };
+    live.push(s);
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { s.on = es[0].isIntersecting; if (s.on && !raf) raf = requestAnimationFrame(step); }, { rootMargin: "120px 0px" }).observe(row);
+    else s.on = true;
+  });
+  function step(t) {
+    var dt = last ? Math.min(t - last, 60) / 1000 : 0, any = false; last = t;
+    live.forEach(function (s) {
+      if (!s.on || getComputedStyle(s.row).display === "none") return;
+      any = true;
+      var half = s.track.scrollWidth / 2; if (!half) return;
+      if (half !== s.half) { s.half = half; if (s.dir < 0 && !s.pos) s.pos = half; }
+      s.pos += s.dir * s.speed * dt;
+      if (s.pos >= half) s.pos -= half; else if (s.pos < 0) s.pos += half;
+      s.row.scrollLeft = s.pos;
+    });
+    if (any) raf = requestAnimationFrame(step); else { raf = 0; last = 0; }
+  }
+  raf = requestAnimationFrame(step);
 })();
 </script>
 <script>
