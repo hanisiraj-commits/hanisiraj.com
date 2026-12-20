@@ -85,7 +85,7 @@ def set_robots(page: str, robots: str = ROBOTS) -> str:
     return page
 
 
-# Favicon files (Hani's face on a red sticker) live at the repo root, like share.png.
+# Favicon files (Hani's face on a sand sticker) live at the repo root, like share.png.
 ICONS = "\n".join([
     '<link rel="icon" href="/favicon.ico" sizes="48x48">',
     '<link rel="icon" href="/favicon.png" type="image/png">',
