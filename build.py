@@ -150,7 +150,9 @@ def render_home() -> dict[str, str]:
     exec(mock.split("\nif __name__ ==")[0], ns)
 
     # A case card links only to a case study this build publishes; the rest read "Coming soon".
-    pages = ns["render"]("img/", lambda slug: f"case-studies/{slug}/" if slug in CASES else None, CV_PATH)
+    # Clean URLs: GitHub Pages serves ai.html at /ai and emails.html at /emails, so no link shows ".html".
+    pages = ns["render"]("img/", lambda slug: f"case-studies/{slug}/" if slug in CASES else None, CV_PATH,
+                         home="/", emails="/emails", ai="/ai")
 
     home = add_icons(set_robots(pages["index.html"], HOME_ROBOTS))
     home = must_replace(home, "<title>Hani Siraj</title>",
