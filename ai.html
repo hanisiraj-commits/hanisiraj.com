@@ -184,7 +184,7 @@ button.play{padding:0;font:inherit;appearance:none;-webkit-appearance:none}
 .fc.f2 .pr{right:-9px;bottom:auto;top:-76px;width:72%;height:auto;transform:rotate(8deg)}
 .fc.f3{background:#fff;transform:rotate(-.8deg) translateY(-4px);padding-right:44%}
 .fc.f3 .lg{height:92px}
-.fc.f3 .pr.a{right:25%;height:108%}
+.fc.f3 .pr.a{right:19%;height:108%}
 .fc.f3 .pr.b{right:4%;height:128%}
 /* Crop Shop Boutique: a model wearing the product stands in the card, head above its top edge */
 .fc .md{position:absolute;bottom:0;width:auto;pointer-events:none;border-radius:0 0 5px 5px}
@@ -230,7 +230,8 @@ button.play{padding:0;font:inherit;appearance:none;-webkit-appearance:none}
 .ctx p{margin:0 0 14px;font:17.5px/1.55 Roboto;color:#2b2620;max-width:470px}
 .ctx p:first-child{font-size:20px;color:var(--ink)}
 .ctx .fine{font-size:13.5px;color:var(--mute)}
-.chart{--g:150px;position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:end;height:400px;padding:0 6px 0 var(--g);border-bottom:4px solid var(--ink)}
+.proof .ctx{display:block;margin:0}/* one column: the AI section's .ctx grid (parts/ai.css) must not split this copy */
+.chart{--g:150px;position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;align-items:end;height:400px;padding:0 6px 0 var(--g);border-bottom:4px solid var(--ink)}
 .bar{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
 .bar .v{font:400 clamp(40px,4.6vw,70px)/.9 "Luckiest Guy";margin-bottom:10px;filter:url(#rough)}
 .bar .col{height:var(--h);background:var(--dust);border:3px solid var(--ink);border-bottom:0;border-radius:8px 8px 0 0;box-shadow:6px 0 0 var(--ink);transform-origin:50% 100%}
@@ -240,7 +241,7 @@ button.play{padding:0;font:inherit;appearance:none;-webkit-appearance:none}
 .target{position:absolute;left:0;right:-10px;bottom:calc(var(--t));border-top:3px dashed var(--ink);z-index:2}
 .target span{position:absolute;left:0;width:calc(var(--g) - 14px);bottom:8px;font:23px/1.05 "Gochi Hand";text-align:right}
 .chart.go .col{animation:grow 1s cubic-bezier(.2,.9,.2,1) both}
-.chart.go .bar:nth-child(2) .col{animation-delay:.12s}.chart.go .bar:nth-child(3) .col{animation-delay:.24s}
+.chart.go .bar:nth-child(2) .col{animation-delay:.12s}.chart.go .bar:nth-child(3) .col{animation-delay:.24s}.chart.go .bar:nth-child(4) .col{animation-delay:.36s}
 .estrip{margin-top:96px}
 .estrip .l{display:block;font-size:21px;margin:0 0 26px}
 .erow{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;align-items:start}
