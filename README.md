@@ -19,5 +19,5 @@ hanisiraj@gmail.com. It tracks link clicks (CV, LinkedIn, email, case studies), 
 sent = `generate_lead`), video plays, emails opened full size, sections reached and scroll depth.
 
 - Leave your own visits out: open https://hanisiraj.com/?notrack once per browser/phone (`?track` undoes it).
-- Personal links: `https://hanisiraj.com/?ref=<name>` shows in GA4 as source `<name>` / medium `ref-link`,
-  and in Clarity as the custom tag `ref`.
+- Personal links: `https://hanisiraj.com/?ref=<name>` tags that visitor with the GA4 custom dimension
+  "Ref code" and the Clarity custom tag `ref`. Channel links use normal `utm_source`/`utm_medium` tags.

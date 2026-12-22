@@ -5,8 +5,10 @@
 // Leave your own visits out: open https://hanisiraj.com/?notrack once on each browser and phone
 // you use. https://hanisiraj.com/?track switches that browser back on.
 //
-// Personal links: https://hanisiraj.com/?ref=canva shows in GA4 as source "canva", medium
-// "ref-link" (Reports > Acquisition > Traffic acquisition), and in Clarity as the tag ref = canva.
+// Personal links: https://hanisiraj.com/?ref=canva tags that visitor with Ref code "canva" in GA4
+// (a user-scoped custom dimension) and with the tag ref = canva in Clarity. For channel links
+// (LinkedIn posts, email signature) use normal utm_source / utm_medium tags, which GA4 reads itself.
+// (GA4's automatic page_view ignores config overrides, so ?ref= can't be rewritten into a source.)
 (function () {
   "use strict";
 
@@ -50,16 +52,6 @@
   if (refInUrl) write("sessionStorage", REF_KEY, refInUrl);
   var ref = refInUrl || read("sessionStorage", REF_KEY) || "";
 
-  // A ?ref= link becomes a campaign GA4 understands, unless the link already carries UTM tags.
-  var landing = null;
-  if (refInUrl && !params.has("utm_source")) {
-    var tagged = new URL(location.href);
-    tagged.searchParams.set("utm_source", refInUrl);
-    tagged.searchParams.set("utm_medium", "ref-link");
-    tagged.searchParams.set("utm_campaign", "personal-link");
-    landing = tagged.href;
-  }
-
   // ---- what page this is -----------------------------------------------------------------
   var path = location.pathname.replace(/index\.html$/, "");
   var caseMatch = path.match(/\/case-studies\/([^/]+)/);
@@ -72,10 +64,7 @@
   window.gtag = window.gtag || gtag;
   gtag("js", new Date());
   if (ref) gtag("set", "user_properties", { ref: ref });
-  var config = { page_type: pageType };
-  if (caseStudy) config.case_study = caseStudy;
-  if (landing) config.page_location = landing;
-  gtag("config", GA_ID, config);
+  gtag("config", GA_ID);
 
   function load(src) {
     var s = document.createElement("script");
