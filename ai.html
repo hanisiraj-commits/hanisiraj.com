@@ -30,8 +30,7 @@ body{background:var(--ground);color:var(--ink);font-family:Roboto,Arial,sans-ser
 .nav > *{pointer-events:auto}
 .nav .r{margin-left:auto;display:flex;gap:8px}
 .pill{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 15px;border:2.5px solid var(--ink);border-radius:21px;background:var(--paper);font:400 15px "Lilita One";text-transform:uppercase;color:var(--ink);text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
-.pill.dot::before,.avail::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--sage);border:2px solid var(--ink);animation:blinkdot 1.8s ease-in-out infinite}
-.avail{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px;border-radius:21px;background:var(--paper);border:2px dashed var(--ink);font:400 14px "Lilita One";text-transform:uppercase;color:var(--ink)}
+.pill.dot::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--sage);border:2px solid var(--ink);animation:blinkdot 1.8s ease-in-out infinite}
 .cta{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border:3px solid var(--ink);border-radius:23px;background:var(--red);color:var(--paper);font:400 18px/1 "Luckiest Guy",Impact,sans-serif;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
 .cta svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;margin-top:-2px}
 .cta:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
@@ -1189,7 +1188,7 @@ html.lbx-on,html.lbx-on body{overflow:hidden}
   .pill{position:relative;height:44px;padding:0 12px;font-size:13px;gap:6px;border-width:2.5px;border-radius:19px}
   .pill::after{content:"";position:absolute;left:-3px;right:-3px;top:-4px;bottom:-4px}
   .pill.dot::before{width:8px;height:8px}
-  .avail{display:none}
+  .nav .pill.dot{display:none}
   .cta{height:44px;padding:0 14px;font-size:16px;box-shadow:3px 3px 0 var(--ink)}
   .nav{padding:0 14px}
 
@@ -1448,7 +1447,7 @@ html.lbx-on,html.lbx-on body{overflow:hidden}
 </svg>
 
 <header class="nav">
-  <span class="r"><a class="pill" href="/">Home</a><span class="avail">Open to roles</span><a class="pill" href="cv/Hani_Siraj_CV_2026.pdf" target="_blank" rel="noopener">CV</a><a class="pill" href="https://www.linkedin.com/in/hani-siraj-7758a2135/" target="_blank" rel="noopener">LinkedIn</a><a class="cta" href="#audit">Get in touch <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg></a></span>
+  <span class="r"><a class="pill" href="/">Home</a><a class="pill dot" href="#audit">Open to roles</a><a class="pill" href="cv/Hani_Siraj_CV_2026.pdf" target="_blank" rel="noopener">CV</a><a class="pill" href="https://www.linkedin.com/in/hani-siraj-7758a2135/" target="_blank" rel="noopener">LinkedIn</a><a class="cta" href="#audit">Get in touch <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg></a></span>
 </header>
 
 <!-- 4 -->
@@ -1748,7 +1747,7 @@ html.lbx-on,html.lbx-on body{overflow:hidden}
       </div>
     </form>
     <p class="free">Totally free. I'll send back a detailed audit with my findings ranked by impact, and a clear 90-day action plan you can run yourself or have me run for you.</p>
-    <p class="free hire">Hiring for a retention role? Email me at <a href="mailto:hanisiraj@gmail.com">hanisiraj@gmail.com</a>.</p>
+    <p class="free hire">Hiring for a retention role? Email me at <a href="mailto:hanisiraj@gmail.com?subject=Saw%20your%20portfolio.%20We%20need%20to%20talk.&amp;body=Hi%20Hani%2C%0A%0AI%27ve%20just%20been%20through%20your%20portfolio%20and%20now%20I%27m%20annoyed%2C%20because%20our%20emails%20look%20nothing%20like%20that.%0A%0AI%20did%20look%20around%20first.%20Nobody%20else%20in%20the%20game%20is%20this%20good.%20I%20checked%20properly%3A%20three%20whole%20tabs.%0A%0ASo%20here%27s%20the%20ask.%20Have%20a%20look%20at%20our%20Klaviyo%20account%2C%20tell%20us%20what%20we%27re%20getting%20wrong%2C%20and%20name%20your%20price.%20Or%20just%20come%20and%20work%20with%20us.%20We%20have%20snacks.%0A%0AOur%20store%3A%20%5Byour%20store%20URL%5D%0A%0ACheers%2C%0A%5Byour%20name%5D">hanisiraj@gmail.com</a>.</p>
   </div>
   <div class="foot"><span class="nm d">Hani Siraj</span><a class="pill" href="cv/Hani_Siraj_CV_2026.pdf" target="_blank" rel="noopener">CV</a><a class="pill" href="https://www.linkedin.com/in/hani-siraj-7758a2135/" target="_blank" rel="noopener">LinkedIn</a><a class="pill" href="mailto:hanisiraj@gmail.com?subject=Saw%20your%20portfolio.%20We%20need%20to%20talk.&amp;body=Hi%20Hani%2C%0A%0AI%27ve%20just%20been%20through%20your%20portfolio%20and%20now%20I%27m%20annoyed%2C%20because%20our%20emails%20look%20nothing%20like%20that.%0A%0AI%20did%20look%20around%20first.%20Nobody%20else%20in%20the%20game%20is%20this%20good.%20I%20checked%20properly%3A%20three%20whole%20tabs.%0A%0ASo%20here%27s%20the%20ask.%20Have%20a%20look%20at%20our%20Klaviyo%20account%2C%20tell%20us%20what%20we%27re%20getting%20wrong%2C%20and%20name%20your%20price.%20Or%20just%20come%20and%20work%20with%20us.%20We%20have%20snacks.%0A%0AOur%20store%3A%20%5Byour%20store%20URL%5D%0A%0ACheers%2C%0A%5Byour%20name%5D">Email</a></div>
 </section>
