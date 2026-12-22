@@ -102,6 +102,23 @@ def add_icons(page: str) -> str:
     return page.replace("<head>", "<head>\n" + ICONS, 1)
 
 
+# GA4 + Microsoft Clarity, configured in analytics.js at the repo root (like favicon-wave.js).
+ANALYTICS = '<script src="/analytics.js" defer></script>'
+
+
+def add_analytics(page: str) -> str:
+    if ANALYTICS in page:
+        return page
+    if page.count("<head>") != 1:
+        sys.exit("build stopped: could not place the analytics script")
+    return page.replace("<head>", "<head>\n" + ANALYTICS, 1)
+
+
+def add_head(page: str) -> str:
+    """Favicons and analytics: every published page gets both."""
+    return add_analytics(add_icons(page))
+
+
 def home_seo_head() -> str:
     """Search and link-preview tags for the homepage (share.png lives at the repo root)."""
     person = json.dumps({
@@ -154,11 +171,11 @@ def render_home() -> dict[str, str]:
     pages = ns["render"]("img/", lambda slug: f"case-studies/{slug}/" if slug in CASES else None, CV_PATH,
                          home="/", emails="/emails", ai="/ai")
 
-    home = add_icons(set_robots(pages["index.html"], HOME_ROBOTS))
+    home = add_head(set_robots(pages["index.html"], HOME_ROBOTS))
     home = must_replace(home, "<title>Hani Siraj</title>",
                         f"<title>{html.escape(HOME_TITLE)}</title>\n" + home_seo_head(), "homepage title")
-    emails = add_icons(set_robots(pages["emails.html"]))  # the email wall stays out of search
-    ai = add_icons(set_robots(pages["ai.html"]))  # the agents page: reachable from the homepage, kept out of search for now
+    emails = add_head(set_robots(pages["emails.html"]))  # the email wall stays out of search
+    ai = add_head(set_robots(pages["ai.html"]))  # the agents page: reachable from the homepage, kept out of search for now
     for name, page in (("index.html", home), ("emails.html", emails), ("ai.html", ai)):
         if "@IMG" in page:
             sys.exit(f"build stopped: unresolved @IMG left in {name}")
@@ -185,7 +202,7 @@ def build_case_study(slug: str) -> None:
     # The CV pill opens the real CV, which the homepage build copies to /cv/.
     if page.count('href="../../cv/Hani_Siraj_CV_2026.pdf"') != 1:
         sys.exit(f"build stopped: expected 1 CV link in the {slug} page")
-    page = add_icons(set_robots(page))
+    page = add_head(set_robots(page))
 
     out = SITE / "case-studies" / slug
     n = copy_refs(page, src, out, prefixes)
@@ -216,7 +233,7 @@ def build_case_study(slug: str) -> None:
         )
         shell = (tmp_path / "encrypted" / "index.html").read_text()
 
-    shell = add_icons(set_robots(shell))
+    shell = add_head(set_robots(shell))
     if any(marker in shell for marker in leak_markers):
         sys.exit(f"build stopped: the encrypted {slug} page still contains plain text from the case study")
     if not all(marker in page for marker in leak_markers):
