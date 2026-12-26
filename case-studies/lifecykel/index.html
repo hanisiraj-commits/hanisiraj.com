@@ -1150,10 +1150,10 @@ button.lbtn:hover{background:var(--lgd)}
       <li><svg viewBox="0 0 36 28" aria-hidden="true"><path d="M3 14 H32 M21 4 L32 14 L21 24"/></svg><b>Zaymo</b>adds buttons that work inside the inbox</li>
       <li><svg viewBox="0 0 36 28" aria-hidden="true"><path d="M3 14 H32 M21 4 L32 14 L21 24"/></svg><b>The subscription app</b>skips, pauses or swaps the real order</li>
     </ol>
-    <p class="t">What they were offered depended on what they were on:</p>
+    <p class="t">Skip and pause bought people time. Two more buttons dealt with why they wanted out:</p>
     <ul class="pts tight">
-      <li><b>On the 120 ml bottles</b>Swap to a different mushroom for the next delivery.</li>
-      <li><b>On the smaller kits</b>Instead of skipping, try one of the bigger products in place of the same again.</li>
+      <li><b>Swap the mushroom</b>A different extract for the next delivery.</li>
+      <li><b>Switch to the smaller bottle</b>For subscribers on the big bottle. A pause from them usually meant they didn't want that much again. They could drop to the small bottle and stay subscribed.</li>
     </ul>
     <div class="remx">
       <div class="rbef">
@@ -1171,10 +1171,6 @@ button.lbtn:hover{background:var(--lgd)}
       </div>
       <div class="raft">
         <p class="rhead"><span class="atag out">After</span><span class="note try">Try it</span></p>
-        <div class="seg" id="seg" role="group" aria-label="Which subscription is this subscriber on?">
-          <button type="button" data-v="bottle" aria-pressed="true">120ml bottle</button>
-          <button type="button" data-v="kit" aria-pressed="false">Smaller kit</button>
-        </div>
         <div class="rwin"><div class="em lk">
           <div class="lhd"><img src="assets/lc-logo.webp" width="250" height="58" alt="Lifecykel"></div>
           <div class="emb ckswap">
@@ -1192,23 +1188,7 @@ button.lbtn:hover{background:var(--lgd)}
                   <button type="button" data-say="Done. Your next delivery is Cordyceps instead of Lion's Mane." aria-pressed="false">Cordyceps</button>
                   <button type="button" data-say="Done. Your next delivery is Turkey Tail instead of Lion's Mane." aria-pressed="false">Turkey Tail</button>
                 </div>
-                <button type="button" class="ship" data-r="ship" aria-pressed="false">Ship as planned</button>
-              </div></div>
-              <p class="rdone" aria-live="polite"></p>
-            </div>
-            <div class="rv1 off" data-v="kit">
-              <p class="lbl">Your next delivery</p>
-              <h4>Your Lion's Mane <i>ships in 3 days</i></h4>
-              <div class="rline"><div class="lph"><img src="assets/lionsmane-photo.webp" width="900" height="900" alt="" loading="lazy"></div><div><b>Lion's Mane Liquid Double Extract, 60ml</b><span>1 small bottle, every delivery</span></div></div>
-              <p>Not ready for the same again? Try something bigger this time.</p>
-              <div class="zb"><span class="ztag">Zaymo block</span><div class="racts">
-                <button type="button" class="fill" data-r="swap" aria-pressed="false" aria-expanded="false" aria-controls="sw-k">Try something bigger</button>
-                <div class="swc" id="sw-k" role="group" aria-label="Try instead" hidden>
-                  <button type="button" data-say="Done. Your next delivery is the 120ml bottle. Your subscription carries on as normal." aria-pressed="false">The 120ml bottle</button>
-                  <button type="button" data-say="Done. Your next delivery is the Biohacker Set. Your subscription carries on as normal." aria-pressed="false">The Biohacker Set</button>
-                </div>
-                <button type="button" data-r="skip" aria-pressed="false">Skip this delivery</button>
-                <button type="button" data-r="pause" aria-pressed="false">Pause for a month</button>
+                <button type="button" data-r="small" aria-pressed="false">Switch to the 60ml bottle</button>
                 <button type="button" class="ship" data-r="ship" aria-pressed="false">Ship as planned</button>
               </div></div>
               <p class="rdone" aria-live="polite"></p>
@@ -1219,8 +1199,8 @@ button.lbtn:hover{background:var(--lgd)}
       </div>
     </div>
     <div class="vs">
-      <div><h3>The thinking</h3><p>Most people who left weren't done with the product. They had a bottle left. That's a timing problem, and if the reminder fixed the timing in one tap, they had no reason to cancel.</p></div>
-      <div><h3>What happened</h3><p><b>Churn down 15 to 18% against the control group.</b> A skip or a swap is a subscriber you keep.</p></div>
+      <div><h3>The thinking</h3><p>Most people who left weren't done with the product. They had a bottle left. That's a timing problem, and if the reminder fixed the timing in one tap, they had no reason to cancel. People on the big bottle could take less of it and stay.</p></div>
+      <div><h3>What happened</h3><p><b>Churn down 15 to 18% against the control group.</b> A skip, a swap or a smaller bottle is a subscriber you keep.</p></div>
     </div>
     <span class="mk" data-p="reminder" data-big="-15% churn" data-lab="with the interactive reminder, vs control"></span>
     <p class="res1"><b>-15%</b> churn against the control group</p>
@@ -1409,6 +1389,7 @@ button.lbtn:hover{background:var(--lgd)}
   var SAY = {
     skip: "Done. This delivery is skipped. The next one comes a month later.",
     pause: "Done. Paused for a month. We'll remind you before it starts again.",
+    small: "Done. Your next delivery is the 60ml bottle. Your subscription carries on as normal.",
     ship: "Great. It's on its way in 3 days."
   };
   function press(list, on) { list.forEach(function (o) { o.setAttribute("aria-pressed", o === on ? "true" : "false"); }); }
