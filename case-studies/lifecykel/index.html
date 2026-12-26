@@ -1,0 +1,1546 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<script src="/analytics.js" defer></script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="/favicon-wave.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<title>Lifecykel subscription playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Lilita+One&family=Gochi+Hand&family=Roboto:wght@400;500;700&family=Comic+Neue:wght@700&family=DM+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,800;1,800&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"LG Fallback";src:local("Impact");size-adjust:112%}
+@font-face{font-family:"LO Fallback";src:local("Impact");size-adjust:119%}
+@font-face{font-family:"GH Fallback";src:local("Comic Sans MS");size-adjust:89%}
+:root{
+  --ink:#171513; --paper:#faf6ee; --paper2:#efe8da; --ground:#e6ddcc;
+  --red:#c0412e; --navy:#1c2434; --sand:#dccba6; --dust:#b7c0cf; --sage:#73906a;
+  --line:#e4dccb; --mute:#6b6252; --deep:#0c1019; --wood:#2a2016; --amber:#c9772e;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--ground);color:var(--ink);font-family:Roboto,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+.d{font-family:"Luckiest Guy","LG Fallback",Impact,"Arial Black",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;filter:url(#rough)}
+.l{font-family:"Lilita One","LO Fallback",Impact,"Arial Black",sans-serif;text-transform:uppercase;letter-spacing:.02em;font-weight:400}
+.h{font-family:"Gochi Hand","GH Fallback","Comic Sans MS",cursive}
+.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+
+/* nav */
+.nav{position:fixed;left:18px;right:18px;top:14px;z-index:40;display:flex;align-items:center;gap:10px;pointer-events:none}
+.nav > *{pointer-events:auto}
+.nav .r{margin-left:auto;display:flex;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 15px;border:2.5px solid var(--ink);border-radius:21px;background:var(--paper);font:400 15px "Lilita One","LO Fallback",Impact,sans-serif;text-transform:uppercase;color:var(--ink);text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
+.pill.dot::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--sage);border:2px solid var(--ink);animation:blinkdot 1.8s ease-in-out infinite}
+@keyframes blinkdot{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* shared */
+.tear{position:absolute;left:0;right:0;top:0;height:46px;transform:translateY(-98%);z-index:6;pointer-events:none}
+.tear svg{display:block;width:100%;height:100%}
+.stamp{display:inline-block;position:relative;padding:7px 16px 3px;border:4px solid var(--red);border-radius:6px;outline:2px solid var(--red);outline-offset:-9px;color:var(--red);font:400 30px/1 "Luckiest Guy","LG Fallback",Impact,sans-serif;letter-spacing:.08em;text-transform:uppercase;transform:rotate(-6deg);filter:url(#rough)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:62px;padding:0 36px;border:3px solid var(--ink);border-radius:32px;background:var(--red);color:var(--paper);font:400 24px/1 "Luckiest Guy","LG Fallback",Impact,sans-serif;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;box-shadow:6px 6px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--ink)}
+.btn.alt{background:var(--paper);color:var(--ink)}
+.note{position:relative;font:400 25px/1.05 "Gochi Hand","GH Fallback","Comic Sans MS",cursive}
+.fine{margin:26px 0 0;max-width:46em;font:400 14px/1.5 Roboto,Arial,sans-serif;color:var(--mute)}
+.navy .fine{color:var(--dust)}
+
+/* cover */
+.cover{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:92px 6.5vw 56px}
+.ctext{position:relative;z-index:1;width:47%}
+.lab2{display:block;font-size:21px;margin:0 0 20px}
+.cover h1{margin:0;font-size:clamp(44px,4.6vw,74px);line-height:.88;text-shadow:5px 5px 0 var(--sand);text-wrap:balance}
+.cover h1 em{font-style:normal;color:var(--red);text-shadow:5px 5px 0 var(--ink)}
+.dek{margin:20px 0 0;max-width:24em;font-size:clamp(19px,1.55vw,26px);line-height:1.08}
+.lead{margin:18px 0 0;max-width:31em;font:400 clamp(18px,1.45vw,21px)/1.55 Roboto,Arial,sans-serif;color:#2b2620}
+.lead + .lead{margin-top:10px}
+.stk3{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:24px}
+.chip2{border:3px solid var(--ink);border-radius:14px;background:var(--paper);box-shadow:5px 5px 0 var(--ink);padding:10px 16px 6px;font:400 clamp(17px,1.4vw,21px)/1.1 "Lilita One","LO Fallback",Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.chip2:nth-child(1){transform:rotate(-1.6deg);background:var(--sand)}
+.chip2:nth-child(2){transform:rotate(1.1deg) translateX(14px);background:var(--dust)}
+.chip2:nth-child(3){transform:rotate(-.7deg) translateX(4px)}
+.cart{position:absolute;right:0;top:0;bottom:0;width:47vw;margin:0;pointer-events:none}
+.cart img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;mix-blend-mode:darken;-webkit-mask-image:linear-gradient(to right,transparent,#000 22%),linear-gradient(to top,transparent,#000 20%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 22%),linear-gradient(to top,transparent,#000 20%);mask-composite:intersect}
+
+/* 30 second card */
+.sv{position:relative;padding:40px 6.5vw 130px}
+.svc{position:relative;max-width:1180px;padding:58px 40px 40px;border:4px solid var(--ink);border-radius:14px;background:var(--paper);box-shadow:10px 10px 0 var(--ink)}
+.eyeb{position:absolute;left:34px;top:-24px;margin:0;padding:9px 16px 5px;border:3px solid var(--ink);border-radius:9px;background:var(--sand);color:var(--ink);box-shadow:4px 4px 0 var(--ink);font-size:22px;line-height:1;transform:rotate(-3.5deg)}
+.svpart + .svpart{margin-top:30px;padding-top:30px;border-top:2.5px dashed rgba(23,21,19,.28)}
+.svl{display:inline-block;margin:0 0 16px;padding:6px 12px 3px;border:2.5px solid var(--ink);border-radius:8px;background:var(--sand);box-shadow:3px 3px 0 var(--ink);font-size:19px;line-height:1}
+.svl.built{background:var(--red);color:var(--paper)}
+.svl.for{background:var(--sage)}
+.svl.saw{background:var(--dust)}
+.svpart p{margin:0;max-width:52em;font:400 17px/1.55 Roboto,Arial,sans-serif;color:#2b2620}
+.svt{width:100%;border-collapse:collapse;counter-reset:s}
+.svt thead th{padding:0 0 4px;text-align:left;vertical-align:bottom;font-weight:400}
+.svt thead th:first-child{width:52%;padding-left:40px}
+.svt thead th:last-child{padding-left:30px}
+.svt thead .svl{margin:0}
+.svt tbody tr{counter-increment:s}
+.svt tbody th,.svt tbody td{padding:15px 0 13px;text-align:left;vertical-align:top;border-top:2px solid var(--line);font:400 17px/1.45 Roboto,Arial,sans-serif}
+.svt tbody tr:first-child th,.svt tbody tr:first-child td{border-top:0}
+.svt tbody th{position:relative;padding-left:40px;padding-right:28px;font-weight:500}
+.svt tbody th::before{content:counter(s);position:absolute;left:0;top:13px;font:400 24px/1 "Luckiest Guy","LG Fallback",Impact,sans-serif;color:var(--red);text-shadow:2px 2px 0 var(--ink)}
+.svt tbody td{position:relative;padding-left:30px;color:var(--mute)}
+.svt tbody td::before{content:"\2192";position:absolute;left:2px;top:13px;font:700 18px/1.3 Roboto,Arial,sans-serif;color:var(--sage)}
+.svn{display:block;width:max-content;max-width:100%;margin:40px 0 0 34px;color:var(--red);transform:rotate(-1.8deg)}
+
+/* story blocks */
+.blk{position:relative;padding:118px 0}
+.lc{position:relative;max-width:1180px;padding:0 6.5vw}
+.paper{background:var(--paper)}
+.paper2{background:var(--paper2)}
+.navy{background:var(--navy);color:var(--paper)}
+.blk h2{margin:0 0 30px;font-size:clamp(40px,4.4vw,70px);line-height:.92;text-shadow:5px 5px 0 var(--sand);max-width:16ch;text-wrap:balance}
+.navy h2{color:var(--paper);text-shadow:5px 5px 0 var(--red)}
+.blk p.t{margin:0 0 20px;max-width:36em;font:400 19px/1.6 Roboto,Arial,sans-serif;color:#2b2620}
+.navy p.t{color:var(--dust)}
+.lc > .stamp{margin:0 0 50px}
+.kick{margin:44px 0 0;max-width:22em;font:400 clamp(27px,2.5vw,36px)/1.12 "Gochi Hand","GH Fallback","Comic Sans MS",cursive;color:var(--sand);transform:rotate(-1.4deg)}
+.paper .kick{color:var(--red)}
+.kbox{position:relative;max-width:40em;margin:50px 0 0;padding:32px 22px 18px;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);box-shadow:5px 5px 0 var(--deep);transform:rotate(-.4deg)}
+.kk{position:absolute;left:18px;top:-19px;margin:0;padding:6px 12px 3px;border:3px solid var(--ink);border-radius:8px;background:var(--sand);box-shadow:3px 3px 0 var(--ink);font-size:18px;line-height:1}
+.kbox ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.kbox li{font:400 17px/1.5 Roboto,Arial,sans-serif;color:#2b2620}
+.kbox b{font-weight:700;color:var(--ink)}
+
+/* artefacts */
+.arts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 44px;max-width:900px;margin:56px 0 0;align-items:start}
+.art{margin:0}
+.art img{width:100%;height:auto;border:3px solid var(--ink);border-radius:8px;background:#fff;box-shadow:7px 7px 0 var(--ink)}
+.art:nth-child(odd) img{transform:rotate(-.8deg)}
+.art:nth-child(even) img{transform:rotate(.7deg)}
+.art figcaption{margin-top:16px;font:400 22px/1.15 "Gochi Hand","GH Fallback","Comic Sans MS",cursive}
+.atag{display:inline-block;margin:0 0 14px;padding:6px 11px 3px;border:2.5px solid var(--ink);border-radius:7px;box-shadow:2px 2px 0 var(--ink);font:400 15px/1 "Lilita One","LO Fallback",Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;background:var(--sage)}
+.atag.out{background:var(--red);color:var(--paper)}
+.duo{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:50px;align-items:start;margin-top:50px}
+.duo .art img{transform:rotate(-1.2deg)}
+.pts{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:18px;max-width:30em}
+.pts li{font:400 18px/1.55 Roboto,Arial,sans-serif;color:#2b2620}
+.pts b{display:inline-block;margin:0 8px 0 0;padding:6px 11px 3px;border:2.5px solid var(--ink);border-radius:8px;box-shadow:3px 3px 0 var(--ink);font:400 17px/1 "Lilita One","LO Fallback",Impact,sans-serif;text-transform:uppercase;background:var(--sand);transform:rotate(-1.2deg)}
+.pts li:nth-child(even) b{background:var(--dust);transform:rotate(1deg)}
+
+/* ---------- pinned scenes ---------- */
+.pin{position:relative;height:calc(var(--len,2.4) * 100vh)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.illus{position:absolute;right:18px;bottom:14px;margin:0;font:400 13px/1 Roboto,Arial,sans-serif;color:rgba(250,246,238,.6)}
+
+
+/* ================= LIFECYKEL ================= */
+/* cover headline: each sentence starts on its own line */
+.cover h1 span{display:block;text-wrap:balance}
+.cover h1{font-size:clamp(38px,4.3vw,70px)}
+/* cover art: a framed comic panel */
+.cart{position:relative;right:auto;top:auto;bottom:auto;flex:none;width:min(41vw,600px,calc((100vh - 168px) * .8));aspect-ratio:4/5;margin:0 0 0 auto;transform:rotate(1.5deg)}
+.cart img{border:3px solid var(--ink);border-radius:8px;box-shadow:10px 10px 0 var(--ink);object-position:50% 50%;mix-blend-mode:normal;-webkit-mask-image:none;mask-image:none;background:#e9d9b0}
+.capbox{position:absolute;z-index:2;left:-14px;top:-12px;padding:8px 14px 7px;border:3px solid var(--ink);background:#f2c230;color:var(--ink);box-shadow:4px 4px 0 var(--ink);font:700 clamp(15px,1.3vw,19px)/1 "Comic Neue","Comic Sans MS",cursive;letter-spacing:.02em;text-transform:uppercase;transform:rotate(-2.5deg)}
+/* speech balloons */
+.bal{position:absolute;z-index:3;left:2.5%;top:3%;width:max-content;padding:9px 12px 8px;border:3px solid var(--ink);border-radius:20px;background:#fffdf6;color:var(--ink);text-align:center;font:700 clamp(15px,1.12vw,17px)/1.08 "Comic Neue","Comic Sans MS",cursive;text-transform:uppercase}
+.bal svg{position:absolute;right:16px;bottom:-20px;width:26px;height:23px;overflow:visible}
+.bal svg path{fill:#fffdf6;stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.b-cover{left:auto;right:4%;top:2%;font-size:clamp(15px,1.25vw,18px)}
+.b-cover svg{right:auto;left:38%}
+.b-year{left:auto;right:2.5%}
+.b-year svg{right:auto;left:12px;transform:scaleX(-1)}
+/* chapter stamps on the dark sections, and longer headings */
+.navy .stamp{color:var(--sand);border-color:var(--sand);outline-color:var(--sand)}
+.lc > .stamp{margin-bottom:34px;font-size:24px}
+.blk h2{max-width:19ch;font-size:clamp(36px,3.9vw,62px);line-height:.95}
+/* industry vs our test */
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;max-width:900px;margin:52px 0 0}
+.vs > div{position:relative;padding:34px 20px 18px;border:3px solid var(--ink);border-radius:12px;background:#fff;color:#2b2620;box-shadow:6px 6px 0 var(--ink);font:400 17px/1.55 Roboto,Arial,sans-serif}
+.navy .vs > div{box-shadow:6px 6px 0 var(--deep)}
+.vs > div:first-child{transform:rotate(-.5deg)}
+.vs > div:last-child{transform:rotate(.5deg) translateY(10px);background:var(--paper)}
+.vs h3{position:absolute;left:16px;top:-19px;margin:0;padding:7px 12px 3px;border:3px solid var(--ink);border-radius:8px;background:var(--sand);color:var(--ink);box-shadow:3px 3px 0 var(--ink);font:400 17px/1 "Lilita One","LO Fallback",Impact,sans-serif;text-transform:uppercase;white-space:nowrap}
+.vs > div:last-child h3{background:var(--red);color:var(--paper)}
+.vs p{margin:0}
+.vs p + p{margin-top:10px}
+.vs b{font-weight:700;color:var(--ink)}
+
+/* where subscribers dropped off */
+.ords{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:860px;margin:48px 0 0;padding:0}
+.ords li{position:relative;padding:18px 14px 14px;border:3px solid var(--ink);border-radius:12px;background:#fff;box-shadow:5px 5px 0 var(--ink);font:400 16px/1.45 Roboto,Arial,sans-serif;color:#2b2620}
+.ords li:nth-child(odd){transform:rotate(-.6deg)}
+.ords li:nth-child(even){transform:rotate(.5deg)}
+.ords b{display:block;margin:0 0 8px;font:400 26px/1 "Luckiest Guy","LG Fallback",Impact,sans-serif;color:var(--ink)}
+.ords li.hot{background:var(--red);color:var(--paper)}
+.ords li.hot b{color:var(--paper)}
+.ords li.warm{background:var(--sand)}
+.capn{margin:16px 0 0;max-width:40em;font:400 14px/1.5 Roboto,Arial,sans-serif;color:var(--mute)}
+.navy .capn{color:var(--dust)}
+
+.kbox.two ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 26px}
+.kbox li.no{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+
+/* ---- recreations, in Lifecykel's own site style (measured from lifecykel.com). Scope: .lk ---- */
+.lk{--lp:#fffefc;--lcr:#f6f3ec;--ldk:#1f2a22;--lg:#124734;--lgd:#043322;--lhi:#1e2a22;--lit:#1d582b;--lmu:#f2b01e;--lgo:#dca21e;--ltile:#eeeee9;--lsg:#e6ede6;--lsb:#c9d6c9;--lbd:rgba(0,0,0,.13);--lser:"Source Serif 4",Georgia,serif;--lsan:"DM Sans",Arial,sans-serif;background:var(--lp);color:var(--lhi);font-family:var(--lsan)}
+.lbl{margin:0 0 7px;font:500 11px/1.2 var(--lsan);letter-spacing:.12em;text-transform:uppercase;color:#5d675f}
+.lhd{display:grid;place-items:center;height:48px;border-bottom:1px solid rgba(0,0,0,.09);background:var(--lp)}
+.lhd img{width:104px;height:auto}
+.lbtn{display:block;width:100%;padding:14px 12px;border:0;border-radius:999px;background:var(--lg);color:var(--lp);text-align:center;font:600 15px/1 var(--lsan)}
+.pdp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;max-width:780px;margin:54px 0 0}
+.pb{position:relative;display:flex;flex-direction:column;border:3px solid var(--ink);border-radius:12px;box-shadow:6px 6px 0 var(--ink)}
+.pb:first-child{transform:rotate(-.6deg)}
+.pb:last-child{transform:rotate(.6deg)}
+.pb .lhd{border-radius:9px 9px 0 0}
+.pbi{flex:1;display:flex;flex-direction:column;padding:12px 16px 18px}
+.lph{position:relative;overflow:hidden;border-radius:14px;background:var(--ltile)}
+.lph img{position:absolute;left:50%;top:50%;height:138%;width:auto;max-width:none;transform:translate(-50%,-53%)}
+.pbi .lph{height:176px;margin:0 0 14px}
+.pb h3{margin:0 0 8px;font:400 23px/1.12 var(--lser);letter-spacing:-.01em;color:var(--lhi)}
+.ltag{align-self:flex-start;margin:0 0 14px;padding:5px 10px;border:1px solid #8a968d;border-radius:999px;font:500 10px/1 var(--lsan);letter-spacing:.07em;text-transform:uppercase;color:#3f4b43}
+.lsz{display:flex;gap:7px;margin:0 0 14px}
+.lsz span{padding:9px 12px;border:1px solid var(--lbd);border-radius:12px;font:500 13px/1 var(--lsan);color:#4a554d}
+.lsz .on{border-color:var(--lg);box-shadow:inset 0 0 0 1px var(--lg);color:var(--lhi);font-weight:700}
+.lplan{margin:0 0 9px;border:1px solid var(--lbd);border-radius:14px;overflow:hidden}
+.lplan.on{border:2px solid var(--lg)}
+.lplan .bv{display:block;padding:7px;background:var(--ldk);color:var(--lgo);text-align:center;font:600 10px/1 var(--lsan);letter-spacing:.14em}
+.lplan p{display:flex;align-items:center;gap:10px;margin:0;padding:12px 13px;font:600 14.5px/1.2 var(--lsan)}
+.lplan p i{flex:none;width:16px;height:16px;border:1px solid #9aa39c;border-radius:50%;background:#fff}
+.lplan.on p i{border:5px solid var(--lg)}
+.lplan ul{margin:0 13px;padding:10px 0 12px;border-top:1px solid rgba(0,0,0,.09);list-style:none;display:grid;gap:7px}
+.lplan li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:8px;font:400 13px/1.35 var(--lsan);color:#333d36}
+.ltk{width:14px;height:14px;margin-top:2px;fill:none;stroke:#8a5f00;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.pbi .lbtn{margin-top:auto}
+.pbi .lplan:nth-last-child(2){margin-bottom:16px}
+.pbt{position:absolute;z-index:2;left:-14px;top:-18px;display:grid;place-items:center;width:40px;height:40px;border:3px solid var(--ink);border-radius:50%;background:var(--sand);color:var(--ink);box-shadow:3px 3px 0 var(--ink);font:400 22px/1 "Luckiest Guy","LG Fallback",Impact,sans-serif}
+.won{position:absolute;z-index:2;right:-14px;top:-20px;padding:7px 12px 3px;border:3px solid var(--ink);border-radius:8px;background:var(--sage);color:var(--ink);box-shadow:3px 3px 0 var(--ink);font:400 16px/1 "Lilita One","LO Fallback",Impact,sans-serif;text-transform:uppercase;transform:rotate(4deg)}
+.pdp + .capn{margin-top:24px}
+.aside{margin:40px 0 0;max-width:34em;padding:14px 18px 12px;border-left:6px solid var(--red);background:rgba(220,203,166,.35);font:400 17px/1.55 Roboto,Arial,sans-serif;color:#2b2620}
+.aside a{color:var(--red);font-weight:700}
+
+/* bottles piling up */
+.pile{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;max-width:720px;margin:50px 0 0}
+.pile figure{position:relative;margin:0;padding:18px 12px 14px;border:3px solid var(--ink);border-radius:12px;background:#fff;box-shadow:5px 5px 0 var(--ink)}
+.pile figure:nth-child(2){transform:rotate(.6deg)}
+.pile figure:nth-child(3){transform:rotate(-.6deg)}
+.pb3{display:flex;align-items:flex-end;justify-content:center;gap:4px;height:150px}
+.pb3 img{height:132px;width:auto}
+.pb3 img.half{opacity:.55}
+.pile figcaption{margin-top:12px;text-align:center;font:400 17px/1.1 "Lilita One","LO Fallback",Impact,sans-serif;text-transform:uppercase}
+.pile figcaption small{display:block;margin-top:5px;font:400 15px/1.3 Roboto,Arial,sans-serif;text-transform:none;color:var(--mute)}
+.skipst{position:absolute;right:-12px;top:22px;padding:5px 12px 1px;border:4px solid var(--red);border-radius:6px;color:var(--red);background:var(--paper);font:400 26px/1 "Luckiest Guy","LG Fallback",Impact,sans-serif;transform:rotate(12deg)}
+
+/* recreated emails and the check-in page */
+.em{background:var(--lp);color:#333d36;font:400 14.5px/1.45 var(--lsan);text-align:left}
+.emb{padding:18px 24px 20px}
+.em h4{margin:0 0 9px;font:800 25px/1.12 var(--lser);letter-spacing:-.01em;color:var(--lhi);text-wrap:balance}
+.em h4 i{font-style:italic;color:var(--lit)}
+.em p{margin:0 0 10px}
+.em .lbl{margin:0 0 7px;color:var(--lit);font-weight:600}
+.em ul{margin:0 0 12px;padding:0;list-style:none}
+.days{display:flex;justify-content:space-between}
+.em .days{margin:0 0 16px}
+.days li{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--lbd);border-radius:50%;font:500 12.5px/1 var(--lsan);color:#7a837c}
+.days li.done{border-color:var(--lsb);background:var(--lsg);color:var(--lit)}
+.days li.now{border-color:var(--lg);background:var(--lg);color:var(--lp);font-weight:700}
+.nots{display:grid;gap:6px}
+.nots li{display:grid;grid-template-columns:14px minmax(0,1fr);align-items:start;gap:9px;padding:8px 12px;border:1px solid var(--lsb);border-radius:12px;background:var(--lsg);color:var(--lhi);font-weight:500;line-height:1.3}
+.nots .ltk{stroke:var(--lg)}
+.em .etip{margin:12px 0;padding:11px 14px;border-radius:14px;background:var(--lcr);font-size:14px}
+.etip b{color:var(--lhi);font-weight:700}
+.ebar{height:6px;margin:4px 0 6px;border-radius:3px;background:#e6e6df;overflow:hidden}
+.ebar i{display:block;width:22%;height:100%;background:var(--lg)}
+.em .esm{margin:0;font-size:12.5px;line-height:1.35;color:#5d675f}
+.em .lbtn{margin-top:13px}
+
+/* scene: one send, three mushrooms */
+.st-gd{background:var(--navy);color:var(--paper)}
+.wgrid{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:6vw;align-items:center;padding:78px 6.5vw 62px;max-width:1240px;margin:0 auto}
+.wk{margin:0 0 18px;font-size:clamp(22px,2.2vw,32px);line-height:1.05;color:var(--sand)}
+.st-gd .wk{font-size:clamp(20px,1.95vw,28px)}
+.wopts{list-style:none;margin:0;padding:0;display:grid;gap:14px;justify-items:start}
+.wopts li{position:relative;padding:12px 20px 8px;border:3px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);box-shadow:4px 4px 0 var(--deep);font:400 clamp(22px,2.4vw,34px)/1 "Lilita One","LO Fallback",Impact,sans-serif;text-transform:uppercase;opacity:.38;transition:opacity .25s,transform .3s cubic-bezier(.2,1.6,.4,1),background .25s}
+.wopts li small{font-size:.55em;margin-left:8px;opacity:.8}
+.wopts li.on{opacity:1;background:var(--red);color:var(--paper);transform:translateX(18px) rotate(-1.5deg)}
+.wopts button{display:block;width:100%;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-transform:inherit;letter-spacing:inherit;text-align:inherit;cursor:pointer}
+.wopts.four button{display:inline;width:auto}
+.wopts button::after{content:"";position:absolute;inset:-6px}
+.wopts button:focus-visible{outline:none}
+.wopts button:focus-visible::after{outline:3px solid var(--sand);outline-offset:2px;border-radius:14px}
+.wopts li:hover{opacity:.8}
+.wopts li.on:hover{opacity:1}
+.stepn{display:inline-block;margin-left:12px;padding:6px 11px 4px;border:2.5px solid var(--ink);border-radius:14px;background:var(--paper);color:var(--ink);font-size:16px;line-height:1;vertical-align:middle;white-space:nowrap;transform:rotate(2deg)}
+/* scroll prompts */
+.cue,.scue{position:absolute;z-index:8;left:50%;bottom:14px;display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:4px 18px 2px;border:3px solid var(--ink);border-radius:24px;background:#f2c230;color:var(--ink);box-shadow:4px 4px 0 var(--deep);font:400 17px/1 "Lilita One","LO Fallback",Impact,sans-serif;text-transform:uppercase;text-decoration:none;white-space:nowrap;cursor:pointer;opacity:0;visibility:hidden;transform:translate(-50%,14px);transition:opacity .25s,transform .25s,visibility 0s .25s}
+.cue.show,.scue{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .25s,transform .25s}
+.cue .ic,.scue .ic{animation:cueb 1.1s ease-in-out infinite}
+@keyframes cueb{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
+.scue{position:fixed;z-index:30;bottom:12px;min-height:38px;padding:3px 14px 1px;box-shadow:3px 3px 0 var(--ink);font-size:15px}
+.scue.gone{opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+.wsay{margin:34px 0 0;max-width:24em;font:400 18px/1.5 Roboto,Arial,sans-serif;color:var(--dust)}
+.wnote{display:block;margin:26px 0 0;color:var(--sand);transform:rotate(-2deg);width:max-content;max-width:100%}
+.wwin{position:relative;height:calc(100vh - 140px);height:calc(100svh - 140px);max-height:680px;border:3px solid var(--ink);border-radius:10px;background:#fffefc;box-shadow:9px 9px 0 var(--deep);overflow:hidden}
+.wwin .em{position:absolute;left:0;right:0;top:0;min-height:100%;transition:opacity .3s}
+.wwin .em + .em{opacity:0}
+
+.pts.tight{margin-top:30px}
+.navy .pts li{color:var(--dust)}
+.navy .pts b{color:var(--ink)}
+.paper2 .kick{color:var(--red)}
+.res1{display:inline-block;margin:44px 0 0;padding:12px 18px 8px;border:3px solid var(--ink);border-radius:12px;background:var(--sage);color:var(--ink);box-shadow:5px 5px 0 var(--ink);font:400 clamp(20px,1.9vw,27px)/1.1 "Lilita One","LO Fallback",Impact,sans-serif;text-transform:uppercase;transform:rotate(-1.2deg)}
+.navy .res1{box-shadow:5px 5px 0 var(--deep)}
+.res1 b{font:400 1.5em/1 "Luckiest Guy","LG Fallback",Impact,sans-serif;font-weight:400;margin-right:6px}
+
+/* gift ladder */
+.ladder{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;max-width:860px;margin:54px 0 0;padding:0;align-items:end}
+.ladder li{position:relative;display:flex;flex-direction:column;align-items:center}
+.ladder .stp{display:grid;place-items:center;width:100%;height:calc(54px + var(--i) * 18px);border:3px solid var(--ink);border-radius:10px 10px 0 0;background:var(--dust);color:var(--ink);box-shadow:4px 0 0 var(--deep);font:400 30px/1 "Luckiest Guy","LG Fallback",Impact,sans-serif}
+.ladder li.g .stp{background:var(--sand)}
+.ladder svg{width:58px;height:58px;margin-bottom:8px}
+.ladder .sp{height:66px}
+.ladder span{margin-top:10px;font:400 14px/1 "Lilita One","LO Fallback",Impact,sans-serif;text-transform:uppercase;color:var(--sand)}
+.gcap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:860px;margin:26px 0 0}
+.gcap p{margin:0;padding:12px 16px 10px;border:3px solid var(--ink);border-radius:12px;background:var(--paper);color:#2b2620;box-shadow:4px 4px 0 var(--deep);font:400 16px/1.45 Roboto,Arial,sans-serif}
+.gcap b{display:block;margin-bottom:4px;font:400 17px/1 "Lilita One","LO Fallback",Impact,sans-serif;text-transform:uppercase;color:var(--ink)}
+
+/* the reminder you can click */
+.rwin{border:3px solid var(--ink);border-radius:10px;overflow:hidden;box-shadow:8px 8px 0 var(--ink);transform:rotate(-.8deg)}
+.rline{display:grid;grid-template-columns:62px minmax(0,1fr);gap:13px;align-items:center;margin:4px 0 13px;padding:9px;border:1px solid var(--lbd);border-radius:14px}
+.rline .lph{width:62px;height:66px;border-radius:10px}
+.rline b{display:block;font:600 14.5px/1.25 var(--lsan);color:var(--lhi)}
+.rline span{display:block;margin-top:3px;font-size:13px;color:#5d675f}
+.zb{position:relative;margin:20px -8px 0;padding:20px 8px 9px;border:1.5px dashed #6c7a70;border-radius:16px}
+.zb .ztag{position:absolute;left:14px;top:-11px;padding:5px 10px;border-radius:999px;background:var(--lmu);color:#20180a;font:700 11.5px/1 var(--lsan)}
+.racts{display:grid;gap:8px}
+.racts button{display:block;width:100%;padding:13px 10px;border:1.5px solid var(--lg);border-radius:999px;background:var(--lp);color:var(--lg);font:600 14.5px/1 var(--lsan);cursor:pointer;transition:background .2s,color .2s}
+.racts button:hover{background:var(--lsg)}
+.racts button.fill{background:var(--lg);color:var(--lp)}
+.racts button.fill:hover{background:var(--lgd)}
+.racts button[aria-pressed="true"],.racts button.fill[aria-pressed="true"]{background:var(--lgd);border-color:var(--lgd);color:var(--lp)}
+.racts button[aria-pressed="true"]::before{content:"\2713\00a0\00a0"}
+.rdone{min-height:44px;margin:14px 0 0;padding:10px 14px;border:1px solid var(--lsb);border-radius:14px;background:var(--lsg);font-size:14px;color:var(--lgd)}
+.rdone:empty{border:0;background:none}
+.try{display:block;margin:0 0 14px;color:var(--red);transform:rotate(-2deg);width:max-content}
+
+/* results, control group = 100 */
+.rkey{display:flex;gap:22px;margin:44px 0 30px;font:400 16px/1 "Lilita One","LO Fallback",Impact,sans-serif;text-transform:uppercase}
+.rkey span{display:inline-flex;align-items:center;gap:8px}
+.rkey i{width:26px;height:16px;border:3px solid var(--ink);border-radius:3px;background:var(--sand)}
+.rkey i.a{background:var(--red)}
+.rrow{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:6px 26px;align-items:center;margin:0 0 34px;max-width:760px}
+.rrow h3{grid-column:1 / -1;margin:0 0 4px;font-size:clamp(20px,2vw,28px);line-height:1.05}
+.rrow h3 small{font:400 15px/1 Roboto,Arial,sans-serif;text-transform:none;letter-spacing:0;color:var(--dust);margin-left:8px}
+.bars{display:grid;gap:7px}
+.bar{height:26px;width:calc(var(--v) / 130 * 100%);border:3px solid var(--ink);border-radius:0 6px 6px 0;background:var(--sand);box-shadow:0 4px 0 var(--deep)}
+.bar.a{background:var(--red)}
+.rv{font:400 clamp(44px,4.6vw,68px)/.9 "Luckiest Guy","LG Fallback",Impact,sans-serif;color:var(--paper);text-shadow:4px 4px 0 var(--red);text-align:right;font-variant-numeric:tabular-nums;filter:url(#rough)}
+.rextra{display:inline-block;padding:11px 16px 7px;border:3px solid var(--ink);border-radius:12px;background:var(--sage);color:var(--ink);box-shadow:5px 5px 0 var(--deep);font:400 clamp(17px,1.6vw,22px)/1.1 "Lilita One","LO Fallback",Impact,sans-serif;text-transform:uppercase;transform:rotate(-1.2deg) scale(.6);opacity:0;transition:opacity .3s,transform .35s cubic-bezier(.2,1.6,.4,1)}
+.rextra.on{opacity:1;transform:rotate(-1.2deg)}
+
+/* ---------- the story column, with the sticky panel on the right ---------- */
+.story{position:relative}
+.story .lc{max-width:none;width:66%;padding:0 3vw 0 6.5vw}
+.mk{display:block;height:0}
+.scol{position:absolute;top:0;bottom:0;right:0;width:34%;z-index:20;pointer-events:none}
+.sstick{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;padding:70px 3.5vw 24px 1vw;transition:opacity .3s}
+.sbox{position:relative;width:min(100%,380px,calc((100vh - 150px) * .62))}
+.board{position:relative;z-index:3;margin:0 4% 0;padding:16px 14px 12px;border:4px solid var(--ink);border-radius:14px;background:var(--navy);color:var(--paper);box-shadow:6px 6px 0 var(--ink);text-align:center;transform:rotate(-1.4deg);transition:background .3s}
+.board.win{background:var(--red)}
+.board b{display:block;font:400 clamp(30px,3.1vw,48px)/.95 "Luckiest Guy","LG Fallback",Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em}
+.board span{display:block;margin-top:6px;font:400 clamp(14px,1.2vw,17px)/1.15 "Lilita One","LO Fallback",Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;color:var(--sand);text-wrap:balance}
+.board.win span{color:var(--paper)}
+.legend{position:relative;z-index:2;margin:18px 0 0;padding:6px 12px 4px;border:2.5px solid var(--ink);border-radius:10px;background:var(--paper);box-shadow:3px 3px 0 var(--ink);text-align:center;font:400 19px/1.1 "Gochi Hand","GH Fallback","Comic Sans MS",cursive;color:var(--ink);transform:rotate(-1.2deg);text-wrap:balance}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:35;display:none;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:12px;height:calc(72px + env(safe-area-inset-bottom,0px));padding:5px 14px calc(5px + env(safe-area-inset-bottom,0px));background:var(--paper);border-top:3px solid var(--ink);box-shadow:0 -4px 0 rgba(23,21,19,.12);transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.9,.3,1);overflow:hidden}
+.dock.show{transform:none}
+.dock img{width:44px;height:55px;object-fit:cover;object-position:50% 12%;border:2.5px solid var(--ink);border-radius:6px;background:#e9d9b0}
+.dock b{display:block;font:400 23px/1 "Lilita One","LO Fallback",Impact,sans-serif;font-weight:400;text-transform:uppercase;white-space:nowrap}
+.dock span{display:block;margin-top:4px;font:400 12.5px/1.1 "Lilita One","LO Fallback",Impact,sans-serif;text-transform:uppercase;color:var(--mute)}
+
+/* scroll progress */
+.prog{position:fixed;left:0;right:0;top:0;z-index:50;height:5px;pointer-events:none}
+.prog i{display:block;height:100%;width:0;background:var(--red)}
+
+/* scene: how a test against a control group works */
+.st-test{background:var(--navy);color:var(--paper)}
+.wopts.four{counter-reset:q}
+.wopts.four li{counter-increment:q}
+.wopts.four li::before{content:counter(q);margin-right:.5em;opacity:.75}
+.scap{display:none}
+.st-test .wsay{min-height:7.5em}
+.arena{position:relative;justify-self:center;width:400px;max-width:100%;aspect-ratio:400/460;border:3px solid var(--ink);border-radius:10px;background:var(--paper);color:var(--ink);box-shadow:9px 9px 0 var(--deep);overflow:hidden}
+.ain{position:absolute;left:0;top:0;width:394px;height:454px;transform-origin:0 0}
+.alay{position:absolute;inset:0;transform:translateX(49px);transition:transform .45s cubic-bezier(.2,.9,.3,1)}
+.ain.done .alay{transform:none}
+.tok{position:absolute;left:0;top:0;width:22px;height:22px;border:2.5px solid var(--ink);border-radius:50%;background:var(--sand);transition:transform .5s cubic-bezier(.3,.8,.3,1),opacity .5s,background .3s}
+.tok.c{background:var(--dust)}
+.tok.t{background:var(--sage)}
+.pen{position:absolute;left:12px;width:271px;border:2.5px dashed var(--ink);border-radius:12px;opacity:0;transition:opacity .35s}
+.pen.pt{top:52px;height:207px}
+.pen.pc{top:322px;height:79px}
+.ain.split .pen{opacity:1}
+.plab{position:absolute;left:10px;top:-23px;padding:6px 11px 3px;border:2.5px solid var(--ink);border-radius:8px;background:var(--red);color:var(--paper);box-shadow:2px 2px 0 var(--ink);font:400 16px/1 "Lilita One","LO Fallback",Impact,sans-serif;text-transform:uppercase;white-space:nowrap;transform:rotate(-1.5deg)}
+.pc .plab{background:var(--dust);color:var(--ink)}
+.aenv{position:absolute;left:256px;top:20px;width:50px;opacity:0;transform:scale(.2) rotate(-30deg);transition:opacity .2s,transform .45s cubic-bezier(.2,1.6,.4,1)}
+.aenv svg{display:block;width:100%;height:auto}
+.anc{position:absolute;left:238px;top:350px;padding:5px 9px 3px;border:2.5px solid var(--ink);border-radius:8px;background:var(--paper);box-shadow:2px 2px 0 var(--ink);font:400 14px/1 "Lilita One","LO Fallback",Impact,sans-serif;text-transform:uppercase;white-space:nowrap;opacity:0;transform:scale(.4);transition:opacity .2s,transform .4s cubic-bezier(.2,1.6,.4,1)}
+.ain.chg .aenv{opacity:1;transform:rotate(8deg)}
+.ain.chg .anc{opacity:1;transform:rotate(3deg)}
+.abr{position:absolute;left:290px;top:52px;width:16px;height:207px;opacity:0;transition:opacity .3s}
+.anote{position:absolute;left:314px;top:155px;width:76px;margin:0;font-size:22px;line-height:1;color:var(--red);opacity:0;transform:translateY(-50%) scale(.7) rotate(-3deg);transition:opacity .25s,transform .4s cubic-bezier(.2,1.6,.4,1)}
+.ain.done .abr{opacity:1}
+.ain.done .anote{opacity:1;transform:translateY(-50%) rotate(-3deg)}
+
+/* customer value chart */
+.vs.one{grid-template-columns:minmax(0,1fr);max-width:600px}
+.ltv{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 28px;align-items:center;max-width:760px;margin:54px 0 0;padding:26px 26px 22px;border:3px solid var(--ink);border-radius:12px;background:#fff;box-shadow:6px 6px 0 var(--ink)}
+.ltv h3{grid-column:1 / -1;margin:0;font:400 clamp(22px,2vw,28px)/1.05 "Lilita One","LO Fallback",Impact,sans-serif;text-transform:uppercase}
+.lbars{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px 16px;align-items:center}
+.lbars p{margin:0;font:500 15px/1.25 Roboto,Arial,sans-serif;color:#2b2620}
+.trk{border-left:3px solid var(--ink)}
+.ltv .bar{height:36px;box-shadow:0 4px 0 var(--ink);border-left:0}
+.ltv .rv{min-width:2.5em;color:var(--ink)}
+.ltv .capn{grid-column:1 / -1;margin:4px 0 0}
+
+/* the check-in page */
+.chk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:50px;align-items:start;margin:46px 0 0;max-width:840px}
+.chkm{max-width:380px}
+.chkn{padding-top:36px}
+.chkn .pts{margin-bottom:28px}
+.capn.big{font-size:16px}
+.lbar{padding:9px 10px;background:#17456b;color:#fff;text-align:center;font:500 13px/1 var(--lsan)}
+.ckgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:0 0 18px;padding:0;list-style:none}
+.ckgrid li{display:grid;place-items:center;height:32px;border:1px solid var(--lbd);border-radius:9px;background:var(--lcr);color:#8a5f00}
+.ckgrid li.f{border-color:var(--lg);background:var(--lg)}
+.ckgrid li.now{border:2px solid var(--lg);background:var(--lp);box-shadow:0 0 0 3px var(--lsg)}
+.ckgrid svg{width:15px;height:15px}
+.ckgrid .f svg{fill:none;stroke:#fffefc;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.ckswap{display:grid}
+.ckswap > *{grid-area:1/1;min-width:0}
+.off{visibility:hidden}
+.em .cklab{margin:0 0 8px;font-weight:600;color:var(--lhi)}
+.ckchips,.swc{display:flex;flex-wrap:wrap;gap:7px}
+.ckchips{margin:0 0 16px}
+.ckchips button,.racts .swc button{width:auto;padding:10px 12px;border:1px solid rgba(0,0,0,.2);border-radius:12px;background:var(--lp);color:var(--lhi);font:500 13.5px/1 var(--lsan);cursor:pointer;transition:background .2s}
+.ckchips button:hover,.racts .swc button:hover{background:var(--lsg)}
+.ckchips button[aria-pressed="true"],.racts .swc button[aria-pressed="true"]{border-color:var(--lg);background:var(--lp);box-shadow:inset 0 0 0 1px var(--lg);color:var(--lhi);font-weight:700}
+.ckopts{display:grid;gap:7px}
+.ckopts label{display:flex;align-items:center;gap:11px;padding:9px 12px;border:1px solid var(--lbd);border-radius:12px;cursor:pointer}
+.ckopts label:has(input:checked){border-color:var(--lsb);background:var(--lsg)}
+.ckopts input{flex:none;width:19px;height:19px;margin:0;accent-color:#124734;cursor:pointer}
+button.lbtn{cursor:pointer;transition:background .2s}
+button.lbtn:hover{background:var(--lgd)}
+.ckgift{align-self:center;padding:26px 18px;border:1px solid var(--lsb);border-radius:16px;background:var(--lsg);text-align:center;outline:none}
+.ckgift svg{display:block;width:46px;height:46px;margin:0 auto 14px;color:var(--lg)}
+.lpill{display:inline-block;margin:0 0 12px;padding:7px 12px;border-radius:999px;background:var(--lmu);color:#20180a;font:700 11.5px/1 var(--lsan);letter-spacing:.05em}
+.em .ckgift p{margin:0}
+/* what Zaymo did */
+.blk h3.zh{margin:46px 0 14px;font:400 clamp(24px,2.1vw,31px)/1.05 "Lilita One","LO Fallback",Impact,sans-serif;text-transform:uppercase}
+.zt{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:46px;max-width:840px;margin:30px 0 40px;padding:0}
+.zt li{position:relative;padding:17px 15px 14px;border:3px solid var(--ink);border-radius:12px;background:#fff;box-shadow:5px 5px 0 var(--ink);font:400 16px/1.42 Roboto,Arial,sans-serif;color:#2b2620}
+.zt li:nth-child(2){background:#f2c230;transform:rotate(-1deg)}
+.zt b{display:block;margin-bottom:7px;font:400 20px/1.05 "Lilita One","LO Fallback",Impact,sans-serif;text-transform:uppercase;color:var(--ink)}
+.zt li:nth-child(2) b{font-size:27px}
+.zt svg{position:absolute;left:-43px;top:50%;width:36px;height:28px;margin-top:-14px;fill:none;stroke:var(--red);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.em .rdone{min-height:0;margin:14px 0 0}
+.em .rdone:empty{margin:0;padding:0}
+
+/* the reminder, before and after */
+.remx{display:grid;grid-template-columns:minmax(0,250px) minmax(0,380px);gap:54px;align-items:start;margin:54px 0 0}
+.rhead{display:flex;align-items:center;gap:16px;height:36px;margin:0 0 16px}
+.rhead .atag{margin:0;transform:rotate(-2deg)}
+.rhead .try{margin:0}
+.atag.was{background:var(--sand)}
+.rbef .rwin{transform:rotate(.8deg)}
+.rbef .emb{padding:18px 18px 20px}
+.rbef .em h4{font-size:21px}
+.fakelink{text-decoration:underline;text-underline-offset:3px;font-weight:600;color:var(--lg)}
+.seg{display:grid;grid-template-columns:1fr 1fr;margin:0 0 20px;border:3px solid var(--ink);border-radius:12px;background:var(--paper);box-shadow:4px 4px 0 var(--ink);overflow:hidden}
+.seg button{padding:12px 8px 9px;border:0;background:none;color:var(--ink);font:400 17px/1 "Lilita One","LO Fallback",Impact,sans-serif;text-transform:uppercase;cursor:pointer;transition:background .2s}
+.seg button + button{border-left:3px solid var(--ink)}
+.seg button:hover{background:var(--paper2)}
+.seg button[aria-pressed="true"]{background:var(--sand)}
+.seg button:focus-visible{outline-offset:-6px}
+.swc{justify-content:center;padding:3px 0 5px}
+.swc[hidden]{display:none}
+/* the comic panel that follows one subscriber */
+.panel{position:relative;aspect-ratio:4/5;border:4px solid var(--ink);border-radius:10px;background:#e9d9b0;box-shadow:8px 8px 0 var(--ink);overflow:hidden}
+.panel{margin:16px 0 0;transform:rotate(-1.2deg)}
+.pn{position:absolute;inset:0;opacity:0;transform:translateX(14%) rotate(3deg);transition:opacity .35s,transform 0s .35s}
+.pn > img{width:100%;height:100%;object-fit:cover}
+.pn.on{z-index:1;opacity:1;transform:none;transition:opacity .35s,transform .5s cubic-bezier(.2,.9,.3,1)}
+.tw{position:absolute;top:0;bottom:0;left:0;width:50%;overflow:hidden}
+.tw + .tw{left:50%;border-left:3px dashed var(--ink)}
+.tw img{width:100%;height:100%;object-fit:cover;object-position:64% 50%}
+.tw:first-child img{filter:grayscale(1) contrast(.9)}
+.tw span{position:absolute;left:50%;bottom:16px;padding:7px 13px 4px;border:3px solid var(--ink);border-radius:16px;background:var(--dust);color:var(--ink);box-shadow:3px 3px 0 var(--ink);font:400 18px/1 "Lilita One","LO Fallback",Impact,sans-serif;text-transform:uppercase;transform:translateX(-50%) rotate(-2deg)}
+.tw + .tw span{background:var(--red);color:var(--paper);transform:translateX(-50%) rotate(2deg)}
+.mpanel{display:none}
+.rrow h3 small{display:block;margin:6px 0 2px}
+.rwin h4{text-wrap:balance}
+@media (min-width:761px) and (max-width:1100px){
+  .chk{grid-template-columns:minmax(0,1fr);gap:34px}
+  .chkn{padding-top:0}
+  .remx{grid-template-columns:minmax(0,200px) minmax(0,380px);gap:36px}
+}
+/* short laptop screens: keep the whole day-6 email inside its window */
+@media (min-width:761px) and (max-height:830px){
+  .wwin .em{font-size:13.5px;line-height:1.36}
+  .wwin .lhd{height:38px}
+  .wwin .lhd img{width:88px}
+  .wwin .emb{padding:11px 20px 12px}
+  .wwin .days{margin-bottom:10px}
+  .wwin .days li{width:29px;height:29px;font-size:12px}
+  .wwin h4{margin-bottom:6px;font-size:21px}
+  .wwin p{margin-bottom:7px}
+  .wwin .lbl{margin-bottom:5px}
+  .wwin .nots{gap:4px;margin-bottom:8px}
+  .wwin .nots li{padding:5px 10px}
+  .wwin .etip{margin:8px 0;padding:8px 12px;font-size:13px}
+  .wwin .lbtn{margin-top:9px;padding:11px}
+}
+/* cover: keep all three stickers above the fold on laptop-height screens */
+@media (min-width:761px) and (max-height:960px){
+  .cover{padding-top:84px;padding-bottom:44px}
+  .cover h1{font-size:clamp(36px,min(4.3vw,6.4vh),70px)}
+  .stk3{margin-top:20px}
+}
+@media (min-width:761px) and (max-height:760px){
+  .cover{padding-top:72px;padding-bottom:36px}
+  .cover h1{font-size:clamp(34px,min(4.1vw,6vh),70px)}
+  .lab2{margin-bottom:10px;font-size:18px}
+  .dek{margin-top:12px;font-size:18px}
+  .cover .lead{margin-top:10px;font-size:15.5px;line-height:1.42}
+  .stk3{gap:8px;margin-top:14px}
+  .cover .chip2{padding:7px 13px 4px;font-size:16px}
+}
+/* short phones: keep the whole day-6 email inside its window */
+@media (max-width:760px) and (max-height:700px){
+  .st-gd .wsay{display:none}
+}
+@media (max-width:760px) and (max-height:900px){
+  .wwin .em{font-size:13.5px;line-height:1.36}
+  .wwin .lhd{height:42px}
+  .wwin .emb{padding:13px 16px 14px}
+  .wwin .days{margin-bottom:12px}
+  .wwin .days li{width:31px;height:31px}
+  .wwin .nots li{padding:6px 11px}
+  .wwin p{margin-bottom:8px}
+  .wwin .etip{margin:9px 0;padding:9px 12px;font-size:13px}
+  .wwin .lbtn{margin-top:11px;padding:12px}
+}
+@media (max-width:760px) and (max-height:830px){
+  .wwin .em{font-size:13px;line-height:1.32}
+  .wwin .lhd{height:32px}
+  .wwin .lhd img{width:78px}
+  .wwin .emb{padding:10px 14px 11px}
+  .wwin .em h4{font-size:19px;margin-bottom:5px}
+  .wwin p{margin-bottom:5px}
+  .wwin .lbl{margin-bottom:3px;font-size:10.5px}
+  .wwin .days{margin-bottom:7px}
+  .wwin .days li{width:27px;height:27px;font-size:12px}
+  .wwin .nots{gap:4px;margin-bottom:6px}
+  .wwin .nots li{padding:5px 10px}
+  .wwin .etip{margin:6px 0;padding:6px 10px;font-size:12.5px}
+  .wwin .esm{font-size:12px;line-height:1.3}
+  .wwin .lbtn{margin-top:7px;padding:9px;font-size:13.5px}
+}
+/* overlap by a pixel so no hairline shows where the navy sections meet the scenes */
+.pin{margin:-1px 0;background:var(--navy)}
+/* playbook */
+.pbs{position:relative;background:var(--paper);padding:130px 6.5vw}
+.pcard{position:relative;max-width:980px;margin:0 auto;background:#fff;border:4px solid var(--ink);border-radius:6px;box-shadow:12px 12px 0 var(--ink);padding:66px 6% 50px;transform:rotate(-.6deg)}
+.pcard::before{content:"";position:absolute;left:18px;right:18px;top:24px;border-top:3px dashed var(--ink)}
+.pcard h2{margin:0;font-size:clamp(40px,5vw,78px);line-height:.9;text-shadow:5px 5px 0 var(--sand)}
+.pcard .sub{margin:18px 0 0;font:400 20px/1.5 Roboto,Arial,sans-serif;color:#2b2620}
+.pcard ol{list-style:none;margin:40px 0 0;padding:0;counter-reset:p}
+.pcard li{counter-increment:p;display:grid;grid-template-columns:72px 1fr;gap:18px;align-items:start;padding:20px 0;border-top:2.5px solid var(--line)}
+.pcard li::before{content:counter(p);font:400 52px/.9 "Luckiest Guy","LG Fallback",Impact,sans-serif;color:var(--red);text-shadow:3px 3px 0 var(--ink)}
+.pcard li b{display:block;font:400 clamp(22px,2vw,30px)/1.05 "Lilita One","LO Fallback",Impact,sans-serif;text-transform:uppercase}
+.pcard li span{display:block;margin-top:6px;font:400 18px/1.5 Roboto,Arial,sans-serif;color:#2b2620}
+
+/* close */
+.close{position:relative;background:var(--ground);padding:120px 6.5vw 90px}
+.close .wrap{max-width:820px;margin:0 auto}
+.close h2{margin:0 0 34px;font-size:clamp(48px,5.6vw,88px);line-height:.9;text-shadow:5px 5px 0 var(--sand)}
+.mlead{margin:-10px 0 32px;font:400 clamp(20px,1.8vw,24px)/1.4 Roboto,Arial,sans-serif}
+.ticks{list-style:none;display:flex;flex-direction:column;align-items:flex-start;gap:16px;margin:0 0 46px;padding:0}
+.ticks li{display:flex;align-items:flex-start;gap:12px;padding:11px 18px 9px 12px;border:3px solid var(--ink);border-radius:12px;background:var(--paper);box-shadow:4px 4px 0 var(--ink);font:400 clamp(18px,1.5vw,22px)/1.2 "Lilita One","LO Fallback",Impact,sans-serif}
+.ticks li:nth-child(3n+1){transform:rotate(-.8deg)}
+.ticks li:nth-child(3n+2){transform:rotate(.6deg) translateX(10px);background:var(--sand)}
+.ticks li:nth-child(3n){transform:rotate(-.3deg) translateX(4px);background:var(--dust)}
+.ck{flex:none;display:grid;place-items:center;width:26px;height:26px;border:2.5px solid var(--ink);border-radius:50%;background:var(--red);color:var(--paper)}
+.ck .ic{width:14px;height:14px;stroke-width:3.4}
+.me{margin:0;font:400 clamp(20px,1.8vw,24px)/1.5 Roboto,Arial,sans-serif}
+.mcta{margin:40px 0 0;max-width:26em;font:400 clamp(25px,2.2vw,31px)/1.15 "Gochi Hand","GH Fallback","Comic Sans MS",cursive;color:var(--red);transform:rotate(-1deg)}
+.acts{display:flex;flex-wrap:wrap;gap:20px 22px;margin-top:40px}
+.close .fine{margin:70px 0 0;padding-top:20px;border-top:3px solid var(--ink);max-width:none}
+
+/* ================= phone, 760px and below ================= */
+@media (max-width:760px){
+  .nav{position:relative;left:auto;right:auto;top:auto;padding:12px 16px 0;gap:8px;pointer-events:auto}
+  .nav .r a:not(.dot){display:none}
+  .pill{height:44px}
+  .cover{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding:16px 16px 30px}
+  .ctext{display:contents}
+  .lab2{order:1;margin:0 0 10px;font-size:16px}
+  .cover h1{order:2;font-size:clamp(35px,11vw,50px);text-shadow:4px 4px 0 var(--sand)}
+  .cover h1 em{text-shadow:4px 4px 0 var(--ink)}
+  .dek{order:3;margin:12px 0 0;font-size:19px;line-height:1.1}
+  .cart{order:4;position:relative;inset:auto;width:auto;height:clamp(200px,36vh,340px);height:clamp(200px,36svh,340px);margin:4px -16px 0}
+  .cart img{object-position:50% 6%;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 66%,transparent 96%);mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 66%,transparent 96%)}
+  .stk3{order:5;position:relative;z-index:1;margin-top:-54px;gap:8px}
+  .chip2{font-size:16px;padding:8px 12px 5px;border-width:2.5px;border-radius:12px;box-shadow:4px 4px 0 var(--ink)}
+  .chip2:nth-child(2){transform:rotate(1.1deg) translateX(8px)}
+  .lead{order:6;margin:26px 0 0;font-size:17px}
+  .lead + .lead{order:7;margin-top:12px}
+
+  .sv{padding:34px 12px 50px}
+  .svc{padding:52px 16px 18px;border-width:3px;box-shadow:6px 6px 0 var(--ink)}
+  .eyeb{left:14px;top:-22px;max-width:calc(100% - 28px);padding:8px 12px 5px;font-size:18px;line-height:1.05}
+  .svpart + .svpart{margin-top:18px;padding-top:18px}
+  .svl{margin-bottom:10px;font-size:16px}
+  .svpart p{font-size:16px;line-height:1.5}
+  .svt,.svt thead,.svt tbody,.svt tr,.svt th,.svt td{display:block;width:auto}
+  .svt thead tr{display:flex;flex-wrap:wrap;gap:8px 10px;padding-bottom:4px}
+  .svt thead th,.svt thead th:first-child,.svt thead th:last-child{width:auto;padding:0}
+  .svt tbody tr{padding:12px 0 10px;border-top:2px solid var(--line)}
+  .svt tbody tr:first-child{border-top:0}
+  .svt tbody th,.svt tbody td{border-top:0;padding-top:0;padding-bottom:0;font-size:16px}
+  .svt tbody th{padding-left:30px;padding-right:0;line-height:1.4}
+  .svt tbody th::before{top:0;font-size:21px}
+  .svt tbody td{margin-top:5px;padding-left:30px}
+  .svt tbody td::before{left:6px;top:0}
+  .svn{margin:24px 0 0 6px;font-size:21px}
+
+  .blk{padding:60px 0}
+  .lc{padding:0 16px}
+  .lc > .stamp{margin:0 0 30px;font-size:20px}
+  .blk h2{margin-bottom:20px;font-size:clamp(32px,10.2vw,46px);text-shadow:4px 4px 0 var(--sand)}
+  .navy h2{text-shadow:4px 4px 0 var(--red)}
+  .blk p.t{margin-bottom:16px;font-size:17px;line-height:1.55}
+  .kick{margin-top:30px;font-size:24px}
+  .kbox{margin-top:40px;padding:28px 16px 16px}
+  .kbox li{font-size:16px}
+  .arts{grid-template-columns:minmax(0,1fr);gap:34px;margin-top:34px}
+  .art img{box-shadow:5px 5px 0 var(--ink)}
+  .art figcaption{margin-top:12px;font-size:19px}
+  .duo{grid-template-columns:minmax(0,1fr);gap:30px;margin-top:30px}
+  .duo .art{max-width:270px}
+  .pts li{font-size:16px;line-height:1.5}
+  .pts b{font-size:15px}
+  .fine{margin-top:20px}
+
+  .pin{height:calc(var(--lenp,2) * 100vh);height:calc(var(--lenp,2) * 100svh)}
+  .illus{right:12px;bottom:10px;font-size:12px}
+
+  .vs{grid-template-columns:minmax(0,1fr);gap:30px;margin-top:40px}
+  .vs > div{font-size:16px;padding:30px 14px 14px;box-shadow:4px 4px 0 var(--ink)}
+  .vs > div:last-child{transform:rotate(.4deg)}
+  .vs h3{font-size:15px}
+  .ords{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:34px}
+  .kbox.two ul{grid-template-columns:minmax(0,1fr)}
+  .pdp{grid-template-columns:minmax(0,1fr);gap:30px;margin-top:38px}
+  .pile{gap:9px;max-width:358px;margin-top:40px}
+  .pile figure{padding:14px 5px 10px;border-width:2.5px;border-radius:10px;box-shadow:3px 3px 0 var(--ink)}
+  .pb3{height:84px;gap:2px}
+  .pb3 img{height:78px}
+  .pile figcaption{margin-top:9px;font-size:15px}
+  .pile figcaption small{margin-top:4px;font-size:13px;line-height:1.25}
+  .skipst{right:-7px;top:-16px;padding:4px 8px 0;border-width:3px;font-size:20px}
+  .pbi .lph{height:160px}
+  .won{right:-6px}
+  .wgrid{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:14px 16px 62px}
+  .st-gd .wk{font-size:clamp(15.5px,4.35vw,17px)}
+  .stepn{margin-left:7px;padding:5px 9px 3px;font-size:14px}
+  /* the bottom strip holds the caption; the scroll cue takes its place */
+  .stage .illus{left:12px;right:12px;bottom:22px;text-align:center;font-size:12px;line-height:1.2;transition:opacity .2s}
+  .stage .cue.show + .illus{opacity:0}
+  .cue{bottom:9px;font-size:16px}
+  .cart{width:auto;height:auto;aspect-ratio:4/5;margin:26px 6px 0 2px;transform:rotate(1.2deg)}
+  .cart img{-webkit-mask-image:none;mask-image:none;object-position:50% 50%;box-shadow:6px 6px 0 var(--ink)}
+  .capbox{left:-6px;top:-14px;font-size:15px}
+  .bal{font-size:15px;padding:8px 11px 7px}
+  .cover .stk3{margin-top:28px}
+  .lc > .stamp{margin-bottom:22px;font-size:18px}
+  .blk h2{font-size:clamp(29px,8.8vw,40px)}
+  .blk h3.zh{margin-top:32px}
+  .zt{grid-template-columns:minmax(0,1fr);gap:42px;max-width:330px;margin:22px auto 34px}
+  .zt svg{left:50%;top:-38px;width:32px;height:26px;margin:0 0 0 -16px;transform:rotate(90deg)}
+  .wk{margin:0 0 8px;font-size:17px}
+  .wopts{grid-template-columns:1fr 1fr 1fr;gap:8px;justify-items:stretch}
+  .wopts li{padding:9px 6px 6px;border-width:2.5px;border-radius:10px;box-shadow:3px 3px 0 var(--deep);font-size:14px;text-align:center}
+  .wopts li small{display:none}
+  .wopts li.on{transform:rotate(-1.5deg) scale(1.04)}
+  .wsay{margin:10px 0 0;font-size:14.5px;line-height:1.4}
+  .wnote{display:none}
+  .wwin{flex:1;min-height:0;height:auto;max-height:none;width:min(100%,340px);margin:0 auto;box-shadow:6px 6px 0 var(--deep)}
+  .em{font-size:14px}
+  .em h4{font-size:22px}
+  .emb{padding:16px 18px 20px}
+  .ladder{gap:6px;margin-top:40px}
+  .ladder .stp{font-size:20px;height:calc(40px + var(--i) * 10px)}
+  .ladder svg{width:36px;height:36px}
+  .ladder .sp{height:44px}
+  .ladder span{font-size:13px;letter-spacing:0;text-transform:none}
+  .gcap{grid-template-columns:minmax(0,1fr);gap:14px}
+  .story .lc{width:100%;padding:0 16px}
+  .scol{display:none}
+  .dock{display:grid}
+  html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+  .rkey{margin:28px 0 20px;font-size:14px}
+  .rrow{grid-template-columns:minmax(0,1fr) 104px;gap:4px 12px;margin-bottom:22px}
+  .rrow h3{font-size:18px}
+  .rrow h3 small{display:block;margin:4px 0 0;font-size:13px}
+  .bar{height:20px}
+  .rv{font-size:38px;text-shadow:3px 3px 0 var(--red)}
+  .rextra{font-size:16px;box-shadow:4px 4px 0 var(--deep)}
+  .story .blk.last{padding-bottom:calc(60px + 76px + env(safe-area-inset-bottom,0px))}
+  .wopts.four{grid-template-columns:1fr 1fr}
+  .st-test .wsay{min-height:4.3em}
+  .arena{flex:none;width:min(100%,358px,calc((100svh - 306px) * .87));margin:auto;box-shadow:6px 6px 0 var(--deep)}
+  .ltv{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:40px;padding:20px 16px 16px;box-shadow:4px 4px 0 var(--ink)}
+  .lbars{grid-template-columns:minmax(0,1fr);gap:6px}
+  .lbars .trk + p{margin-top:10px}
+  .ltv .bar{height:28px}
+  .ltv .rv{font-size:56px;text-align:left}
+  .chk{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:34px}
+  .chkm{max-width:346px}
+  .chkn{padding-top:0}
+  .ckchips button,.racts .swc button{padding:11px 11px}
+  .remx{grid-template-columns:minmax(0,1fr);gap:38px;max-width:346px;margin-top:40px}
+  .rbef{max-width:270px}
+  .cover h1{font-size:clamp(32px,10vw,54px)}
+  .lead,.blk p.t,.svpart p,.vs p{text-wrap:pretty}
+  .svn{text-wrap:balance}
+  /* comic strip: one full-width panel per beat, caption board attached */
+  .mpanel{display:block;position:relative;width:100%;max-width:358px;margin:0 auto 30px;border:3px solid var(--ink);border-radius:12px;background:var(--navy);box-shadow:6px 6px 0 var(--ink);overflow:hidden;transform:rotate(-.8deg)}
+  .mp-twins,.mp-day6,.mp-gift,.mp-year{transform:rotate(.8deg)}
+  .navy .mpanel{box-shadow:6px 6px 0 var(--deep)}
+  .mart{position:relative;aspect-ratio:4/4.65;background:#e9d9b0;overflow:hidden}
+  .mart > img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+  .mpanel figcaption{padding:14px 12px 11px;border-top:3px solid var(--ink);background:var(--navy);color:var(--paper);text-align:center}
+  .mpanel figcaption b{display:block;font:400 34px/.95 "Luckiest Guy","LG Fallback",Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+  .mpanel figcaption span{display:block;margin-top:5px;font:400 16px/1.15 "Lilita One","LO Fallback",Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;color:var(--sand);text-wrap:balance}
+  .mp-year figcaption{background:var(--red)}
+  .mp-year figcaption span{color:var(--paper)}
+  .mpanel.wait{opacity:0;transform:translateY(34px) rotate(-3deg) scale(.95)}
+  .mpanel.seen{transition:opacity .3s,transform .38s cubic-bezier(.2,1.4,.4,1)}
+  /* reading comfort and touch targets */
+  .svpart p,.pts li{font-size:16.5px;line-height:1.55}
+  .dock span{font-size:13px}
+  .chkm,.remx,.rbef{margin-left:auto;margin-right:auto}
+  .ckchips button,.racts button,.racts .swc button,.seg button,button.lbtn{min-height:44px}
+  .ckopts label{min-height:44px}
+  .ckopts input{width:22px;height:22px}
+  .pbs{padding:64px 12px}
+  .pcard{padding:48px 16px 18px;box-shadow:7px 7px 0 var(--ink)}
+  .pcard h2{font-size:clamp(34px,10.4vw,48px)}
+  .pcard .sub{margin-top:12px;font-size:17px}
+  .pcard ol{margin-top:22px}
+  .pcard li{grid-template-columns:40px minmax(0,1fr);gap:10px;padding:14px 0}
+  .pcard li::before{font-size:34px}
+  .pcard li b{font-size:20px}
+  .pcard li span{margin-top:5px;font-size:16px;line-height:1.45}
+  .close{padding:64px 16px calc(48px + env(safe-area-inset-bottom,0px))}
+  .close h2{margin-bottom:22px;font-size:clamp(44px,13vw,60px)}
+  .mlead{margin:-4px 0 22px;font-size:18px}
+  .ticks{gap:10px;margin-bottom:30px}
+  .ticks li{gap:10px;padding:9px 12px 7px 10px;font-size:17px}
+  .ticks li:nth-child(3n+2){transform:rotate(.6deg) translateX(6px)}
+  .me{font-size:18px}
+  .mcta{margin-top:26px;font-size:23px}
+  .acts{flex-direction:column;align-items:stretch;gap:16px;margin-top:26px}
+  .btn{height:58px;padding:0 20px;font-size:21px;box-shadow:5px 5px 0 var(--ink)}
+  .close .fine{margin-top:44px}
+}
+@media (prefers-reduced-motion:reduce){
+  .pill.dot::before{animation:none}
+  .pin{height:auto!important}
+  .stage{position:relative}
+  .wopts li,.wwin .em,.rextra,.pn,.pn.on,.tok,.pen,.alay,.aenv,.anc,.abr,.anote,.dock,.sstick,.mpanel.seen{transition:none}
+  .stage{height:auto;min-height:100vh}
+  .wgrid{position:relative;min-height:100vh}
+  .wwin{flex:none;height:660px}
+  .wopts.four li,.wopts.four li.on{opacity:1;transform:none;background:var(--paper);color:var(--ink);text-align:left}
+  .scap{display:block;margin:6px 0 4px;max-width:26em;font:400 16px/1.45 Roboto,Arial,sans-serif;text-transform:none}
+  #tsay,.st-test .stepn{display:none}
+  .cue .ic,.scue .ic{animation:none}
+  .cue,.cue.show,.scue,.scue.gone{transition:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="4.5"/></filter>
+</svg>
+
+<div class="prog" aria-hidden="true"><i id="prog"></i></div>
+
+<header class="nav">
+  <a class="pill" href="../../"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>All work</a>
+  <span class="r"><a class="pill dot" href="../../#audit">Open to roles</a><a class="pill" href="../../cv/Hani_Siraj_CV_2026.pdf" target="_blank" rel="noopener">CV</a><a class="pill" href="https://www.linkedin.com/in/hani-siraj-7758a2135/" target="_blank" rel="noopener">LinkedIn</a></span>
+</header>
+
+<main>
+<section class="cover" aria-labelledby="h-cover">
+  <div class="ctext">
+    <p class="lab2 l">Case study: Lifecykel</p>
+    <h1 class="d" id="h-cover"><span>Churn down <em>18%</em>.</span> <span>Customer value up <em>30%</em>.</span></h1>
+    <p class="dek l">Five tests on Lifecykel's subscriptions over eight months. Each one had to beat a control group before it went live for everyone.</p>
+    <p class="lead">Lifecykel sells mushroom extracts, mostly on subscription: Lion's Mane for focus, Reishi for sleep, Cordyceps for energy. People signed up, then dropped off within three deliveries. Here's what I tried, what flopped and what stuck.</p>
+    <div class="stk3">
+      <span class="chip2">8-month customer value up 30%</span>
+      <span class="chip2">Churn down 18% with a daily guide</span>
+      <span class="chip2">Churn down 15% with one-tap skip</span>
+    </div>
+  </div>
+  <figure class="cart"><span class="capbox">Meet the problem.</span><img src="art/web/cover.webp" width="1080" height="1350" fetchpriority="high" alt="The subscriber stands with arms folded beside a cupboard full of Lifecykel bottles and two delivery boxes"><span class="bal b-cover">Where do I put <br>the next one?<svg viewBox="0 0 26 23" aria-hidden="true"><path d="M1 0 C4 8 12 17 24 21 C18 14 16 7 16 0"/></svg></span></figure>
+  <a class="scue" id="scue" href="#h-sv">Scroll<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5.5 13l6.5 6.5 6.5-6.5"/></svg></a>
+</section>
+
+<section class="sv" aria-labelledby="h-sv">
+  <div class="svc">
+    <h2 class="eyeb l" id="h-sv">The whole story in 30 seconds</h2>
+    <div class="svpart"><h3 class="svl l">The problem</h3><p>Getting someone to subscribe to Lifecykel was easy. Keeping them wasn't. Subscribers dropped off between their first and third deliveries, usually with unopened bottles at home. Sending the bottles less often didn't stop it.</p></div>
+    <div class="svpart">
+      <table class="svt">
+        <caption class="vh">What I built, and what each one was for</caption>
+        <thead><tr><th scope="col"><span class="svl built l">What I built</span></th><th scope="col"><span class="svl for l">What it was for</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">A control group behind every change</th><td>To see what really kept subscribers, not what an email tool credits to itself</td></tr>
+          <tr><th scope="row">Subscription as the default way to buy</th><td>To start more customers as subscribers</td></tr>
+          <tr><th scope="row">A daily guide for each mushroom, with a check-in page</th><td>To get people taking it daily and noticing what it does</td></tr>
+          <tr><th scope="row">Free gifts for staying consistent</th><td>To reward the habit without training people to wait for a discount</td></tr>
+          <tr><th scope="row">A reminder email with skip, pause and swap buttons</th><td>To turn "I've still got some" into a skip, not a cancellation</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="svpart"><h3 class="svl saw l">What we saw</h3><p>Customers who started on subscription were worth 30 to 35% more over 8 months. The daily guide cut churn by about 18%, mostly between the second and third orders. The reminder with buttons cut it by 15 to 18%. A matched gift beat a discount. Each result is against its own control group.</p></div>
+  </div>
+  <p class="note svn">That's the short version. The long one has drawings.</p>
+</section>
+
+<div class="story" id="story">
+<section class="blk paper" aria-labelledby="h-start">
+  <div class="tear" data-c="#faf6ee"></div>
+  <div class="lc">
+    <span class="mk" data-p="box" data-big="Delivery 1" data-lab="the easy part"></span>
+    <span class="stamp">Where it started</span>
+    <h2 class="d" id="h-start">Box one was easy. Box three was where they left.</h2>
+    <figure class="mpanel mp-box"><div class="mart"><img src="art/web/box.webp" width="720" height="900" alt="The subscriber at his front door with an open delivery box, grinning at his first bottle" loading="lazy"><span class="bal b-box">Right. <br>New me starts <br>tomorrow.<svg viewBox="0 0 26 23" aria-hidden="true"><path d="M1 0 C4 8 12 17 24 21 C18 14 16 7 16 0"/></svg></span></div><figcaption><b>Delivery 1</b><span>the easy part</span></figcaption></figure>
+    <p class="t">Lifecykel makes liquid mushroom extracts. You add a dropper to your coffee or tea once a day. Each mushroom has one job, and the Biohacker Set bundles five of them.</p>
+    <p class="t">Selling the subscription was never the problem. The losses came after, in the first few deliveries.</p>
+    <ol class="ords" aria-label="Where Lifecykel subscribers dropped off">
+      <li><b>Order 1</b>The easy part. A new subscriber, keen to try it.</li>
+      <li class="warm"><b>Order 2</b>The first drop. Most of bottle one is still there.</li>
+      <li class="hot"><b>Order 3</b>The biggest drop. By now they've decided if it's working.</li>
+      <li><b>Order 4+</b>Past here, subscribers mostly stayed.</li>
+    </ol>
+    <p class="capn">A drawing of where subscribers left, not data.</p>
+    <p class="t" style="margin-top:34px">By the third order the excitement has worn off and people ask whether it's doing anything. If the answer is "not sure", they leave.</p>
+    <p class="aside">The subscriber in the drawings is an illustration. What happens to him is what we saw across the list.</p>
+    <p class="kick">So forget the first order. The fight was for the second and third.</p>
+  </div>
+</section>
+
+<section class="blk navy" aria-labelledby="h-rule" style="padding-bottom:40px">
+  <div class="tear" data-c="#1c2434"></div>
+  <div class="lc">
+    <span class="mk" data-p="twins" data-big="Two groups" data-lab="same subscribers, one difference"></span>
+    <span class="stamp">Ground rule</span>
+    <h2 class="d" id="h-rule">I don't trust a dashboard that marks its own homework</h2>
+    <figure class="mpanel mp-twins"><div class="mart" role="img" aria-label="The same subscriber twice: the control group in grey, the test group in colour"><div class="tw"><img src="art/web/box.webp" width="720" height="900" alt=""><span>Control</span></div><div class="tw"><img src="art/web/box.webp" width="720" height="900" alt=""><span>Test</span></div></div><figcaption><b>Two groups</b><span>same subscribers, one difference</span></figcaption></figure>
+    <p class="t">Email tools love to take credit. Send an email, someone orders, and the tool counts it as a win, even if that person was going to order anyway.</p>
+    <p class="t">Subscription advice has the same problem. Default to subscribe, send gifts, never remind people before a charge. It works for one brand and does nothing for the next.</p>
+    <p class="t">So I set one rule before touching anything: every change runs as a test, against a group that doesn't get it.</p>
+  </div>
+</section>
+
+<div class="pin" data-pin="test" style="--len:3.2;--lenp:3">
+  <div class="stage st-test">
+    <div class="wgrid">
+      <div>
+        <p class="wk l">How every test ran<span class="stepn">1 / 4</span></p>
+        <ol class="wopts four" id="tsteps">
+          <li class="on"><button type="button">Same subscribers<span class="scap">Start with one group of active subscribers.</span></button></li>
+          <li><button type="button">Split at random<span class="scap">Most go into the test group. A slice is held back as the control group. Picking at random makes the two groups the same in every way but one.</span></button></li>
+          <li><button type="button">Change one thing<span class="scap">The test group gets the change. The control group carries on exactly as before.</span></button></li>
+          <li><button type="button">Count who stayed<span class="scap">Months later, count who is still subscribed in each group. The gap between them is what the change really did.</span></button></li>
+        </ol>
+        <p class="wsay" id="tsay">Start with one group of active subscribers.</p>
+      </div>
+      <div class="arena" id="arena" aria-hidden="true">
+        <div class="ain" id="ain">
+          <div class="alay" id="alay">
+            <div class="pen pt"><span class="plab">Test group</span></div>
+            <div class="pen pc"><span class="plab">Control group</span></div>
+            <span class="aenv"><svg viewBox="0 0 38 28" aria-hidden="true"><rect x="5" y="5" width="30" height="20" rx="2" fill="#171513"/><rect x="2" y="2" width="30" height="20" rx="2" fill="#fff" stroke="#171513" stroke-width="2.5"/><path d="M3 4 L17 14 L31 4" fill="none" stroke="#171513" stroke-width="2.5" stroke-linejoin="round"/></svg></span>
+            <span class="anc">no change</span>
+          </div>
+          <svg class="abr" viewBox="0 0 16 207"><path d="M2 3 Q9 3 9 12 V92 Q9 103 15 103.5 Q9 104 9 115 V195 Q9 204 2 204" fill="none" stroke="#c0412e" stroke-width="3.5" stroke-linecap="round"/></svg>
+          <p class="note anote">more of the test group stayed</p>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="cue"><span>Keep scrolling</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5.5 13l6.5 6.5 6.5-6.5"/></svg></button>
+    <p class="illus">An illustration of the method, not Lifecykel's numbers.</p>
+  </div>
+</div>
+
+<section class="blk navy" aria-label="What counted" style="padding-top:60px">
+  <div class="lc">
+    <div class="kbox two"><p class="kk l">What counted</p>
+      <ul>
+        <li><b>How many cancelled</b></li>
+        <li><b>How many skipped a delivery</b></li>
+        <li><b>How many reached the third order</b></li>
+        <li><b>What each customer was worth at 3, 6 and 8 months</b></li>
+        <li class="no">Sales the email tool says the email made</li>
+      </ul>
+    </div>
+    <p class="kick">If it couldn't beat the control group, it didn't ship.</p>
+  </div>
+</section>
+
+<section class="blk paper" aria-labelledby="h-t1">
+  <div class="tear" data-c="#faf6ee"></div>
+  <div class="lc">
+    <span class="mk" data-p="box" data-big="Subscribe first" data-lab="the default way to buy"></span>
+    <span class="stamp">Test one</span>
+    <h2 class="d" id="h-t1">Sell the subscription on day one, or earn it later?</h2>
+    <p class="t">Lifecykel's set-up was the common one: buy once by default, then emails pitching the subscription afterwards. The alternative was to make subscription the default way to buy, and put the work into keeping people.</p>
+    <div class="pdp" role="group" aria-label="The two product page set-ups that were tested">
+      <div class="pb lk"><span class="pbt">A</span><div class="lhd"><img src="assets/lc-logo.webp" width="250" height="58" alt="Lifecykel"></div><div class="pbi"><div class="lph"><img src="assets/lionsmane-photo.webp" width="900" height="900" alt="" loading="lazy"></div><h3>Lion's Mane Liquid Double Extract</h3><span class="ltag">Focus, memory and REM sleep</span><p class="lbl">Size</p><div class="lsz"><span>60ml</span><span class="on">120ml</span><span>180ml</span></div><p class="lbl">Plan</p><div class="lplan on"><p><i></i>One-time purchase</p></div><div class="lplan"><p><i></i>Subscribe &amp; Save</p></div><span class="lbtn">Add to cart</span></div></div>
+      <div class="pb lk"><span class="pbt">B</span><span class="won">Won</span><div class="lhd"><img src="assets/lc-logo.webp" width="250" height="58" alt="Lifecykel"></div><div class="pbi"><div class="lph"><img src="assets/lionsmane-photo.webp" width="900" height="900" alt="" loading="lazy"></div><h3>Lion's Mane Liquid Double Extract</h3><span class="ltag">Focus, memory and REM sleep</span><p class="lbl">Size</p><div class="lsz"><span>60ml</span><span class="on">120ml</span><span>180ml</span></div><p class="lbl">Plan</p><div class="lplan on"><span class="bv">BEST VALUE</span><p><i></i>Subscribe &amp; Save</p><ul><li><svg class="ltk" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5.5 5.5L20 6"/></svg>Complimentary bonus gifts on every 3rd delivery</li><li><svg class="ltk" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5.5 5.5L20 6"/></svg>Skip, swap or cancel free of charge, anytime</li><li><svg class="ltk" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5.5 5.5L20 6"/></svg>Free shipping on orders over $100</li></ul></div><div class="lplan"><p><i></i>One-time purchase</p></div><span class="lbtn">Add to cart</span></div></div>
+    </div>
+    <p class="capn">Recreated for this page in Lifecykel's current site style.</p>
+    <div class="vs">
+      <div><h3>The argument</h3><p>Both had a case. Subscribe-by-default brings more people in, but some sign up without really choosing to and leave just as fast. Converting after a first order gets fewer subscribers, but ones who chose it. Only what each customer went on to spend could settle it.</p></div>
+      <div><h3>How we kept score</h3><p>We split new customers between the two set-ups and compared what each customer spent in total, at 3, 6 and 8 months.</p></div>
+    </div>
+    <span class="mk" data-p="box" data-big="+30% value" data-lab="over 8 months, vs buying once first"></span>
+    <div class="ltv grow">
+      <h3>Customer value after 8 months</h3>
+      <div class="lbars">
+        <p>Bought once, converted later</p><div class="trk"><div class="bar" style="--v:100"></div></div>
+        <p>Subscribed from the first order</p><div class="trk"><div class="bar a" data-to="130"></div></div>
+      </div>
+      <span class="rv" data-to="30" data-s="+">+0%</span>
+      <p class="capn">The first group's value is set to 100. Read at 3, 6 and 8 months; the 8-month figure is shown.</p>
+    </div>
+    <div class="vs one">
+      <div><h3>What happened</h3><p><b>Customers who started on subscription were worth 30 to 35% more over 8 months.</b> Subscription became the default, and the work moved to keeping those subscribers.</p></div>
+    </div>
+    <p class="t" style="margin-top:50px">That set the order for everything after: stop subscribers leaving first, then bring in more of them.</p>
+  </div>
+</section>
+
+<section class="blk paper2" aria-labelledby="h-why">
+  <div class="tear" data-c="#efe8da"></div>
+  <div class="lc">
+    <span class="mk" data-p="pile" data-big="3 bottles" data-lab="still on the shelf, so he skips"></span>
+    <span class="stamp">The real reason</span>
+    <h2 class="d" id="h-why">I asked why they left. The answer was in their cupboard.</h2>
+    <figure class="mpanel mp-pile"><div class="mart"><img src="art/web/pile.webp" width="720" height="900" alt="The subscriber scratching his head at three bottles on the kitchen bench, another box under his arm" loading="lazy"><span class="bal b-pile">I haven't <br>finished <br>the first <br>one.<svg viewBox="0 0 26 23" aria-hidden="true"><path d="M1 0 C4 8 12 17 24 21 C18 14 16 7 16 0"/></svg></span></div><figcaption><b>3 bottles</b><span>still on the shelf, so he skips</span></figcaption></figure>
+    <p class="t">We surveyed subscribers who skipped or cancelled. Price came up. So did "I'm not sure it's working". But one answer kept coming back: too much product.</p>
+    <p class="t">The obvious fix was to send it less often. We tested that. It flopped. Churn didn't move, and people just built up leftover bottles more slowly.</p>
+    <p class="t">The real problem sat underneath. Taken daily, a bottle runs out before the next one arrives. People weren't taking it daily, and a shelf of unopened bottles tells you the product isn't doing much.</p>
+    <div class="pile" aria-label="How the bottles pile up when people don't take it daily">
+      <figure><div class="pb3"><img src="assets/lionsmane.webp" width="254" height="740" alt="" loading="lazy"></div><figcaption>Delivery 1<small>a dropper most days, at first</small></figcaption></figure>
+      <figure><div class="pb3"><img class="half" src="assets/lionsmane.webp" width="254" height="740" alt="" loading="lazy"><img src="assets/lionsmane.webp" width="254" height="740" alt="" loading="lazy"></div><figcaption>Delivery 2<small>the first bottle is half full</small></figcaption></figure>
+      <figure><span class="skipst">Skip</span><div class="pb3"><img class="half" src="assets/lionsmane.webp" width="254" height="740" alt="" loading="lazy"><img src="assets/lionsmane.webp" width="254" height="740" alt="" loading="lazy"><img src="assets/lionsmane.webp" width="254" height="740" alt="" loading="lazy"></div><figcaption>Delivery 3<small>three on the shelf, so they skip or cancel</small></figcaption></figure>
+    </div>
+    <div class="vs">
+      <div><h3>Why that's a problem</h3><p>Mushroom extracts take weeks of daily use before most people feel much. Someone taking it on and off never gets there, so the next bottle on the doorstep feels like money wasted.</p></div>
+      <div><h3>The penny drops</h3><p><b>Changing the delivery gap treats the symptom.</b> The cause is the habit. Get people taking it daily and the stockpile never builds.</p></div>
+    </div>
+    <p class="kick">Fix the habit, and the stockpile fixes itself.</p>
+  </div>
+</section>
+
+<section class="blk navy" aria-labelledby="h-p1" style="padding-bottom:40px">
+  <div class="tear" data-c="#1c2434"></div>
+  <div class="lc">
+    <span class="stamp">Play one</span>
+    <h2 class="d" id="h-p1">Nobody tells you what a mushroom should feel like. So we did.</h2>
+    <p class="t">I built a guide for each mushroom and each set, starting with the first bottle. It sent daily at first, then eased off, and each subscriber got the version for what they'd bought.</p>
+  </div>
+</section>
+
+<div class="pin" data-pin="gd" style="--len:2.7;--lenp:2.5">
+  <div class="stage st-gd">
+    <div class="wgrid">
+      <div>
+        <p class="wk l">This subscriber's first bottle is<span class="stepn">1 / 3</span></p>
+        <ul class="wopts" id="wopts"><li class="on"><button type="button">Reishi <small>sleep</small></button></li><li><button type="button">Lion's Mane <small>focus</small></button></li><li><button type="button">Cordyceps <small>energy</small></button></li></ul>
+        <p class="note wnote">so day 6 talks about that</p>
+        <p class="wsay">Same send, day 6. Each version says what that mushroom's subscribers might start to notice, and how to fit it into their day.</p>
+      </div>
+      <div class="wwin" id="wwin">
+        <div class="em lk" data-k="reishi" aria-hidden="false">
+          <div class="lhd"><img src="assets/lc-logo.webp" width="250" height="58" alt="Lifecykel"></div>
+          <div class="emb">
+            <ul class="days" aria-label="Day 6 of the guide"><li class="done">1</li><li class="done">3</li><li class="now">6</li><li class="">10</li><li class="">14</li><li class="">21</li></ul>
+            <p class="lbl">Day 6 with your Reishi</p>
+            <h4>Falling asleep a little <i>sooner</i>?</h4>
+            <p>Six days in, this is around when people start to notice a difference in the evenings.</p>
+            <ul class="nots"><li><svg class="ltk" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5.5 5.5L20 6"/></svg><span>You put the phone down earlier</span></li><li><svg class="ltk" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5.5 5.5L20 6"/></svg><span>You drift off a bit faster</span></li><li><svg class="ltk" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5.5 5.5L20 6"/></svg><span>Fewer wake-ups at 3am</span></li></ul>
+            <p>Not feeling it yet? That's normal. Reishi builds up, so the next two weeks count more than the first.</p>
+            <p class="etip"><b>Tonight:</b> a dropper in something warm, about 30 minutes before bed.</p>
+            <div class="ebar"><i></i></div>
+            <p class="esm">Day 6 of your first bottle. Taken daily, it runs out right as your next one arrives.</p>
+            <span class="lbtn">How others take it</span>
+          </div>
+        </div><div class="em lk" data-k="lion" aria-hidden="true">
+          <div class="lhd"><img src="assets/lc-logo.webp" width="250" height="58" alt="Lifecykel"></div>
+          <div class="emb">
+            <ul class="days" aria-label="Day 6 of the guide"><li class="done">1</li><li class="done">3</li><li class="now">6</li><li class="">10</li><li class="">14</li><li class="">21</li></ul>
+            <p class="lbl">Day 6 with your Lion's Mane</p>
+            <h4>Finding it easier to <i>stay on one thing</i>?</h4>
+            <p>Six days in, this is around when people start to notice a difference at work.</p>
+            <ul class="nots"><li><svg class="ltk" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5.5 5.5L20 6"/></svg><span>Fewer half-finished tabs</span></li><li><svg class="ltk" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5.5 5.5L20 6"/></svg><span>Through the inbox before lunch</span></li><li><svg class="ltk" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5.5 5.5L20 6"/></svg><span>Less reaching for your phone</span></li></ul>
+            <p>Not feeling it yet? That's normal. Lion's Mane builds up, so the next two weeks count more than the first.</p>
+            <p class="etip"><b>Tomorrow:</b> a dropper in your first coffee, weekends included.</p>
+            <div class="ebar"><i></i></div>
+            <p class="esm">Day 6 of your first bottle. Taken daily, it runs out right as your next one arrives.</p>
+            <span class="lbtn">How others take it</span>
+          </div>
+        </div><div class="em lk" data-k="cordy" aria-hidden="true">
+          <div class="lhd"><img src="assets/lc-logo.webp" width="250" height="58" alt="Lifecykel"></div>
+          <div class="emb">
+            <ul class="days" aria-label="Day 6 of the guide"><li class="done">1</li><li class="done">3</li><li class="now">6</li><li class="">10</li><li class="">14</li><li class="">21</li></ul>
+            <p class="lbl">Day 6 with your Cordyceps</p>
+            <h4>More left in the tank <i>this week</i>?</h4>
+            <p>Six days in, this is around when people start to notice a difference in the afternoon.</p>
+            <ul class="nots"><li><svg class="ltk" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5.5 5.5L20 6"/></svg><span>The 3pm slump feels softer</span></li><li><svg class="ltk" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5.5 5.5L20 6"/></svg><span>The last set feels easier</span></li><li><svg class="ltk" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5.5 5.5L20 6"/></svg><span>The second coffee feels optional</span></li></ul>
+            <p>Not feeling it yet? That's normal. Cordyceps builds up, so the next two weeks count more than the first.</p>
+            <p class="etip"><b>Next workout:</b> a dropper in water, 30 minutes before you start.</p>
+            <div class="ebar"><i></i></div>
+            <p class="esm">Day 6 of your first bottle. Taken daily, it runs out right as your next one arrives.</p>
+            <span class="lbtn">How others take it</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="cue"><span>Keep scrolling</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5.5 13l6.5 6.5 6.5-6.5"/></svg></button>
+    <p class="illus">Recreated for this page in Lifecykel's current site style.</p>
+  </div>
+</div>
+
+<section class="blk navy" aria-label="What the daily guide did" style="padding-top:60px">
+  <div class="lc">
+    <span class="mk" data-p="day6" data-big="Day 6" data-lab="an email says what to look for"></span>
+    <figure class="mpanel mp-day6"><div class="mart"><img src="art/web/day6.webp" width="720" height="900" alt="The subscriber at the kitchen table reading his phone, coffee and bottle beside him" loading="lazy"><span class="bal b-day6">Huh. <br>I did sleep <br>better.<svg viewBox="0 0 26 23" aria-hidden="true"><path d="M1 0 C4 8 12 17 24 21 C18 14 16 7 16 0"/></svg></span></div><figcaption><b>Day 6</b><span>an email says what to look for</span></figcaption></figure>
+    <p class="t">Every email did three jobs:</p>
+    <ul class="pts tight">
+      <li><b>Tie it to a routine</b>Reishi in the evening tea, Lion's Mane with the morning coffee, Cordyceps before a workout.</li>
+      <li><b>Say what to look for</b>By day 6 you might be falling asleep a little sooner, or reaching for your phone less in bed.</li>
+      <li><b>Keep the bottle on schedule</b>Taken daily, it runs out as the next one arrives, so there's nothing to skip.</li>
+    </ul>
+    <p class="t" style="margin-top:30px">The second job mattered most. When people know what to look for, they notice it and credit the product. That belief keeps them taking it.</p>
+  </div>
+</section>
+
+<section class="blk paper" aria-labelledby="h-ci">
+  <div class="tear" data-c="#faf6ee"></div>
+  <div class="lc">
+    <span class="mk" data-p="checkin" data-big="Checked in" data-lab="took it today, noticed it today"></span>
+    <h2 class="d" id="h-ci">Then we got them to say it back</h2>
+    <figure class="mpanel mp-checkin"><div class="mart"><img src="art/web/checkin.webp" width="720" height="900" alt="The subscriber on the sofa tapping his phone, bottle on the side table" loading="lazy"><span class="bal b-checkin">Took it. <br>Felt it. <br>Tick.<svg viewBox="0 0 26 23" aria-hidden="true"><path d="M1 0 C4 8 12 17 24 21 C18 14 16 7 16 0"/></svg></span></div><figcaption><b>Checked in</b><span>took it today, noticed it today</span></figcaption></figure>
+    <p class="t">The emails linked to a simple page where subscribers logged their day. They ticked what they'd taken, then whether they'd noticed any of three things that mushroom is known for.</p>
+    <div class="chk">
+      <div class="chkm">
+        <p class="note try">Try it</p>
+        <div class="rwin"><div class="em lk">
+          <div class="lbar">Your daily check-in</div>
+          <div class="lhd"><img src="assets/lc-logo.webp" width="250" height="58" alt="Lifecykel"></div>
+          <div class="emb">
+            <h4>Day <span id="ckday">24</span> <i>check-in</i></h4>
+            <ol class="ckgrid" id="ckgrid" aria-hidden="true"></ol>
+            <div class="ckswap">
+              <div id="ckform">
+                <p class="cklab" id="cl1">1. What did you take today?</p>
+                <div class="ckchips" id="ckchips" role="group" aria-labelledby="cl1">
+                  <button type="button" data-k="reishi" aria-pressed="true">Reishi</button>
+                  <button type="button" data-k="lion" aria-pressed="false">Lion's Mane</button>
+                  <button type="button" data-k="cordy" aria-pressed="false">Cordyceps</button>
+                </div>
+                <p class="cklab" id="cl2">2. Noticed any of these?</p>
+                <div class="ckopts" id="ckopts" role="group" aria-labelledby="cl2">
+                  <label><input type="checkbox"><span>Fell asleep faster</span></label>
+                  <label><input type="checkbox"><span>Slept through the night</span></label>
+                  <label><input type="checkbox"><span>Woke up less groggy</span></label>
+                </div>
+                <button type="button" class="lbtn" id="cklog">Log today</button>
+                <p class="rdone" id="ckdone" aria-live="polite"></p>
+              </div>
+              <div class="ckgift off" id="ckgift" tabindex="-1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 8h17v4h-17zM5 12v8.5h14V12M12 8v12.5M12 8C9 8 6.5 7 7 5s4-2 5 3c1-5 4.5-5 5-3s-2 3-5 3"/></svg>
+                <span class="lpill">FREE GIFT</span>
+                <h4>A surprise for <i>showing up</i></h4>
+                <p>You've checked in for four weeks. A free blackout sleep mask ships with your next delivery.</p>
+                <button type="button" class="lbtn" id="ckagain">Start again</button>
+              </div>
+            </div>
+          </div>
+        </div></div>
+        <p class="capn">Recreated for this page in Lifecykel's current site style.</p>
+      </div>
+      <div class="chkn">
+        <p class="t">It did two jobs:</p>
+        <ul class="pts">
+          <li><b>Kept them consistent</b>Ticking the box became part of taking the dropper.</li>
+          <li><b>Repeated what to look for</b>Every tick was the subscriber telling themselves it was working.</li>
+        </ul>
+        <p class="t">Around week four, people who kept checking in got a surprise: sleep strips or a blackout sleep mask, free with their next delivery. Nobody knew when it would come, which gave them a reason to keep showing up.</p>
+        <p class="capn big">Fewer than 15% of active subscribers checked in regularly, so for everyone else the emails had to carry the message on their own.</p>
+      </div>
+    </div>
+    <div class="vs">
+      <div><h3>The thinking</h3><p>A reminder to take it wasn't enough. Someone can take it every day and still cancel if they never connect how they feel with the bottle. So the guide pointed out the effect on the day it was likely to show, and the page had them say it back.</p></div>
+      <div><h3>What happened</h3><p><b>Churn down about 18% against the control group.</b> Fewer skips, and the biggest drop came between the second and third orders, the step we set out to win.</p></div>
+    </div>
+    <span class="mk" data-p="checkin" data-big="-18% churn" data-lab="with the daily guide, vs control"></span>
+    <p class="res1"><b>-18%</b> churn against the control group</p>
+  </div>
+</section>
+
+<section class="blk navy" aria-labelledby="h-p2">
+  <div class="tear" data-c="#1c2434"></div>
+  <div class="lc">
+    <span class="mk" data-p="gift" data-big="A surprise gift" data-lab="for staying consistent"></span>
+    <span class="stamp">Play two</span>
+    <h2 class="d" id="h-p2">A discount says please stay. A gift says nice work.</h2>
+    <figure class="mpanel mp-gift"><div class="mart"><img src="art/web/gift.webp" width="720" height="900" alt="The subscriber pulling a sleep mask out of his delivery box" loading="lazy"><span class="bal b-gift">A sleep <br>mask? <br>For me?<svg viewBox="0 0 26 23" aria-hidden="true"><path d="M1 0 C4 8 12 17 24 21 C18 14 16 7 16 0"/></svg></span></div><figcaption><b>A surprise gift</b><span>for staying consistent</span></figcaption></figure>
+    <p class="t">Next, a reason to stay consistent. Gifts came at delivery milestones and as surprises for people who kept checking in, and each one fitted what the subscriber already took. Someone on the Biohacker Set might get Lifecykel's NAD+ supplement. Someone taking Reishi for sleep might get sleep strips or a blackout sleep mask.</p>
+    <ol class="ladder" aria-label="Deliveries one to six, with gifts at three and six">
+      <li><span class="sp"></span><b class="stp" style="--i:0">1</b><span>Delivery</span></li>
+      <li><span class="sp"></span><b class="stp" style="--i:1">2</b><span>Delivery</span></li>
+      <li class="g"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="26" width="48" height="34" rx="3" fill="#171513"/><rect x="6" y="22" width="48" height="34" rx="3" fill="#c0412e" stroke="#171513" stroke-width="3.5"/><rect x="3" y="15" width="54" height="11" rx="3" fill="#c0412e" stroke="#171513" stroke-width="3.5"/><path d="M30 15 V56" stroke="#171513" stroke-width="3.5"/><path d="M26 15 h8 V56 h-8 Z" fill="#dccba6" stroke="#171513" stroke-width="3"/><path d="M30 15 C20 2 8 8 16 14 Z M30 15 C40 2 52 8 44 14 Z" fill="#dccba6" stroke="#171513" stroke-width="3" stroke-linejoin="round"/></svg><b class="stp" style="--i:2">3</b><span>Gift</span></li>
+      <li><span class="sp"></span><b class="stp" style="--i:3">4</b><span>Delivery</span></li>
+      <li><span class="sp"></span><b class="stp" style="--i:4">5</b><span>Delivery</span></li>
+      <li class="g"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="26" width="48" height="34" rx="3" fill="#171513"/><rect x="6" y="22" width="48" height="34" rx="3" fill="#c0412e" stroke="#171513" stroke-width="3.5"/><rect x="3" y="15" width="54" height="11" rx="3" fill="#c0412e" stroke="#171513" stroke-width="3.5"/><path d="M30 15 V56" stroke="#171513" stroke-width="3.5"/><path d="M26 15 h8 V56 h-8 Z" fill="#dccba6" stroke="#171513" stroke-width="3"/><path d="M30 15 C20 2 8 8 16 14 Z M30 15 C40 2 52 8 44 14 Z" fill="#dccba6" stroke="#171513" stroke-width="3" stroke-linejoin="round"/></svg><b class="stp" style="--i:5">6</b><span>Gift</span></li>
+    </ol>
+    <div class="gcap">
+      <p><b>Delivery 3</b>A gift that fits the routine they're building, like sleep strips for a Reishi subscriber.</p>
+      <p><b>Delivery 6</b>A bigger one from the wider range, like NAD+ for someone on the Biohacker Set.</p>
+    </div>
+    <p class="t" style="margin-top:40px">We tested the gift against the usual reward, a discount on the next order. With the daily guide already running, the gift won.</p>
+    <div class="vs">
+      <div><h3>The argument</h3><p>A discount teaches people to wait for the next one and makes the full price feel too high. A gift that lands before the habit exists gets ignored. So the gifts were timed to milestones, matched to the routine, and tested against a discount.</p></div>
+      <div><h3>What happened</h3><p><b>The matched gift beat the discount.</b> It arrived once the subscriber had the routine, and added to it instead of cutting the price.</p></div>
+    </div>
+    <p class="note kick">Lifecykel still gives subscribers a free gift with every third order.</p>
+  </div>
+</section>
+
+<section class="blk paper2" aria-labelledby="h-p3">
+  <div class="tear" data-c="#efe8da"></div>
+  <div class="lc">
+    <span class="mk" data-p="reminder" data-big="One tap" data-lab="skip, pause or swap, inside the email"></span>
+    <span class="stamp">Play three</span>
+    <h2 class="d" id="h-p3">If they're going to skip, let them do it in one tap</h2>
+    <figure class="mpanel mp-reminder"><div class="mart"><img src="art/web/reminder.webp" width="720" height="900" alt="The subscriber leaning on the wall tapping his phone, bottle on the shelf" loading="lazy"><span class="bal b-reminder">Skip this <br>one. Done.<svg viewBox="0 0 26 23" aria-hidden="true"><path d="M1 0 C4 8 12 17 24 21 C18 14 16 7 16 0"/></svg></span></div><figcaption><b>One tap</b><span>skip, pause or swap, inside the email</span></figcaption></figure>
+    <p class="t">Before each delivery, subscribers got an email saying their card was about to be charged. To change anything they had to click through, log in and find the right page. With a bottle or two still on the shelf, cancelling was the easier move.</p>
+    <p class="t">The usual advice is to stay quiet before a charge, in case the reminder prompts a cancellation. I went the other way and made the reminder the easiest place to change an order.</p>
+    <h3 class="zh">The tool that made it possible</h3>
+    <p class="t">Zaymo puts working buttons inside an email. It sat between the email platform and the subscription app, so a tap in the inbox changed the real order. No login, no landing page.</p>
+    <ol class="zt">
+      <li><b>The email platform</b>sends the reminder before each charge</li>
+      <li><svg viewBox="0 0 36 28" aria-hidden="true"><path d="M3 14 H32 M21 4 L32 14 L21 24"/></svg><b>Zaymo</b>adds buttons that work inside the inbox</li>
+      <li><svg viewBox="0 0 36 28" aria-hidden="true"><path d="M3 14 H32 M21 4 L32 14 L21 24"/></svg><b>The subscription app</b>skips, pauses or swaps the real order</li>
+    </ol>
+    <p class="t">What they were offered depended on what they were on:</p>
+    <ul class="pts tight">
+      <li><b>On the 120 ml bottles</b>Swap to a different mushroom for the next delivery.</li>
+      <li><b>On the smaller kits</b>Instead of skipping, try one of the bigger products in place of the same again.</li>
+    </ul>
+    <div class="remx">
+      <div class="rbef">
+        <p class="rhead"><span class="atag was">Before</span></p>
+        <div class="rwin"><div class="em lk">
+          <div class="lhd"><img src="assets/lc-logo.webp" width="250" height="58" alt="Lifecykel"></div>
+          <div class="emb">
+            <p class="lbl">Your next delivery</p>
+            <h4>Your order renews <i>in 3 days</i></h4>
+            <p>Your card will be charged for your next delivery.</p>
+            <span class="fakelink">Manage your subscription</span>
+          </div>
+        </div></div>
+        <p class="capn">A notice, and a link to log in.</p>
+      </div>
+      <div class="raft">
+        <p class="rhead"><span class="atag out">After</span><span class="note try">Try it</span></p>
+        <div class="seg" id="seg" role="group" aria-label="Which subscription is this subscriber on?">
+          <button type="button" data-v="bottle" aria-pressed="true">120ml bottle</button>
+          <button type="button" data-v="kit" aria-pressed="false">Smaller kit</button>
+        </div>
+        <div class="rwin"><div class="em lk">
+          <div class="lhd"><img src="assets/lc-logo.webp" width="250" height="58" alt="Lifecykel"></div>
+          <div class="emb ckswap">
+            <div class="rv1" data-v="bottle">
+              <p class="lbl">Your next delivery</p>
+              <h4>Your Lion's Mane <i>ships in 3 days</i></h4>
+              <div class="rline"><div class="lph"><img src="assets/lionsmane-photo.webp" width="900" height="900" alt="" loading="lazy"></div><div><b>Lion's Mane Liquid Double Extract, 120ml</b><span>1 bottle, every delivery</span></div></div>
+              <p>Need a change? Do it right here. No login.</p>
+              <div class="zb"><span class="ztag">Zaymo block</span><div class="racts">
+                <button type="button" class="fill" data-r="skip" aria-pressed="false">Skip this delivery</button>
+                <button type="button" data-r="pause" aria-pressed="false">Pause for a month</button>
+                <button type="button" data-r="swap" aria-pressed="false" aria-expanded="false" aria-controls="sw-b">Swap the mushroom</button>
+                <div class="swc" id="sw-b" role="group" aria-label="Swap to" hidden>
+                  <button type="button" data-say="Done. Your next delivery is Reishi instead of Lion's Mane." aria-pressed="false">Reishi</button>
+                  <button type="button" data-say="Done. Your next delivery is Cordyceps instead of Lion's Mane." aria-pressed="false">Cordyceps</button>
+                  <button type="button" data-say="Done. Your next delivery is Turkey Tail instead of Lion's Mane." aria-pressed="false">Turkey Tail</button>
+                </div>
+                <button type="button" class="ship" data-r="ship" aria-pressed="false">Ship as planned</button>
+              </div></div>
+              <p class="rdone" aria-live="polite"></p>
+            </div>
+            <div class="rv1 off" data-v="kit">
+              <p class="lbl">Your next delivery</p>
+              <h4>Your Lion's Mane <i>ships in 3 days</i></h4>
+              <div class="rline"><div class="lph"><img src="assets/lionsmane-photo.webp" width="900" height="900" alt="" loading="lazy"></div><div><b>Lion's Mane Liquid Double Extract, 60ml</b><span>1 small bottle, every delivery</span></div></div>
+              <p>Not ready for the same again? Try something bigger this time.</p>
+              <div class="zb"><span class="ztag">Zaymo block</span><div class="racts">
+                <button type="button" class="fill" data-r="swap" aria-pressed="false" aria-expanded="false" aria-controls="sw-k">Try something bigger</button>
+                <div class="swc" id="sw-k" role="group" aria-label="Try instead" hidden>
+                  <button type="button" data-say="Done. Your next delivery is the 120ml bottle. Your subscription carries on as normal." aria-pressed="false">The 120ml bottle</button>
+                  <button type="button" data-say="Done. Your next delivery is the Biohacker Set. Your subscription carries on as normal." aria-pressed="false">The Biohacker Set</button>
+                </div>
+                <button type="button" data-r="skip" aria-pressed="false">Skip this delivery</button>
+                <button type="button" data-r="pause" aria-pressed="false">Pause for a month</button>
+                <button type="button" class="ship" data-r="ship" aria-pressed="false">Ship as planned</button>
+              </div></div>
+              <p class="rdone" aria-live="polite"></p>
+            </div>
+          </div>
+        </div></div>
+        <p class="capn">Recreated for this page in Lifecykel's current site style.</p>
+      </div>
+    </div>
+    <div class="vs">
+      <div><h3>The thinking</h3><p>Most people who left weren't done with the product. They had a bottle left. That's a timing problem, and if the reminder fixed the timing in one tap, they had no reason to cancel.</p></div>
+      <div><h3>What happened</h3><p><b>Churn down 15 to 18% against the control group.</b> A skip or a swap is a subscriber you keep.</p></div>
+    </div>
+    <span class="mk" data-p="reminder" data-big="-15% churn" data-lab="with the interactive reminder, vs control"></span>
+    <p class="res1"><b>-15%</b> churn against the control group</p>
+  </div>
+</section>
+
+<section class="blk navy last" aria-labelledby="h-res">
+  <div class="tear" data-c="#1c2434"></div>
+  <div class="lc">
+    <span class="mk" data-p="year" data-big="Month 8" data-lab="still subscribed" data-win="1"></span>
+    <span class="stamp">Eight months on</span>
+    <h2 class="d" id="h-res">More of them stayed. Each one was worth more.</h2>
+    <figure class="mpanel mp-year"><div class="mart"><img src="art/web/year.webp" width="720" height="900" alt="The subscriber eight months on, coffee in hand, calendar crossed off, one bottle on the bench" loading="lazy"><span class="bal b-year">Same <br>again, <br>thanks.<svg viewBox="0 0 26 23" aria-hidden="true"><path d="M1 0 C4 8 12 17 24 21 C18 14 16 7 16 0"/></svg></span></div><figcaption><b>Month 8</b><span>still subscribed</span></figcaption></figure>
+    <p class="t">Each pair of bars sets the control group at 100, so the size of the change is easy to see.</p>
+    <div id="resv">
+      <p class="rkey" aria-hidden="true"><span><i></i>Control group = 100</span><span><i class="a"></i>With the change</span></p>
+      <div class="rrow grow"><h3 class="l">Customer value over 8 months<small>subscribed from the first order · longer is better</small></h3><div class="bars"><div class="bar" style="--v:100"></div><div class="bar a" data-to="130"></div></div><span class="rv" data-to="30" data-s="+">+0%</span></div>
+      <div class="rrow grow"><h3 class="l">Churn with the daily guide<small>shorter is better</small></h3><div class="bars"><div class="bar" style="--v:100"></div><div class="bar a" data-to="82"></div></div><span class="rv" data-to="18" data-s="-">-0%</span></div>
+      <div class="rrow grow"><h3 class="l">Churn with the interactive reminder<small>shorter is better</small></h3><div class="bars"><div class="bar" style="--v:100"></div><div class="bar a" data-to="85"></div></div><span class="rv" data-to="15" data-s="-">-0%</span></div>
+      <p class="rextra">A matched gift beat the discount</p>
+    </div>
+  </div>
+</section>
+
+  <div class="scol" aria-hidden="true">
+    <div class="sstick" id="sstick">
+      <div class="sbox">
+        <div class="board" id="board"><b id="sbig">Delivery 1</b><span id="slab">the easy part</span></div>
+        <div class="panel" id="panel">
+          <div class="pn on" data-p="box"><img src="art/web/box.webp" width="720" height="900" alt=""><span class="bal b-box">Right. <br>New me starts <br>tomorrow.<svg viewBox="0 0 26 23" aria-hidden="true"><path d="M1 0 C4 8 12 17 24 21 C18 14 16 7 16 0"/></svg></span></div>
+          <div class="pn" data-p="pile"><img src="art/web/pile.webp" width="720" height="900" alt=""><span class="bal b-pile">I haven't <br>finished <br>the first <br>one.<svg viewBox="0 0 26 23" aria-hidden="true"><path d="M1 0 C4 8 12 17 24 21 C18 14 16 7 16 0"/></svg></span></div>
+          <div class="pn" data-p="day6"><img src="art/web/day6.webp" width="720" height="900" alt=""><span class="bal b-day6">Huh. <br>I did sleep <br>better.<svg viewBox="0 0 26 23" aria-hidden="true"><path d="M1 0 C4 8 12 17 24 21 C18 14 16 7 16 0"/></svg></span></div>
+          <div class="pn" data-p="checkin"><img src="art/web/checkin.webp" width="720" height="900" alt=""><span class="bal b-checkin">Took it. <br>Felt it. <br>Tick.<svg viewBox="0 0 26 23" aria-hidden="true"><path d="M1 0 C4 8 12 17 24 21 C18 14 16 7 16 0"/></svg></span></div>
+          <div class="pn" data-p="gift"><img src="art/web/gift.webp" width="720" height="900" alt=""><span class="bal b-gift">A sleep <br>mask? <br>For me?<svg viewBox="0 0 26 23" aria-hidden="true"><path d="M1 0 C4 8 12 17 24 21 C18 14 16 7 16 0"/></svg></span></div>
+          <div class="pn" data-p="reminder"><img src="art/web/reminder.webp" width="720" height="900" alt=""><span class="bal b-reminder">Skip this <br>one. Done.<svg viewBox="0 0 26 23" aria-hidden="true"><path d="M1 0 C4 8 12 17 24 21 C18 14 16 7 16 0"/></svg></span></div>
+          <div class="pn" data-p="year"><img src="art/web/year.webp" width="720" height="900" alt=""><span class="bal b-year">Same <br>again, <br>thanks.<svg viewBox="0 0 26 23" aria-hidden="true"><path d="M1 0 C4 8 12 17 24 21 C18 14 16 7 16 0"/></svg></span></div>
+          <div class="pn twins" data-p="twins"><div class="tw"><img src="art/web/box.webp" width="720" height="900" alt=""><span>Control</span></div><div class="tw"><img src="art/web/box.webp" width="720" height="900" alt=""><span>Test</span></div></div>
+        </div>
+        <p class="legend">one subscriber, first box to month eight</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="pbs" aria-labelledby="h-pb">
+  <div class="tear" data-c="#faf6ee"></div>
+  <div class="pcard">
+    <h2 class="d" id="h-pb">The playbook, if you want to borrow it</h2>
+    <p class="sub">What worked at Lifecykel, in the order I'd do it again.</p>
+    <ol>
+      <li><div><b>Test every change against a control group.</b><span>Judge it on who stays and what they're worth, not on the sales a dashboard credits to it.</span></div></li>
+      <li><div><b>Start customers as subscribers.</b><span>Over 8 months they were worth 30% more than customers converted later.</span></div></li>
+      <li><div><b>Find out why they really skip.</b><span>The surveys said too much product. The cause underneath was the habit.</span></div></li>
+      <li><div><b>Build the daily habit.</b><span>Tie the product to a routine, say what to notice and when, and give people somewhere to tick it off.</span></div></li>
+      <li><div><b>Reward consistency with gifts.</b><span>Matched to the routine, at milestones and as surprises. Keep discounts out of it.</span></div></li>
+      <li><div><b>Put the skip button in the reminder.</b><span>One tap, no login. A skip or a swap is a subscriber you keep.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="close" aria-labelledby="h-me">
+  <div class="tear" data-c="#e6ddcc"></div>
+  <div class="wrap">
+    <h2 class="d" id="h-me">My part</h2>
+    <p class="mlead">The strategy, the tests and the build, over eight months on the account.</p>
+    <ul class="ticks">
+      <li><span class="ck"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span>Every test design, control group and read-out</span></li>
+      <li><span class="ck"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span>The subscribe-first test, measured on 8-month customer value</span></li>
+      <li><span class="ck"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span>The subscriber surveys and the too-much-product diagnosis</span></li>
+      <li><span class="ck"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span>The daily guides for each mushroom and set, strategy and copy</span></li>
+      <li><span class="ck"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span>The check-in page and the gifts for staying consistent</span></li>
+      <li><span class="ck"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span>The interactive reminder email, built with Zaymo</span></li>
+    </ul>
+    <p class="mcta">If you run a subscription, I'd like to look at what happens between your first and third order.</p>
+    <div class="acts"><a class="btn" href="../../#audit">Get a free Klaviyo audit</a><a class="btn alt" href="../../">See all work</a></div>
+    <p class="fine">How these numbers were counted. This work ran over eight months on the Lifecykel account. The original reports stayed with the account, so each result is rounded down to the low end of its range: 30 to 35% for 8-month customer value, 18 to 20% for the daily guide, 15 to 18% for the reminder. Each result compares customers who got the change with a control group who didn't, split at random. I was on the account for eight months, so customer value was read at 3, 6 and 8 months; a full 12-month read could come out differently. The emails, the check-in page and the product pages shown are recreations built for this page, and the bottles in them are Lifecykel's real products. The subscriber in the drawings is an illustration, and so is the animation of how a test works.</p>
+  </div>
+</section>
+</main>
+
+<div class="dock" id="dock" aria-hidden="true"><img id="dimg" src="art/web/box.webp" width="720" height="900" alt=""><div><b id="dbig">Delivery 1</b><span id="dlab">the easy part</span></div></div>
+<script>
+(function () {
+  "use strict";
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches;
+  function byId(id) { return document.getElementById(id); }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function ease(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+  function rng(seed) { return function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }; }
+
+  [].forEach.call(document.querySelectorAll(".tear"), function (t, i) {
+    var r = rng(23 + i * 31), d = "M0 46 L0 " + (20 + r() * 14).toFixed(1), x = 0;
+    while (x < 1440) { x += 14 + r() * 30; d += " L" + Math.min(x, 1440).toFixed(1) + " " + (8 + r() * 30).toFixed(1); }
+    t.innerHTML = '<svg viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true"><path fill="' + t.dataset.c + '" d="' + d + ' L1440 46 Z"/></svg>';
+  });
+
+  /* ---------- scene: one send, three mushrooms ---------- */
+  var ems = [].slice.call(byId("wwin").querySelectorAll(".em")), wopts = [].slice.call(document.querySelectorAll("#wopts li"));
+  function sceneGd(p) {
+    var i = p < .33 ? 0 : p < .67 ? 1 : 2;
+    ems.forEach(function (e, j) { e.style.opacity = j <= i ? 1 : 0; e.setAttribute("aria-hidden", j === i ? "false" : "true"); });
+    wopts.forEach(function (o, j) { o.classList.toggle("on", j === i); });
+    return i;
+  }
+
+  /* ---------- scene: how a test against a control group works ---------- */
+  var ain = byId("ain"), alay = byId("alay"), arena = byId("arena"), tsay = byId("tsay");
+  var tsteps = [].slice.call(document.querySelectorAll("#tsteps li"));
+  var tcaps = tsteps.map(function (l) { return l.querySelector(".scap").textContent; });
+  var rnd = rng(40503), toks = [], PITCH = 32, i0;
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  for (i0 = 0; i0 < 60; i0++) {
+    var tk = document.createElement("i");
+    tk.className = "tok";
+    alay.appendChild(tk);
+    toks.push({ el: tk, x: -7 + (i0 % 10) * PITCH, y: 134 + Math.floor(i0 / 10) * PITCH, out: 9 });
+  }
+  /* the first 12 of the shuffle are the control group, the other 48 get the change */
+  var deck = shuffle(toks.slice()), ctl = deck.slice(0, 12), tst = deck.slice(12);
+  ctl.forEach(function (t, i) { t.c = true; t.px = 27 + (i % 6) * PITCH; t.py = 335 + Math.floor(i / 6) * PITCH; });
+  tst.forEach(function (t, i) { t.px = 25 + (i % 8) * PITCH; t.py = 65 + Math.floor(i / 8) * PITCH; });
+  shuffle(shuffle(tst.slice()).slice(0, 20).concat(shuffle(ctl.slice()).slice(0, 6))).forEach(function (t, i) { t.out = .77 + i / 26 * .13; });
+  function sceneTest(p) {
+    var st = p < .25 ? 0 : p < .5 ? 1 : p < .75 ? 2 : 3;
+    ain.style.transform = "scale(" + (arena.clientWidth / 394).toFixed(4) + ")";
+    ain.classList.toggle("split", st > 0);
+    ain.classList.toggle("chg", st > 1);
+    ain.classList.toggle("done", p > .92);
+    toks.forEach(function (t, i) {
+      var gone = p >= t.out;
+      t.el.className = "tok" + (st > 0 && t.c ? " c" : st > 1 ? " t" : "");
+      t.el.style.transitionDelay = st < 2 && !reduce ? i * 9 + "ms" : "0ms";
+      t.el.style.transform = "translate(" + (st ? t.px : t.x) + "px," + (st ? t.py : t.y) + "px) scale(" + (gone ? .6 : 1) + ")";
+      t.el.style.opacity = gone ? .12 : 1;
+    });
+    tsteps.forEach(function (o, j) { o.classList.toggle("on", j === st); });
+    if (tsay.textContent !== tcaps[st]) tsay.textContent = tcaps[st];
+    return st;
+  }
+
+  /* ---------- the check-in page ---------- */
+  var NOTICE = {
+    reishi: ["Fell asleep faster", "Slept through the night", "Woke up less groggy"],
+    lion: ["Stayed on one task longer", "Clearer head in the afternoon", "Reached for my phone less"],
+    cordy: ["More energy in the afternoon", "Stronger workout", "Skipped the second coffee"]
+  };
+  var TICKSVG = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+  var ckday = byId("ckday"), ckgrid = byId("ckgrid"), ckform = byId("ckform"), ckgift = byId("ckgift"), ckdone = byId("ckdone"), day = 24;
+  var giftSvg = ckgift.querySelector("svg").outerHTML;
+  var chips = [].slice.call(document.querySelectorAll("#ckchips button")), opts = [].slice.call(document.querySelectorAll("#ckopts label"));
+  function clearTicks() { opts.forEach(function (o) { o.querySelector("input").checked = false; }); }
+  function drawDay() {
+    var h = "";
+    for (var i = 1; i <= 28; i++) h += '<li class="' + (i < day ? "f" : i === day ? "now" : "") + '">' + (i < day ? TICKSVG : i === 28 ? giftSvg : "") + "</li>";
+    ckgrid.innerHTML = h;
+    ckday.textContent = day;
+    ckform.classList.toggle("off", day === 28);
+    ckgift.classList.toggle("off", day !== 28);
+  }
+  function pickChip(b) {
+    chips.forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+    opts.forEach(function (o, i) { o.querySelector("span").textContent = NOTICE[b.dataset.k][i]; });
+    clearTicks();
+  }
+  chips.forEach(function (b) { b.addEventListener("click", function () { pickChip(b); ckdone.textContent = ""; }); });
+  byId("cklog").addEventListener("click", function () {
+    day += 1;
+    clearTicks();
+    drawDay();
+    ckdone.textContent = day < 28 ? "Logged. See you tomorrow." : "";
+    if (day === 28) ckgift.focus({ preventScroll: true });
+  });
+  byId("ckagain").addEventListener("click", function () {
+    day = 24;
+    pickChip(chips[0]);
+    ckdone.textContent = "";
+    drawDay();
+    byId("cklog").focus({ preventScroll: true });
+  });
+  drawDay();
+
+  /* ---------- the reminder you can click ---------- */
+  var SAY = {
+    skip: "Done. This delivery is skipped. The next one comes a month later.",
+    pause: "Done. Paused for a month. We'll remind you before it starts again.",
+    ship: "Great. It's on its way in 3 days."
+  };
+  function press(list, on) { list.forEach(function (o) { o.setAttribute("aria-pressed", o === on ? "true" : "false"); }); }
+  var views = [].map.call(document.querySelectorAll(".rv1"), function (el) {
+    var acts = [].slice.call(el.querySelectorAll("[data-r]")), swc = el.querySelector(".swc");
+    var picks = [].slice.call(swc.querySelectorAll("button")), say = el.querySelector(".rdone"), sw = el.querySelector('[data-r="swap"]');
+    function set(b) {
+      press(acts, b); press(picks, null);
+      swc.hidden = b !== sw;
+      sw.setAttribute("aria-expanded", b === sw ? "true" : "false");
+      say.textContent = b && SAY[b.dataset.r] || "";
+    }
+    acts.forEach(function (b) { b.addEventListener("click", function () { set(b); }); });
+    picks.forEach(function (b) { b.addEventListener("click", function () { press(picks, b); say.textContent = b.dataset.say; }); });
+    return { el: el, set: set };
+  });
+  var segs = [].slice.call(document.querySelectorAll("#seg button"));
+  segs.forEach(function (b) {
+    b.addEventListener("click", function () {
+      press(segs, b);
+      views.forEach(function (v) { v.set(null); v.el.classList.toggle("off", v.el.dataset.v !== b.dataset.v); });
+    });
+  });
+
+  /* ---------- results bars: grow as the block comes into view ---------- */
+  var rows = [].map.call(document.querySelectorAll(".grow"), function (r) {
+    var a = r.querySelector(".bar.a"), v = r.querySelector(".rv");
+    return { el: r, a: a, to: +a.dataset.to, v: v, n: +v.dataset.to, s: v.dataset.s };
+  }), extras = [].slice.call(document.querySelectorAll(".rextra"));
+  function results(H) {
+    rows.forEach(function (r) {
+      var b = r.el.getBoundingClientRect(), t = reduce ? 1 : ease(clamp((H * .92 - b.top) / (H * .42), 0, 1));
+      r.a.style.setProperty("--v", (100 + (r.to - 100) * t).toFixed(2));
+      var txt = r.s + Math.round(r.n * t) + "%";
+      if (r.v.textContent !== txt) r.v.textContent = txt;
+    });
+    extras.forEach(function (e) { e.classList.toggle("on", reduce || e.getBoundingClientRect().top < H * .86); });
+  }
+
+  /* ---------- the panel: one subscriber, followed down the page ---------- */
+  var pns = [].slice.call(document.querySelectorAll("#panel .pn")), dimg = byId("dimg");
+  var board = byId("board"), sbig = byId("sbig"), slab = byId("slab"), dbig = byId("dbig"), dlab = byId("dlab");
+  var marks = [].slice.call(document.querySelectorAll(".mk")), curMark = null;
+  function setPanel(m) {
+    if (m === curMark) return;
+    curMark = m;
+    var d = m.dataset, src = "art/web/" + (d.p === "twins" ? "box" : d.p) + ".webp";
+    pns.forEach(function (n) { n.classList.toggle("on", n.dataset.p === d.p); });
+    if (dimg.getAttribute("src") !== src) dimg.setAttribute("src", src);
+    board.classList.toggle("win", !!d.win);
+    sbig.textContent = dbig.textContent = d.big;
+    slab.textContent = dlab.textContent = d.lab;
+  }
+  var story = byId("story"), sstick = byId("sstick"), dock = byId("dock"), prog = byId("prog");
+  function device(H) {
+    var cur = marks[0];
+    marks.forEach(function (m) { if (m.getBoundingClientRect().top < H * .62) cur = m; });
+    setPanel(cur);
+    var sr = story.getBoundingClientRect();
+    var inPin = pins.some(function (o) { var r = o.el.getBoundingClientRect(); return r.top < H * .92 && r.bottom > H * .22; });
+    sstick.style.opacity = inPin ? 0 : 1;
+    dock.classList.toggle("show", sr.top < H * .55 && sr.bottom > H * .7 && !inPin);
+    prog.style.width = (clamp(window.pageYOffset / Math.max(1, document.documentElement.scrollHeight - H), 0, 1) * 100).toFixed(2) + "%";
+  }
+
+  /* where each step of a scene sits along its scroll, 0 to 1 */
+  var SCENES = { test: { fn: sceneTest, at: [.1, .37, .62, .97], still: 1 }, gd: { fn: sceneGd, at: [.14, .5, .86], still: 0 } };
+  var pins = [].map.call(document.querySelectorAll("[data-pin]"), function (el) {
+    var d = SCENES[el.dataset.pin], cue = el.querySelector(".cue");
+    return { el: el, fn: d.fn, at: d.at, still: d.still, p: -1, step: 0, cue: cue, say: cue.querySelector("span"), num: el.querySelector(".stepn"), btns: [].slice.call(el.querySelectorAll(".wopts button")) };
+  });
+  function draw(o, p) {
+    o.step = o.fn(p);
+    o.num.textContent = (o.step + 1) + " / " + o.at.length;
+    o.say.textContent = reduce || o.step === o.at.length - 1 ? "Keep scrolling, there's more below" : "Keep scrolling";
+    o.btns.forEach(function (b, i) { b.setAttribute("aria-current", i === o.step ? "step" : "false"); });
+  }
+  function goTo(o, k) {
+    var r = o.el.getBoundingClientRect(), H = window.innerHeight, top = r.top + window.pageYOffset;
+    var y = k < o.at.length ? top + o.at[k] * (r.height - H) : top + r.height - 40;
+    window.scrollTo({ top: Math.round(y), behavior: reduce ? "auto" : "smooth" });
+  }
+  pins.forEach(function (o) {
+    o.btns.forEach(function (b, i) { b.addEventListener("click", function () { if (reduce) draw(o, o.at[i]); else goTo(o, i); }); });
+    o.cue.addEventListener("click", function () { goTo(o, reduce ? o.at.length : o.step + 1); });
+  });
+  /* the cue shows once the reader has sat still inside a scene */
+  var idle = 0, scue = byId("scue");
+  function showCue() {
+    var H = window.innerHeight;
+    pins.forEach(function (o) { var r = o.el.getBoundingClientRect(); o.cue.classList.toggle("show", r.top < H * .2 && r.bottom > H * .8); });
+  }
+  function resetCue() {
+    pins.forEach(function (o) { o.cue.classList.remove("show"); });
+    scue.classList.toggle("gone", window.pageYOffset > 40);
+    clearTimeout(idle);
+    idle = setTimeout(showCue, 1200);
+  }
+  window.addEventListener("scroll", resetCue, { passive: true });
+  resetCue();
+  var queued = false;
+  function tick(force) {
+    queued = false;
+    var H = window.innerHeight;
+    pins.forEach(function (o) {
+      var r = o.el.getBoundingClientRect(), p = reduce ? o.still : clamp(-r.top / Math.max(1, r.height - H), 0, 1);
+      if (p !== o.p || force === true) { o.p = p; draw(o, p); }
+    });
+    results(H); device(H);
+  }
+  function ask() { if (!queued) { queued = true; requestAnimationFrame(tick); } }
+  window.addEventListener("scroll", ask, { passive: true });
+  window.addEventListener("resize", function () { tick(true); });
+  window.addEventListener("load", function () { tick(true); });
+  tick(true);
+
+  /* phone comic panels pop in; they are only hidden once the observer is running */
+  if (!reduce && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("seen");
+        e.target.classList.remove("wait");
+        io.unobserve(e.target);
+      });
+    }, { threshold: .12 });
+    [].forEach.call(document.querySelectorAll(".mpanel"), function (m) {
+      if (m.getBoundingClientRect().top > window.innerHeight) m.classList.add("wait");
+      io.observe(m);
+    });
+  }
+})();
+</script>
+</body>
+</html>

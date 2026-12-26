@@ -7,6 +7,7 @@
 Sources (relative to the workspace root, the folder above this repo):
   reference/portfolio-v2/site-mock-v10/              homepage + emails.html (v10.src.html, emails.src.html, build.py, img/)
   reference/cv/Hani_Siraj_CV_2026.pdf                the CV the homepage links to
+  reference/portfolio-v2/case-studies/lifecykel/     case study (index.html + assets it references)
   reference/portfolio-v2/case-studies/steak-king-uk/ case study (index.html + assets it references)
   reference/portfolio-v2/case-studies/bendon/        case study (index.html + assets it references)
   reference/portfolio-v2/case-studies/seelbachs/     case study (index.html + assets it references)
@@ -37,6 +38,8 @@ HOME_SRC = PORTFOLIO / "site-mock-v10"
 CASES_SRC = PORTFOLIO / "case-studies"
 # slug: (asset folder prefixes the page may reference, gate title, strings that must not survive encryption)
 CASES = {
+    "lifecykel": (("assets/", "art/web/"), "Lifecykel case study",
+                  ("Lifecykel subscription playbook", "art/web/cover", "Zaymo")),
     "steak-king-uk": (("assets-v3/webp/", "art/web/"), "Steak King UK case study",
                       ("Steak King UK launch playbook", "assets-v3/webp")),
     "bendon": (("assets/", "art/web/"), "Bendon case study",
@@ -66,6 +69,9 @@ HOME_DESCRIPTION = ("Retention marketer for e-commerce brands. Over $50 million 
 LINKEDIN = "https://www.linkedin.com/in/hani-siraj-7758a2135/"
 CV_PATH = "cv/Hani_Siraj_CV_2026.pdf"
 GENERATED = ["index.html", "emails.html", "ai.html", "cv", "img", "case-studies"]
+# Files inside a generated folder that no page references but other things link to, so a rebuild must keep them.
+# img/sig holds the email signature images: mail already sent points at these URLs.
+KEEP = ["img/sig"]
 
 
 def must_replace(text: str, old: str, new: str, label: str) -> str:
@@ -254,13 +260,19 @@ def publish() -> None:
 
 def main() -> None:
     pages = render_home()  # before anything is deleted: a source problem must not empty the repo
-    for name in GENERATED:
-        target = SITE / name
-        if target.is_dir():
-            shutil.rmtree(target)
-        elif target.exists():
-            target.unlink()
-    build_home(pages)
+    with tempfile.TemporaryDirectory() as tmp:
+        kept = [name for name in KEEP if (SITE / name).is_dir()]
+        for name in kept:
+            shutil.copytree(SITE / name, Path(tmp) / name)
+        for name in GENERATED:
+            target = SITE / name
+            if target.is_dir():
+                shutil.rmtree(target)
+            elif target.exists():
+                target.unlink()
+        build_home(pages)
+        for name in kept:
+            shutil.copytree(Path(tmp) / name, SITE / name, dirs_exist_ok=True)
     for slug in CASES:
         build_case_study(slug)
     if "--publish" in sys.argv:

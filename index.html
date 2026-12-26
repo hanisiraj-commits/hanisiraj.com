@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://hanisiraj.com/share.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Hani Siraj", "url": "https://hanisiraj.com/", "jobTitle": "Retention and email marketing strategist", "sameAs": ["https://www.linkedin.com/in/hani-siraj-7758a2135/"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Lilita+One&family=Gochi+Hand&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Lilita+One&family=Gochi+Hand&family=Roboto:wght@400;500;700&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#171513; --paper:#faf6ee; --paper2:#efe8da; --ground:#e6ddcc;
@@ -50,7 +50,7 @@ body{background:var(--ground);color:var(--ink);font-family:Roboto,Arial,sans-ser
 .nav .r{align-items:center}
 /* keyboard focus: a thick ring everywhere, light on the dark sections */
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.s2 :focus-visible,.s4 :focus-visible,.lbx :focus-visible,.toast :focus-visible,.cs.c3 :focus-visible{outline-color:var(--paper)}
+.s2 :focus-visible,.s4 :focus-visible,.lbx :focus-visible,.toast :focus-visible,.cs.c3 :focus-visible,.cs.feat :focus-visible{outline-color:var(--paper)}
 .cta:focus-visible{outline-color:var(--ink);outline-offset:4px}
 .compose.static .f input:focus-visible,.compose.static .f textarea:focus-visible{outline:0}
 button.play{padding:0;font:inherit;appearance:none;-webkit-appearance:none}
@@ -1072,7 +1072,7 @@ html.lbx-on,html.lbx-on body{overflow:hidden}
 .play.p2{left:auto;right:-40px;top:-34px;bottom:auto}
 .tst .vnote{margin:30px auto 0;max-width:340px;text-align:center}
 
-/* 8. cases: comic covers. One wide cover, a row of three, then the two still to come */
+/* 8. cases: comic covers. The featured comic strip leads at full width, then a wide cover beside a smaller one, a row of three, and a full-width banner to close */
 .s8{background:var(--ground)}
 .s8 h2.big{font-size:clamp(40px,5.2vw,80px);text-shadow:5px 5px 0 var(--sand)}
 .cases{display:grid;grid-template-columns:repeat(12,1fr);gap:40px 30px;margin-top:52px}
@@ -1091,6 +1091,26 @@ html.lbx-on,html.lbx-on body{overflow:hidden}
 .cs .ct > p:last-of-type{margin-bottom:auto}
 .cs .soon{display:inline-block;padding:7px 12px 4px;border:3px dashed var(--ink);border-radius:8px;background:var(--paper);font:400 15px/1 "Lilita One",Impact,sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--ink);transform:rotate(-2deg)}
 .cs:not(.wait):hover{transform:translate(-3px,-3px) rotate(0deg);box-shadow:12px 12px 0 var(--ink)}
+/* the featured card: a three-panel comic strip on the right that tells the case in three beats, the result on the left */
+/* margin and gap are reset because .feat is also the name of the feature row further up the page */
+.cs.feat{grid-column:1/-1;margin:0;gap:0;flex-direction:row-reverse;background:#124734;transform:rotate(-.4deg)}
+.cs.feat .ct{min-width:0;justify-content:center;padding:26px 28px}
+.cs.feat .l{color:#f2b01e}
+.cs.feat p{color:#dfe8dd}
+.cs.feat p.n{margin:8px 0 14px;font-size:clamp(44px,4.3vw,72px);color:var(--paper);text-shadow:4px 4px 0 var(--ink)}
+.cs.feat .ct > p:last-of-type{margin-bottom:0}
+.cs.feat .go{margin-top:20px;background:#f2b01e;color:var(--ink)}
+.cs.feat .art{display:flex;align-items:center;justify-content:center;gap:14px;width:60%;aspect-ratio:auto;min-height:340px;padding:32px 22px 24px;border-bottom:0;border-left:4px solid var(--ink);border-radius:0 4px 4px 0;background:var(--paper) radial-gradient(rgba(23,21,19,.16) 1.6px,transparent 1.9px) 0 0/11px 11px}
+.pn{position:relative;flex:1 1 0;min-width:0;max-width:260px;aspect-ratio:4/5;border:3px solid var(--ink);background:#e9d9b0;box-shadow:5px 5px 0 var(--ink)}
+.pn1{transform:rotate(-1.6deg)}.pn2{transform:rotate(1.2deg) translateY(-6px)}.pn3{transform:rotate(-1deg)}
+.pn .cap{position:absolute;z-index:2;left:-9px;top:-13px;padding:5px 9px 4px;border:3px solid var(--ink);background:#f2c230;color:var(--ink);box-shadow:3px 3px 0 var(--ink);font:700 13px/1 "Comic Neue","Comic Sans MS",cursive;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;transform:rotate(-2.5deg)}
+.pn .bal{position:absolute;z-index:3;left:-12px;top:24px;width:max-content;padding:6px 9px 5px;border:3px solid var(--ink);border-radius:18px;background:#fffdf6;color:var(--ink);text-align:center;font:700 13px/1.08 "Comic Neue","Comic Sans MS",cursive;text-transform:uppercase}
+.pn .bal svg{position:absolute;right:12px;bottom:-16px;width:20px;height:18px;overflow:visible}
+.pn .bal svg path{fill:#fffdf6;stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+/* the face starts just left of centre: panels 1 and 3 talk from the clear wall on the left, panel 2 from above the frame */
+.pn1 .bal{max-width:7.6em}
+.pn2 .bal{left:74px;top:-22px;max-width:9.8em}.pn2 .bal svg{right:44%}
+.pn3 .bal{max-width:8.6em}
 /* placements */
 .cs.c0{grid-column:span 7;flex-direction:row;background:var(--sand);transform:rotate(-.8deg)}
 /* the wide cover keeps its 4:3 art whole; the second card runs sideways beside it so the row stays one cover tall */
@@ -1173,6 +1193,16 @@ html.lbx-on,html.lbx-on body{overflow:hidden}
 .foot{margin:84px auto 0;max-width:1240px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:22px;border-top:3px solid var(--ink)}
 .foot .nm{margin-right:auto;font-size:26px}
 
+@media (max-width:1320px){
+  .cs.feat .art{width:64%;gap:12px;padding:32px 16px 22px 20px}
+  .cs.feat .ct{padding:22px 20px}
+  .cs.feat p.n{font-size:clamp(40px,3.8vw,50px)}
+  .pn .cap{font-size:12px}
+  .pn .bal{left:-15px;padding:5px 7px 4px;font-size:11.5px}
+  .pn2 .bal{left:64px}
+  /* small panels: panel 3 is cropped in a touch, which moves the face clear of the balloon */
+  .pn3 img{transform:scale(1.14);transform-origin:0 30%;clip-path:inset(3.7% 12.3% 8.6% 0)}
+}
 @media (max-width:1100px){
   .cases{gap:34px 22px}
   .cs.c0,.cs.c1{grid-column:1/-1}
@@ -1186,6 +1216,18 @@ html.lbx-on,html.lbx-on body{overflow:hidden}
   .a1{grid-template-columns:1fr 1fr}
   .a1 .trm{grid-column:1/-1;order:3;transform:none}
 }
+@media (max-width:1090px){
+  /* too narrow for three readable panels beside the text: the strip goes on top */
+  .cs.feat{flex-direction:column}
+  .cs.feat .art{width:100%;min-height:0;gap:16px;padding:30px 24px 26px;border-left:0;border-bottom:4px solid var(--ink);border-radius:4px 4px 0 0}
+  .cs.feat .ct{padding:20px 24px 22px}
+  .cs.feat p{max-width:60ch}
+  .cs.feat p.n{font-size:clamp(44px,6.6vw,66px)}
+  .pn .cap{font-size:13px}
+  .pn .bal{left:-14px;padding:6px 9px 5px;font-size:13px}
+  .pn2 .bal{left:72px}
+}
+@media (max-width:780px){.pn2{display:none}.cs.feat .art{gap:26px}}
 @media (max-width:900px){
   .tst{grid-template-columns:1fr;gap:64px}
   .tst .bub .tail{right:calc(50% - 33px);top:auto;bottom:-52px;transform:rotate(-80deg)}
@@ -1395,6 +1437,16 @@ html.lbx-on,html.lbx-on body{overflow:hidden}
   .cases{grid-template-columns:1fr;gap:30px;margin-top:34px}
   .cs,.cs.c0,.cs.c1,.cs.c2,.cs.c3,.cs.c4{grid-column:1/-1;flex-direction:column;transform:none;border-width:3px;box-shadow:6px 6px 0 var(--ink)}
   .cs:nth-child(odd){transform:rotate(-.5deg)}.cs:nth-child(even){transform:rotate(.5deg)}
+  .cs.feat{border-width:3px;box-shadow:6px 6px 0 var(--ink)}
+  .cs.feat .art{gap:22px;padding:28px 14px 20px 24px;border-bottom-width:3px}
+  .cs.feat .ct{padding:14px 16px 16px}
+  .cs.feat p.n{font-size:13.5vw;margin:5px 0 9px}
+  .cs.feat .go{margin-top:14px}
+  .pn .cap{left:-7px;font-size:11px}
+  .pn .bal{left:-17px;top:15px;padding:4px 5px 3px;font-size:11px}
+  .pn3 .bal{left:-21px}
+  .pn .bal svg{width:15px;height:13px;bottom:-12px}
+  .pn .bal svg path{stroke-width:4}
   .cs.c1{min-height:0}
   .cs.c1 .art{position:relative;inset:auto}
   .cs.c1 .art img{object-position:92% 50%}
@@ -1677,7 +1729,7 @@ html.lbx-on,html.lbx-on body{overflow:hidden}
   <div class="tear" data-c="#e6ddcc"></div>
   <p class="lab2 l">Results</p>
   <h2 class="d big">The work, case by case</h2>
-  <div class="cases"><article class="cs c0 long k-steak-king-uk"><span class="art a-steak-king-uk"><img src="img/covers/skuk.jpg" alt="" loading="lazy" decoding="async"></span><div class="ct"><span class="l">Steak King UK</span><p class="d n">£112k a month</p><p>Launched the store from zero and scaled it there by month five.</p><a class="go" href="case-studies/steak-king-uk/" aria-label="Take a look: Steak King UK">Take a look <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg></a></div></article><article class="cs c1 k-bendon"><span class="art a-bendon"><img src="img/covers/bendon-cover.webp" alt="" loading="lazy" decoding="async"><b class="tag">4+ years of unused store data</b></span><div class="ct"><span class="l">Bendon Lingerie</span><p class="d n">Record month</p><p>Email&#x27;s biggest month ever, using offline store data that had sat unused in the account for 4+ years.</p><a class="go" href="case-studies/bendon/" aria-label="Take a look: Bendon Lingerie">Take a look <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg></a></div></article><article class="cs c2 k-pistachio-papi"><span class="art a-pistachio-papi"><img src="img/covers/papi-store.webp" alt="" loading="lazy" decoding="async"></span><div class="ct"><span class="l">Pistachio Papi</span><p class="d n">+793%</p><p>Repeat-customer revenue. How we resurrected Pistachio Papi&#x27;s online business.</p><a class="go" href="case-studies/pistachio-papi/" aria-label="Take a look: Pistachio Papi">Take a look <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg></a></div></article><article class="cs c3 k-nooma"><span class="art a-nooma"><img src="img/covers/nooma-cover.webp" alt="" loading="lazy" decoding="async"></span><div class="ct"><span class="l">NOOMA</span><p class="d n">+64%</p><p>Subscription opt-ins, by turning one-time buyers into subscribers.</p><a class="go" href="case-studies/nooma/" aria-label="Take a look: NOOMA">Take a look <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg></a></div></article><article class="cs c4 k-seelbachs"><span class="art a-seelbachs"><img src="img/covers/seelbachs-preview.webp" alt="" loading="lazy" decoding="async"></span><div class="ct"><span class="l">Seelbach&#x27;s</span><p class="d n">+3,789%</p><p>Browse abandonment conversion, after live stock checks went into the emails.</p><a class="go" href="case-studies/seelbachs/" aria-label="Take a look: Seelbach&#x27;s">Take a look <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg></a></div></article><article class="cs c5 k-steak-king-hk"><span class="art a-steak-king-hk"><img src="img/covers/steakking-preview.webp" alt="" loading="lazy" decoding="async"></span><div class="ct"><span class="l">Steak King Hong Kong</span><p class="d n">HK$1M in a day</p><p>The store&#x27;s first HK$1,000,000 day, built on one product and four emails.</p><a class="go" href="case-studies/steak-king-hk/" aria-label="Take a look: Steak King Hong Kong">Take a look <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg></a></div></article></div>
+  <div class="cases"><article class="cs feat k-lifecykel"><span class="art a-lifecykel strip" aria-hidden="true"><span class="pn pn1"><img src="img/covers/lifecykel-1.webp" alt="" loading="lazy" decoding="async" width="480" height="600"><b class="cap">The problem.</b><span class="bal">Another one?!<svg viewBox="0 0 26 23" aria-hidden="true"><path d="M1 0 C4 8 12 17 24 21 C18 14 16 7 16 0"/></svg></span></span><span class="pn pn2"><img src="img/covers/lifecykel-2.webp" alt="" loading="lazy" decoding="async" width="480" height="600"><b class="cap">The fix.</b><span class="bal">A sleep mask? For me?<svg viewBox="0 0 26 23" aria-hidden="true"><path d="M1 0 C4 8 12 17 24 21 C18 14 16 7 16 0"/></svg></span></span><span class="pn pn3"><img src="img/covers/lifecykel-3.webp" alt="" loading="lazy" decoding="async" width="480" height="600"><b class="cap">Eight months on.</b><span class="bal">Same again, thanks.<svg viewBox="0 0 26 23" aria-hidden="true"><path d="M1 0 C4 8 12 17 24 21 C18 14 16 7 16 0"/></svg></span></span></span><div class="ct"><span class="l">Lifecykel</span><p class="d n">Churn down 18%</p><p>Measured against a control group. Five subscription tests in eight months, with 8‑month customer value up 30%.</p><a class="go" href="case-studies/lifecykel/" aria-label="Take a look: Lifecykel">Take a look <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg></a></div></article><article class="cs c0 long k-steak-king-uk"><span class="art a-steak-king-uk"><img src="img/covers/skuk.jpg" alt="" loading="lazy" decoding="async"></span><div class="ct"><span class="l">Steak King UK</span><p class="d n">£112k a month</p><p>Launched the store from zero and scaled it there by month five.</p><a class="go" href="case-studies/steak-king-uk/" aria-label="Take a look: Steak King UK">Take a look <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg></a></div></article><article class="cs c1 k-bendon"><span class="art a-bendon"><img src="img/covers/bendon-cover.webp" alt="" loading="lazy" decoding="async"><b class="tag">4+ years of unused store data</b></span><div class="ct"><span class="l">Bendon Lingerie</span><p class="d n">Record month</p><p>Email&#x27;s biggest month ever, using offline store data that had sat unused in the account for 4+ years.</p><a class="go" href="case-studies/bendon/" aria-label="Take a look: Bendon Lingerie">Take a look <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg></a></div></article><article class="cs c2 k-pistachio-papi"><span class="art a-pistachio-papi"><img src="img/covers/papi-store.webp" alt="" loading="lazy" decoding="async"></span><div class="ct"><span class="l">Pistachio Papi</span><p class="d n">+793%</p><p>Repeat-customer revenue. How we resurrected Pistachio Papi&#x27;s online business.</p><a class="go" href="case-studies/pistachio-papi/" aria-label="Take a look: Pistachio Papi">Take a look <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg></a></div></article><article class="cs c3 k-nooma"><span class="art a-nooma"><img src="img/covers/nooma-cover.webp" alt="" loading="lazy" decoding="async"></span><div class="ct"><span class="l">NOOMA</span><p class="d n">+64%</p><p>Subscription opt-ins, by turning one-time buyers into subscribers.</p><a class="go" href="case-studies/nooma/" aria-label="Take a look: NOOMA">Take a look <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg></a></div></article><article class="cs c4 k-seelbachs"><span class="art a-seelbachs"><img src="img/covers/seelbachs-preview.webp" alt="" loading="lazy" decoding="async"></span><div class="ct"><span class="l">Seelbach&#x27;s</span><p class="d n">+3,789%</p><p>Browse abandonment conversion, after live stock checks went into the emails.</p><a class="go" href="case-studies/seelbachs/" aria-label="Take a look: Seelbach&#x27;s">Take a look <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg></a></div></article><article class="cs c5 k-steak-king-hk"><span class="art a-steak-king-hk"><img src="img/covers/steakking-preview.webp" alt="" loading="lazy" decoding="async"></span><div class="ct"><span class="l">Steak King Hong Kong</span><p class="d n">HK$1M in a day</p><p>The store&#x27;s first HK$1,000,000 day, built on one product and four emails.</p><a class="go" href="case-studies/steak-king-hk/" aria-label="Take a look: Steak King Hong Kong">Take a look <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5"/></svg></a></div></article></div>
 </section>
 
 <!-- 9 -->
