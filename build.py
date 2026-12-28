@@ -110,6 +110,8 @@ def add_icons(page: str) -> str:
 
 # GA4 + Microsoft Clarity, configured in analytics.js at the repo root (like favicon-wave.js).
 ANALYTICS = '<script src="/analytics.js" defer></script>'
+# The "Scroll for more" sticker for pages whose next section is scroll-linked (scroll-cue.js, repo root).
+SCROLL_CUE = '<script src="/scroll-cue.js" defer></script>'
 
 
 def add_analytics(page: str) -> str:
@@ -117,7 +119,7 @@ def add_analytics(page: str) -> str:
         return page
     if page.count("<head>") != 1:
         sys.exit("build stopped: could not place the analytics script")
-    return page.replace("<head>", "<head>\n" + ANALYTICS, 1)
+    return page.replace("<head>", "<head>\n" + ANALYTICS + "\n" + SCROLL_CUE, 1)
 
 
 def add_head(page: str) -> str:
